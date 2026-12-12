@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-dAwx4HSi2iwS5KqbujX6t9nxmbD80upDWYilqmoJbhk=' 'sha256-n8JzIM2XDPtgHKb+Q/RT0WaBddpEuQzY5tbNH64tiS4=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-EvBR1MN3GkjtrCimQllqqjTXeHEBCjr2VhxWmJuEXTw=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -728,6 +728,9 @@ button.ed-b:hover{background:var(--azul-f);border-color:var(--azul)}
 .mis-texto{width:100%;box-sizing:border-box;font:inherit;font-size:13px;border:1px solid var(--linea);padding:6px}
 .avisos-dia{margin:6px 0}
 .avisos-dia h4{margin:4px 0}
+.dia .plaza.camb{box-shadow:inset 3px 0 0 var(--marca)}
+.dia .plaza small .rom,.ed-horas.rom{color:var(--rojo);font-weight:600}
+.ed-horas{margin:4px 0;font-size:13px}
 
 </style>
 </head>
@@ -3786,7 +3789,7 @@ function verificarPersona(estado0, mes, asignaciones0, personaId, _ctx) {
       // sin mínimo de descanso (p. ej. sin convenio) un solape sigue siendo imposible: nadie está en dos jornadas a la vez
       add('descansoEntreJornadas', OBL, b.fecha, `${nombre} tendría dos jornadas a la vez: la del ${dm(a.fecha)} acaba a las ${aHHMM(a.fin)} (${textoDuracion(-descanso)} después de que empiece la del ${dm(b.fecha)}, a las ${aHHMM(b.inicio)}).`);
     } else if (descanso < descMin) {
-      add('descansoEntreJornadas', OBL, b.fecha, `${nombre}${p.menor ? ' (menor)' : ''} descansaría ${textoDuracion(descanso)} entre el ${dm(a.fecha)} (sale a las ${aHHMM(a.fin)}) y el ${dm(b.fecha)} (entra a las ${aHHMM(b.inicio)}); el mínimo es ${textoDuracion(descMin)}.`);
+      add('descansoEntreJornadas', OBL, b.fecha, `${nombre}${p.menor ? ' (menor)' : ''} descansaría ${textoDuracion(descanso)} entre el ${dm(a.fecha)} (sale a las ${aHHMM(a.fin)}) y el ${dm(b.fecha)} (entra a las ${aHHMM(b.inicio)}); el mínimo es ${textoDuracion(descMin)}.`, { entradaTemprana: aHHMM(a.fin + descMin) });
     } else if (R.descansoPreferido && descanso < R.descansoPreferido * 60 && b.n - a.n === 1 && b.delMes) {
       cortos.push(b.fecha);
     }
@@ -4444,7 +4447,7 @@ alSalirAsistente(() => { borrarEstadoGuardado(); app.estado = null; app.deshacer
 void ponerEstado;
 
 // R4K-01: mirando una versión antigua del historial solo se puede mirar; salir de la vista la cierra
-const SOLO_MIRAR = new Set(['ver-pub', 'ver-vigente', 'volver', 'abrir-historial', 'imprimir', 'cerrar-mensaje', 'nota', 'mis-turnos', 'copiar-turnos', 'compartir-turnos', 'siguiente-problema', 'dia-mini', 'mini-mes', 'ver-grupo', 'ver-faltas', 'ver-mas', 'ver-todas-decididas']);
+const SOLO_MIRAR = new Set(['ver-pub', 'ver-vigente', 'volver', 'abrir-historial', 'imprimir', 'cerrar-mensaje', 'nota', 'mis-turnos', 'copiar-aviso', 'copiar-turnos', 'compartir-turnos', 'siguiente-problema', 'dia-mini', 'mini-mes', 'ver-grupo', 'ver-faltas', 'ver-mas', 'ver-todas-decididas']);
 const SALEN = new Set(['ir', 'mes-ant', 'mes-sig', 'ir-mes', 'ir-persona']);
 function avisoSoloLectura() { mensaje('Estás viendo una versión antigua del historial (solo lectura). Pulsa «Volver a la vigente» para cambiar algo.', true); pintar(); }
 function ejecutar(nombre, el, ev) {
@@ -6142,6 +6145,15 @@ function htmlLeyenda() {
   return H`<details class="ley no-imp"><summary>Leyenda: ${turnos} <span class="enlace">ver todo</span></summary><div>${cuerpoLey(false)}${resto(false)}</div></details><div class="ley solo-imp">${cuerpoLey(true)}${resto(true)}</div>`;
 }
 
+/** Horas del mes de una persona frente a su contrato, para el móvil (en escritorio es la columna «h mes»). */
+function horasMes(A, eq, pid) {
+  const e = eq && eq.get(pid);
+  if (!e) return null;
+  // rojo solo si se pasa del contrato (el aviso «horasContrato» también salta por quedarse corto)
+  const sobre = e.objetivo != null && e.horas > e.objetivo && (A.porNombre.get(pid) || []).some((a) => a.regla === 'horasContrato');
+  return { sobre, corto: `${num(e.horas, 0)}${e.objetivo != null ? '/' + num(e.objetivo, 0) : ''} h`, largo: e.objetivo != null ? `${num(e.horas)} h de ${num(e.objetivo)} h del contrato este mes` : `${num(e.horas)} h este mes (sin horas fijas)` };
+}
+
 // ---------------------------------------------------------------- vista de día (injerto de B)
 
 function htmlTira(A, actual) {
@@ -6180,6 +6192,7 @@ function htmlDia(A, f) {
   }
   const varios = hayVarios(estado);
   const mostrados = new Set(); // avisos ya escritos bajo una plaza
+  const eqDia = new Map(equidad(estado, f.slice(0, 7), A.asig).map((x) => [x.personaId, x]));
   const cab = H`<h3>${cap(fechaTitulo(f))}</h3>
     <p class="gris">${cerradoDia(estado, f) ? 'Cerrado este día. ' : ''}${nota ? H`${nota}. ` : ''}<button type="button" class="enlace" data-accion="dia-movil" data-f="${sumarDias(f, -1)}">‹ ${fechaCorta(sumarDias(f, -1))}</button> · <button type="button" class="enlace" data-accion="dia-movil" data-f="${sumarDias(f, 1)}">${fechaCorta(sumarDias(f, 1))} ›</button></p>`;
   const bloques = localesVistos(estado).map((l) => {
@@ -6200,9 +6213,11 @@ function htmlDia(A, f) {
             ${quien.map(({ p, a, t }) => {
               const oblC = (A.porCelda.get(`${p.id}|${f}`) || []).filter((x) => x.gravedad === 'obligatoria');
               const mal = oblC.length > 0;
+              const hm = horasMes(A, eqDia, p.id);
+              const cambiadaPub = !!A.pub && A.cambiadas.has(`${p.id}|${f}`);
               if (mal) mostrados.add(oblC[0].k);
               // el aviso con sus horas, en la propia plaza, y un botón que lleva directo a los arreglos
-              return H`<button type="button" class="plaza ${mal ? 'mal' : ''}" data-accion="abrir-celda" data-pid="${p.id}" data-f="${f}"><span>${p.nombre}${a.fijado ? ' · fijado' : ''}<small>${horario(t)}${mal ? ' · obligatoria sin cumplir' : ''}</small>${barra(t)}</span><span class="cod">${t.codigo}</span></button>${mal ? H`<div class="plaza-aviso"><span>${presente(oblC[0].texto)}${oblC.length > 1 ? ` (y ${oblC.length - 1} más)` : ''}</span><button type="button" class="mini si" data-accion="nota" data-k="${oblC[0].k}">Arreglar</button></div>` : ''}`;
+              return H`<button type="button" class="plaza ${mal ? 'mal' : ''} ${cambiadaPub ? 'camb' : ''}" data-accion="abrir-celda" data-pid="${p.id}" data-f="${f}"><span>${p.nombre}${a.fijado ? ' · fijado' : ''}<small>${horario(t)}${hm ? H` · <span class="${hm.sobre ? 'rom' : ''}" title="${hm.largo}">${hm.corto}</span>` : ''}${mal ? ' · obligatoria sin cumplir' : ''}${cambiadaPub ? ' · cambiado desde lo publicado' : ''}</small>${barra(t)}</span><span class="cod">${t.codigo}</span></button>${mal ? H`<div class="plaza-aviso"><span>${presente(oblC[0].texto)}${oblC[0].entradaTemprana ? ` Podría entrar a las ${oblC[0].entradaTemprana} como pronto.` : ''}${oblC.length > 1 ? ` (y ${oblC.length - 1} más)` : ''}</span><button type="button" class="mini si" data-accion="nota" data-k="${oblC[0].k}">Arreglar</button></div>` : ''}`;
             })}
             ${falta ? H`<button type="button" class="plaza falta" data-accion="abrir-falta" data-f="${f}" data-sid="${s.id}" data-qid="${q.id}" data-lid="${l.id}"><span>Falta ${falta.faltan} en ${q.nombre.toLowerCase()}<small>Toca para ver quién podría y por qué no</small></span><span class="cod">−${falta.faltan}</span></button>` : ''}`;
         })}</section>`;
@@ -6211,7 +6226,7 @@ function htmlDia(A, f) {
   });  const nt = H`<section class="notrab"><h4 class="rot">No trabajan este día (${noTrabajan.length})</h4><ul>${noTrabajan.map(({ p, porque }) => H`<li><button type="button" class="enlace" data-accion="abrir-celda" data-pid="${p.id}" data-f="${f}">${p.nombre}</button><span class="gris">${porque}</span></li>`)}</ul></section>`;
   // obligatorias de este día que no cuelgan de ninguna plaza (descanso semanal, días seguidos…)
   const sueltas = A.obligatorias.filter((a) => a.fecha === f && !mostrados.has(a.k));
-  const delDia = sueltas.length ? H`<section class="avisos-dia"><h4 class="rot">Sin cumplir este día (${sueltas.length})</h4>${sueltas.map((a) => H`<div class="plaza-aviso"><span>${presente(a.texto)}</span><button type="button" class="mini si" data-accion="nota" data-k="${a.k}">Arreglar</button></div>`)}</section>` : '';
+  const delDia = sueltas.length ? H`<section class="avisos-dia"><h4 class="rot">Sin cumplir este día (${sueltas.length})</h4>${sueltas.map((a) => H`<div class="plaza-aviso"><span>${presente(a.texto)}${a.entradaTemprana ? ` Podría entrar a las ${a.entradaTemprana} como pronto.` : ''}</span><button type="button" class="mini si" data-accion="nota" data-k="${a.k}">Arreglar</button></div>`)}</section>` : '';
   return H`<div class="dia">${cab}${delDia}${bloques}${nt}</div>`;
 }
 
@@ -6363,7 +6378,7 @@ function htmlCelda(A, pid, f) {
   const bloqueAvisos = [...avisos, ...deNombre].map((av) => {
     const arr = av.gravedad !== 'hueco' ? arreglos(estado, mes, av) : [];
     ult.arreglos[av.k] = arr;
-    return H`<div class="aviso ${av.gravedad === 'preferencia' ? 'p' : ''}">${av.num ? H`<b>${av.num}.</b> ` : ''}${av.texto}</div>
+    return H`<div class="aviso ${av.gravedad === 'preferencia' ? 'p' : ''}">${av.num ? H`<b>${av.num}.</b> ` : ''}${av.texto}${av.entradaTemprana ? ` Podría entrar a las ${av.entradaTemprana} como pronto.` : ''}</div>
       ${arr.length ? H`<p class="rot">Arreglos que no añaden obligatorias nuevas</p>${arr.map((o, i) => botonArreglo(av.k, o, i))}` : ''}
       ${av.gravedad === 'preferencia' ? H`<div class="botones"><button type="button" class="mini" data-accion="dejar-asi" data-k="${av.k}">Dejar así</button></div>` : ''}
       ${av.gravedad === 'obligatoria' && av.personaId && av.fecha && av.fecha.startsWith(mes) ? H`<div class="botones"><button type="button" class="mini si" data-accion="reparar-aviso" data-k="${av.k}">Reparar desde el ${fechaCorta(av.fecha)}</button></div>` : ''}`;
@@ -6405,6 +6420,7 @@ function htmlCelda(A, pid, f) {
     <p class="ed-cab">Cambiar el turno</p>
     <h3>${p.nombre} · ${fechaLarga(f)}</h3>
     <p class="ed-ahora">Ahora: <b>${esPrev && !a && !hayMesAnterior(estado, mes) ? 'sin dato' : ahoraTxt}</b>${a && a.fijado ? ' · fijado' : ''}${a && a.mano ? ' · cambiado a mano' : ''}.${esPrev ? H` <span class="gris">Es del mes anterior: cuenta para el descanso, los días seguidos y los libres de la primera semana de ${nombreMes(mes, false)}.</span>` : ''}</p>
+    ${(() => { if (esPrev) return ''; const hm = horasMes(A, new Map(equidad(estado, mes, A.asig).map((x) => [x.personaId, x])), pid); return hm ? H`<p class="ed-horas ${hm.sobre ? 'rom' : 'gris'}">Horas del mes: <b>${hm.largo.replace(' del contrato este mes', ' este mes').replace(' este mes (sin horas fijas)', ' (sin horas fijas)')}</b>${hm.sobre ? ' · pasa del contrato' : ''}.</p>` : ''; })()}
     ${au && a ? H`<div class="aviso">Tiene ${AUS_NOMBRE[au.tipo]} ese día.</div>` : ''}
     ${pubPrev ? H`<div class="aviso">${cap(nombreMes(mesAnterior(mes)))} está publicado: este día era ${pubPrevTxt}. Cambiarlo es un cambio de lo publicado${pubPrevLibre ? ': poner turno en un libre ya publicado exige avisar por escrito con 48 h y dar otro libre en las 2 semanas siguientes (Conv. Baleares art. 16)' : ''}. Quedará pendiente de publicar en ${nombreMes(mesAnterior(mes))}.</div>` : ''}
     <p class="rot">¿Qué turno le pones a ${nombre1}?</p>
@@ -6448,7 +6464,7 @@ function htmlMisTurnos(A, pid) {
     <ul class="mis-turnos">${r.filas.map((x) => H`<li class="${x.trabaja ? 'tr' : 'li'}"><button type="button" class="enlace" data-accion="abrir-celda" data-pid="${pid}" data-f="${x.f}"><b>${fechaCorta(x.f)}</b> <span>${x.txt}</span></button></li>`)}</ul>
     <p class="rot">Para mandárselo</p>
     <textarea class="mis-texto" readonly rows="6" aria-label="Turnos de ${r.p.nombre}">${r.plano}</textarea>
-    <div class="botones"><button type="button" class="accion" data-accion="copiar-turnos" data-pid="${pid}">Copiar el texto</button>${typeof navigator !== 'undefined' && navigator.share ? H`<button type="button" class="accion sec" data-accion="compartir-turnos" data-pid="${pid}">Compartir…</button>` : ''}</div>`;
+    ${A.pub && A.difs.some((d) => d.personaId === pid) ? H`<div class="botones"><button type="button" class="accion sec" data-accion="volver-publicado" data-pid="${pid}">Volver lo de ${r.p.nombre.split(' ')[0]} a lo publicado (${plural(A.difs.filter((d) => d.personaId === pid).length, 'celda')})</button></div>` : ''}<div class="botones"><button type="button" class="accion" data-accion="copiar-turnos" data-pid="${pid}">Copiar el texto</button>${typeof navigator !== 'undefined' && navigator.share ? H`<button type="button" class="accion sec" data-accion="compartir-turnos" data-pid="${pid}">Compartir…</button>` : ''}</div>`;
 }
 
 function botonArreglo(k, o, i) {
@@ -6518,7 +6534,7 @@ function htmlAviso(A, k) {
   ult = { ops: [], arreglos: { [k]: arr }, cands: [], celda: null };
   return H`<button type="button" class="enlace" data-accion="volver">‹ ${esMovil() ? 'Cerrar' : 'Volver al resumen'}</button>
     <h3>${p ? p.nombre : 'Aviso'}${av.fecha ? H` · ${fechaLarga(av.fecha)}${av.hasta ? H` a ${fechaLarga(av.hasta)}` : ''}` : ''}</h3>
-    <div class="aviso ${av.gravedad === 'preferencia' ? 'p' : ''}">${av.num ? H`<b>${av.num}.</b> ` : ''}${av.texto}${av.gravedad === 'preferencia' ? H` <i>Preferencia.</i>` : ''}</div>
+    <div class="aviso ${av.gravedad === 'preferencia' ? 'p' : ''}">${av.num ? H`<b>${av.num}.</b> ` : ''}${av.texto}${av.entradaTemprana ? ` Podría entrar a las ${av.entradaTemprana} como pronto.` : ''}${av.gravedad === 'preferencia' ? H` <i>Preferencia.</i>` : ''}</div>
     ${arr.length ? H`<p class="rot">Arreglos que no añaden obligatorias nuevas</p>${arr.map((o, i) => botonArreglo(k, o, i))}` : av.gravedad === 'obligatoria' ? H`<p class="gris">No hay un arreglo de uno o dos cambios que no rompa otra obligatoria. Puedes tocar las celdas de ${p ? p.nombre : 'la persona'} y ver qué rompe cada opción.</p>` : ''}
     ${av.gravedad === 'obligatoria' && p && av.fecha && av.fecha.startsWith(mes) ? H`<div class="botones"><button type="button" class="accion sec" data-accion="reparar-aviso" data-k="${k}">Reparar desde el ${fechaCorta(av.fecha)}</button></div><p class="peq gris">Quita lo que no cumple y busca quién lo cubre cambiando lo mínimo; verás la lista antes de aceptar.</p>` : ''}
     ${explicacionReparto(A, av, p)}
@@ -6795,6 +6811,22 @@ const accionesCuadrante = {
     const A = app.ultimoAnalisis;
     const hayProb = A ? (diasConProblema(A, app.mes).oblig.length + diasConProblema(A, app.mes).faltas.length) > 0 : false;
     app.miniMes = !(app.miniMes === undefined ? hayProb : app.miniMes);
+    pintar();
+  },
+  'volver-publicado': async (el) => {
+    if (!puedeActuar()) return;
+    const A = app.ultimoAnalisis;
+    if (!A || !A.pub) return;
+    const pid = el.dataset.pid || null;
+    const difs = A.difs.filter((d) => !pid || d.personaId === pid);
+    if (!difs.length) return;
+    const quien = pid ? (app.estado.personas.find((x) => x.id === pid) || { nombre: 'esa persona' }).nombre : 'todo el mes';
+    const ok = await confirmar({ titulo: 'Volver a lo publicado', texto: H`<p>Se deshacen <b>${plural(difs.length, 'celda')}</b> de ${quien}: vuelven a como estaban en la publicación del ${momentoES(A.pub.en)}.</p><p>Se puede deshacer arriba («Deshacer»).</p>`, si: 'Volver a lo publicado', no: 'Cancelar' });
+    if (!ok) return;
+    const cambios = difs.map((d) => ({ pid: d.personaId, f: d.fecha, valor: d.antes && d.antes.turnoId ? { turnoId: d.antes.turnoId, puestoId: d.antes.puestoId, ...(d.antes.localId ? { localId: d.antes.localId } : {}) } : null }));
+    aplicar(cambios, `volver a lo publicado (${quien})`, `Vuelto a lo publicado: ${plural(difs.length, 'celda')} de ${quien}.`);
+    app.sel = null;
+    mensaje(`Hecho: ${plural(difs.length, 'celda')} de ${quien} vuelven a lo publicado.`);
     pintar();
   },
   'mis-turnos': (el) => seleccionar({ tipo: 'persona', pid: el.dataset.pid }),
@@ -7692,6 +7724,23 @@ function textoDif(d, copiaAntes, copiaDespues, estado) {
   return `${nombre ? nombre.nombre : d.personaId} · ${fechaCorta(d.fecha)}: ${desc(d.antes, tA)} → ${desc(d.despues, tD)}`;
 }
 
+
+/** M-54: un texto por persona afectada, para copiar y mandárselo (la aplicación no envía nada). */
+function avisosPorPersona(difs, copiaAntes, copiaDespues, estado, mes) {
+  const por = new Map();
+  for (const d of difs) { if (!por.has(d.personaId)) por.set(d.personaId, []); por.get(d.personaId).push(d); }
+  return [...por.entries()].map(([pid, ds]) => {
+    const p = [...((copiaDespues && copiaDespues.personas) || []), ...((copiaAntes && copiaAntes.personas) || []), ...estado.personas].find((x) => x.id === pid);
+    const nombre = p ? p.nombre : pid;
+    const lineas = ds.map((d) => '- ' + textoDif(d, copiaAntes, copiaDespues, estado).replace(/^[^·]*· /, ''));
+    return { nombre, texto: `Hola ${nombre.split(' ')[0]}, hay cambios en tu cuadrante de ${nombreMes(mes, false)}:\n${lineas.join('\n')}\nSi no te va bien, dímelo.` };
+  });
+}
+function htmlAvisosPersonas(lista) {
+  if (!lista.length) return '';
+  return H`<details class="aviso-personas"><summary>Texto para avisar a cada persona (${lista.length})</summary>${lista.map((x) => H`<div class="ap"><b>${x.nombre}</b> <button type="button" class="mini" data-accion="copiar-aviso" data-texto="${x.texto}">Copiar</button><pre class="peq">${x.texto}</pre></div>`)}<p class="peq gris">Partida no envía mensajes: copia el texto y mándalo por donde habláis. Cambiar un libre ya publicado exige avisar por escrito.</p></details>`;
+}
+
 function htmlPublicar(A, detalle = false) {
   const { estado, mes } = app;
   const m = estado.meses[mes] || {};
@@ -7708,7 +7757,8 @@ function htmlPublicar(A, detalle = false) {
       ${pub ? H`<p>Publicado el ${momentoES(pub.en)}${pub.motivo ? H` (${pub.motivo})` : ''}. ${A.difs.length ? H`<b>${plural(A.difs.length, 'cambio')} desde entonces</b> (subrayados en la rejilla).` : 'Sin cambios desde entonces.'}</p>` : H`<p>Sin publicar.</p>`}
       <p class="${ant.corta ? 'rom' : 'gris'}">${lineaAnt}</p>
       <div class="botones">${hay && pub && !A.difs.length ? '' : hay ? H`<button type="button" class="accion" data-accion="abrir-publicar">${pub ? 'Publicar los cambios' : `Publicar ${nombreMes(mes, false)}`}</button>` : H`<button type="button" class="accion" disabled>Publicar ${nombreMes(mes, false)}</button> <span class="peq gris">Primero genera el cuadrante.</span>`}
-      ${pubs.length ? H`<button type="button" class="enlace" data-accion="abrir-historial">Historial</button>` : ''}</div>`;
+      ${pubs.length ? H`<button type="button" class="enlace" data-accion="abrir-historial">Historial</button>` : ''}</div>
+      ${pub && A.difs.length ? H`<div class="botones"><button type="button" class="accion sec" data-accion="volver-publicado">Volver todo a lo publicado (${plural(A.difs.length, 'celda')})</button></div>` : ''}`;
   }
 
   if (app.sel && app.sel.tipo === 'historial') {
@@ -7719,7 +7769,7 @@ function htmlPublicar(A, detalle = false) {
         const previa = i > 0 ? pubs[i - 1] : null;
         const difs = previa ? diferencias(previa, p.copia.asignaciones, { turnos: p.copia.turnos }) : [];
         return H`<li><button type="button" data-accion="ver-pub" data-i="${i}"><span class="num">${i + 1}</span><span><b>${momentoES(p.en)}</b>${i === pubs.length - 1 ? ' · vigente' : ''}<br>${p.motivo || 'Sin motivo'}${previa ? H` · ${plural(difs.length, 'cambio')} respecto a la anterior` : (/primera publicaci/i.test(p.motivo || '') ? '' : ' · primera publicación')}${p.notas && p.notas.length ? H`<br><span class="pre">Publicada ${p.notas.join('; ')}.</span>` : ''}</span></button>
-          ${abierta === i && previa ? H`<ul class="peq" style="margin:0 0 8px 24px;padding:0">${difs.length ? difs.map((d) => H`<li>${textoDif(d, previa.copia, p.copia, estado)}</li>`) : H`<li>Sin cambios.</li>`}</ul>` : ''}</li>`;
+          ${abierta === i && previa ? H`<ul class="peq" style="margin:0 0 8px 24px;padding:0">${difs.length ? difs.map((d) => H`<li>${textoDif(d, previa.copia, p.copia, estado)}</li>`) : H`<li>Sin cambios.</li>`}</ul>${htmlAvisosPersonas(avisosPorPersona(difs, previa.copia, p.copia, estado, mes))}` : ''}</li>`;
       })}</ul>`;
   }
 
@@ -7733,6 +7783,7 @@ function htmlPublicar(A, detalle = false) {
     <form id="form-publicar" novalidate>
     ${republica ? H`<p class="rot">Cambios desde la publicación del ${momentoES(pub.en)} (${A.difs.length})</p>
       <ul class="peq" style="padding-left:18px;margin:0 0 8px">${lineasCambios(A.difs, pub, estado).slice(0, 40).map((l) => H`<li>${l}</li>`)}${lineasCambios(A.difs, pub, estado).length > 40 ? H`<li>… y más.</li>` : ''}</ul>
+      ${htmlAvisosPersonas(avisosPorPersona(A.difs, pub.copia, null, estado, mes))}
       ${avisosPub.length ? H`<p class="peq gris">Cambiar un día libre ya publicado exige avisar por escrito con 48 h y dar otro libre en las 2 semanas siguientes (Conv. Baleares art. 16: obligatorio). Cualquier otro cambio, mejor con 72 h (recomendable).</p>` : ''}
       ${avisosPub.map((a) => H`<div class="aviso ${a.gravedad === 'preferencia' ? 'p' : ''}">${a.texto}${a.gravedad === 'preferencia' ? ' (recomendable, no obligatorio)' : ''}</div>`)}
       ${avisosPub.some((a) => a.gravedad === 'obligatoria') ? H`<label class="chk"><input type="checkbox" name="preaviso"> Lo he comunicado por escrito y con el motivo a las personas afectadas</label><p class="error" id="err-preaviso" hidden></p>` : ''}` : ''}
@@ -7825,6 +7876,10 @@ const accionesPublicar = {
   'abrir-historial': () => { app.sel = { tipo: 'historial' }; abierta = -1; pintar(); },
   // R3A-01: tocar una versión antigua la enseña en la rejilla, solo lectura
   'ver-pub': (el) => { const i = Number(el.dataset.i); const pubs = (app.estado.meses[app.mes] || {}).publicaciones || []; abierta = abierta === i ? -1 : i; app.verVersion = abierta >= 0 && abierta < pubs.length - 1 ? { mes: app.mes, i: abierta } : null; pintar(); },
+  'copiar-aviso': async (el) => {
+    try { await navigator.clipboard.writeText(el.dataset.texto || ''); el.textContent = 'Copiado ✓'; }
+    catch { el.textContent = 'Selecciona el texto y cópialo'; }
+  },
   'ver-vigente': () => { app.verVersion = null; abierta = -1; pintar(); },
 };
 
@@ -14801,8 +14856,14 @@ function motorVoz() {
   return delNavegador() ? 'navegador' : null;
 }
 
-const OTRA_FORMA = 'También puedes dictar con las teclas Windows + H, o con el micrófono del teclado del móvil.';
-const SIN_PERMISO = 'El navegador no deja usar el micrófono (permiso denegado). Puedes permitirlo junto a la barra de direcciones. ' + OTRA_FORMA;
+const ES_MOVIL = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+// En el móvil la salida segura es el micrófono del propio teclado: va en cualquier navegador y no pide permisos a la página.
+const OTRA_FORMA = ES_MOVIL
+  ? 'Siempre puedes dictar con el micrófono del teclado del móvil: toca el recuadro de texto y pulsa el icono del micrófono del teclado.'
+  : 'También puedes dictar con las teclas Windows + H, o con el micrófono del teclado del móvil.';
+const SIN_PERMISO = ES_MOVIL
+  ? 'El móvil no deja usar el micrófono desde esta página. Toca el candado junto a la dirección, luego «Permisos», «Micrófono» y «Permitir». Si el móvil dice «cierra las superposiciones», hay otra app dibujando encima (burbujas de chat, filtro de luz azul, grabador de pantalla): ciérrala y vuelve a pulsar. ' + OTRA_FORMA
+  : 'El navegador no deja usar el micrófono (permiso denegado). Puedes permitirlo junto a la barra de direcciones. ' + OTRA_FORMA;
 const FALLOS = {
   'not-allowed': SIN_PERMISO,
   'service-not-allowed': SIN_PERMISO,
@@ -14898,7 +14959,7 @@ Object.defineProperty(__exp, "OTRA_FORMA", { enumerable: true, get: () => OTRA_F
 Object.defineProperty(__exp, "dictar", { enumerable: true, get: () => dictar });
 });
 
-window.PARTIDA_VERSION = "2026-12-12 15:15";
+window.PARTIDA_VERSION = "2026-12-12 16:04";
 __req("app/principal.js");
 </script>
 <script src="registro-sw.js"></script>
