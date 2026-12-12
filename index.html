@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-dAwx4HSi2iwS5KqbujX6t9nxmbD80upDWYilqmoJbhk=' 'sha256-btexc+WYS/jsPFvXq3MtYLg9XN5d03jZymLvVVNU4mw=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-dAwx4HSi2iwS5KqbujX6t9nxmbD80upDWYilqmoJbhk=' 'sha256-n8JzIM2XDPtgHKb+Q/RT0WaBddpEuQzY5tbNH64tiS4=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -696,6 +696,38 @@ button.ed-b:hover{background:var(--azul-f);border-color:var(--azul)}
   .rej tr.grupo th{position:static;padding-left:0}
   .rej tr.grupo .gl{position:sticky;left:10px;display:inline-block}
 }
+
+/* móvil: contadores de avisos que se tocan, mes de un vistazo, aviso en la plaza y «sus turnos» */
+.chips-avisos{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px 4px}
+.chip{border:1px solid var(--linea);background:#fff;border-radius:16px;padding:0 12px;min-height:44px;font-size:13px;line-height:18px}
+.chip b{font-size:15px}
+.chip.rojo{border-color:var(--rojo);color:var(--rojo)}
+.chip.ambar{background:var(--marca);border-color:var(--tinta);color:var(--tinta)}
+.chip.gris{color:var(--gris)}
+.chip.cero{color:var(--gris);border-style:dashed;opacity:.7}
+.mini-mes{padding:0 12px 8px}
+.mini-mes-cab{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;background:none;border:0;border-bottom:1px solid var(--suave);text-align:left;font-size:13px;font-weight:600;padding:0}
+.mini-rejilla{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:6px}
+.mini-rejilla .dl{text-align:center;font-size:11px;color:var(--gris)}
+.mini-rejilla .d{min-height:40px;border:1px solid var(--suave);background:#fff;font-size:14px;padding:0;position:relative}
+.mini-rejilla .d.vacio{border:0;background:none}
+.mini-rejilla .d.cerr{background:repeating-linear-gradient(135deg,#fff 0 3px,#d9dce1 3px 4px);color:var(--gris)}
+.mini-rejilla .d.a{background:var(--marca)}
+.mini-rejilla .d.r{box-shadow:inset 0 0 0 2px var(--rojo);font-weight:700}
+.mini-rejilla .d[aria-current=date]{outline:2px solid var(--tinta);outline-offset:1px}
+.pt{display:inline-block;width:10px;height:10px;vertical-align:middle;border:1px solid var(--tinta)}
+.pt.r{box-shadow:inset 0 0 0 2px var(--rojo);border-color:var(--rojo)}
+.pt.a{background:var(--marca)}
+.plaza-aviso{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 6px 6px;font-size:12px;line-height:17px;border-bottom:1px solid var(--suave);box-shadow:inset 3px 0 0 var(--rojo);color:var(--rojo)}
+.plaza-aviso .mini{flex:0 0 auto;min-height:44px}
+.mis-turnos{list-style:none;margin:0 0 8px;padding:0}
+.mis-turnos li{border-bottom:1px solid var(--suave)}
+.mis-turnos li.li{color:var(--gris)}
+.mis-turnos li button{display:flex;gap:10px;width:100%;text-align:left;min-height:40px;align-items:center}
+.mis-turnos li b{flex:0 0 64px}
+.mis-texto{width:100%;box-sizing:border-box;font:inherit;font-size:13px;border:1px solid var(--linea);padding:6px}
+.avisos-dia{margin:6px 0}
+.avisos-dia h4{margin:4px 0}
 
 </style>
 </head>
@@ -4412,7 +4444,7 @@ alSalirAsistente(() => { borrarEstadoGuardado(); app.estado = null; app.deshacer
 void ponerEstado;
 
 // R4K-01: mirando una versión antigua del historial solo se puede mirar; salir de la vista la cierra
-const SOLO_MIRAR = new Set(['ver-pub', 'ver-vigente', 'volver', 'abrir-historial', 'imprimir', 'cerrar-mensaje', 'nota', 'ver-grupo', 'ver-faltas', 'ver-mas', 'ver-todas-decididas']);
+const SOLO_MIRAR = new Set(['ver-pub', 'ver-vigente', 'volver', 'abrir-historial', 'imprimir', 'cerrar-mensaje', 'nota', 'mis-turnos', 'copiar-turnos', 'compartir-turnos', 'siguiente-problema', 'dia-mini', 'mini-mes', 'ver-grupo', 'ver-faltas', 'ver-mas', 'ver-todas-decididas']);
 const SALEN = new Set(['ir', 'mes-ant', 'mes-sig', 'ir-mes', 'ir-persona']);
 function avisoSoloLectura() { mensaje('Estás viendo una versión antigua del historial (solo lectura). Pulsa «Volver a la vigente» para cambiar algo.', true); pintar(); }
 function ejecutar(nombre, el, ev) {
@@ -6147,6 +6179,7 @@ function htmlDia(A, f) {
     }
   }
   const varios = hayVarios(estado);
+  const mostrados = new Set(); // avisos ya escritos bajo una plaza
   const cab = H`<h3>${cap(fechaTitulo(f))}</h3>
     <p class="gris">${cerradoDia(estado, f) ? 'Cerrado este día. ' : ''}${nota ? H`${nota}. ` : ''}<button type="button" class="enlace" data-accion="dia-movil" data-f="${sumarDias(f, -1)}">‹ ${fechaCorta(sumarDias(f, -1))}</button> · <button type="button" class="enlace" data-accion="dia-movil" data-f="${sumarDias(f, 1)}">${fechaCorta(sumarDias(f, 1))} ›</button></p>`;
   const bloques = localesVistos(estado).map((l) => {
@@ -6165,15 +6198,64 @@ function htmlDia(A, f) {
           const falta = A.porFalta.get(`${f}|${s.id}|${q.id}|${l.id}`);
           return H`<div class="pu"><span>${q.nombre}</span><span class="gris">${quien.length} de ${n}</span></div>
             ${quien.map(({ p, a, t }) => {
-              const mal = (A.porCelda.get(`${p.id}|${f}`) || []).some((x) => x.gravedad === 'obligatoria');
-              return H`<button type="button" class="plaza ${mal ? 'mal' : ''}" data-accion="abrir-celda" data-pid="${p.id}" data-f="${f}"><span>${p.nombre}${a.fijado ? ' · fijado' : ''}<small>${horario(t)}${mal ? ' · obligatoria sin cumplir' : ''}</small>${barra(t)}</span><span class="cod">${t.codigo}</span></button>`;
+              const oblC = (A.porCelda.get(`${p.id}|${f}`) || []).filter((x) => x.gravedad === 'obligatoria');
+              const mal = oblC.length > 0;
+              if (mal) mostrados.add(oblC[0].k);
+              // el aviso con sus horas, en la propia plaza, y un botón que lleva directo a los arreglos
+              return H`<button type="button" class="plaza ${mal ? 'mal' : ''}" data-accion="abrir-celda" data-pid="${p.id}" data-f="${f}"><span>${p.nombre}${a.fijado ? ' · fijado' : ''}<small>${horario(t)}${mal ? ' · obligatoria sin cumplir' : ''}</small>${barra(t)}</span><span class="cod">${t.codigo}</span></button>${mal ? H`<div class="plaza-aviso"><span>${presente(oblC[0].texto)}${oblC.length > 1 ? ` (y ${oblC.length - 1} más)` : ''}</span><button type="button" class="mini si" data-accion="nota" data-k="${oblC[0].k}">Arreglar</button></div>` : ''}`;
             })}
             ${falta ? H`<button type="button" class="plaza falta" data-accion="abrir-falta" data-f="${f}" data-sid="${s.id}" data-qid="${q.id}" data-lid="${l.id}"><span>Falta ${falta.faltan} en ${q.nombre.toLowerCase()}<small>Toca para ver quién podría y por qué no</small></span><span class="cod">−${falta.faltan}</span></button>` : ''}`;
         })}</section>`;
     });
     return partes;
   });  const nt = H`<section class="notrab"><h4 class="rot">No trabajan este día (${noTrabajan.length})</h4><ul>${noTrabajan.map(({ p, porque }) => H`<li><button type="button" class="enlace" data-accion="abrir-celda" data-pid="${p.id}" data-f="${f}">${p.nombre}</button><span class="gris">${porque}</span></li>`)}</ul></section>`;
-  return H`<div class="dia">${cab}${bloques}${nt}</div>`;
+  // obligatorias de este día que no cuelgan de ninguna plaza (descanso semanal, días seguidos…)
+  const sueltas = A.obligatorias.filter((a) => a.fecha === f && !mostrados.has(a.k));
+  const delDia = sueltas.length ? H`<section class="avisos-dia"><h4 class="rot">Sin cumplir este día (${sueltas.length})</h4>${sueltas.map((a) => H`<div class="plaza-aviso"><span>${presente(a.texto)}</span><button type="button" class="mini si" data-accion="nota" data-k="${a.k}">Arreglar</button></div>`)}</section>` : '';
+  return H`<div class="dia">${cab}${delDia}${bloques}${nt}</div>`;
+}
+
+// ---------------------------------------------------------------- avisos y mes de un vistazo (móvil)
+
+/** Días del mes con cada clase de problema, en orden. */
+function diasConProblema(A, mes) {
+  const dias = (lista) => [...new Set(lista.map((a) => a.fecha).filter((f) => f && f.startsWith(mes)))].sort();
+  return {
+    oblig: dias(A.obligatorias),
+    faltas: dias(A.faltas.filter((a) => a.regla === 'cobertura' || a.regla === 'responsablePorServicio')),
+    prefs: dias(A.preferencias.filter((a) => a.regla !== 'sinMesAnterior')),
+  };
+}
+
+/** Tres contadores que se tocan: cada uno lleva al siguiente día con ese problema. */
+function htmlChips(A) {
+  const { mes } = app;
+  const D = diasConProblema(A, mes);
+  const nPl = A.faltas.filter((a) => a.regla === 'cobertura').reduce((s, a) => s + (a.faltan || 1), 0);
+  const chip = (tipo, n, txt, clase) => H`<button type="button" class="chip ${n ? clase : 'cero'}" data-accion="siguiente-problema" data-tipo="${tipo}" ${n && D[tipo].length ? '' : crudo('disabled')}><b>${num(n, 1)}</b> ${txt}</button>`;
+  return H`<div class="chips-avisos" role="group" aria-label="Avisos del mes: toca uno para ir al siguiente día con ese problema">
+    ${chip('oblig', A.obligatorias.length, A.obligatorias.length === 1 ? 'obligatoria' : 'obligatorias', 'rojo')}${chip('faltas', nPl, nPl === 1 ? 'plaza sin cubrir' : 'plazas sin cubrir', 'ambar')}${chip('prefs', A.preferencias.length, A.preferencias.length === 1 ? 'preferencia' : 'preferencias', 'gris')}
+    <button type="button" class="enlace toque" data-accion="ir-avisos">Lista</button></div>`;
+}
+
+/** El mes en miniatura: cada día con su marca de problema; tocar un día lo abre. */
+function htmlMiniMes(A, actual) {
+  const { estado, mes } = app;
+  const dias = diasDelMes(mes);
+  const D = diasConProblema(A, mes);
+  const oblig = new Set(D.oblig), faltas = new Set(D.faltas);
+  const nProb = new Set([...oblig, ...faltas]).size;
+  const abierto = app.miniMes === undefined ? nProb > 0 : app.miniMes;
+  const cab = H`<button type="button" class="mini-mes-cab" data-accion="mini-mes" aria-expanded="${abierto ? 'true' : 'false'}"><span>Mes de un vistazo · ${nProb ? plural(nProb, 'día con problemas', 'días con problemas') : 'sin problemas'}</span><span aria-hidden="true">${abierto ? '▴' : '▾'}</span></button>`;
+  if (!abierto) return H`<div class="mini-mes">${cab}</div>`;
+  const lead = Math.max(0, diaSemana(dias[0]) - 1);
+  const celdas = [...Array.from({ length: lead }, () => H`<span class="d vacio" aria-hidden="true"></span>`), ...dias.map((f) => {
+    const o = oblig.has(f), fl = faltas.has(f);
+    const que = o ? 'obligatoria sin cumplir' : fl ? 'faltan plazas' : '';
+    return H`<button type="button" class="d ${o ? 'r' : fl ? 'a' : ''} ${cerradoDia(estado, f) ? 'cerr' : ''}" data-accion="dia-mini" data-f="${f}" ${f === actual ? crudo('aria-current="date"') : ''} aria-label="${fechaLarga(f)}${que ? ', ' + que : ''}">${diaNumero(f)}</button>`;
+  })];
+  return H`<div class="mini-mes">${cab}<div class="mini-rejilla" role="group" aria-label="Mes de un vistazo">${DIA_LETRA.slice(1, 8).map((l) => H`<span class="dl" aria-hidden="true">${l}</span>`)}${celdas}</div>
+    <p class="peq gris" style="margin:4px 0 0"><span class="pt r"></span> obligatoria sin cumplir · <span class="pt a"></span> faltan plazas</p></div>`;
 }
 
 // ---------------------------------------------------------------- panel derecho
@@ -6332,7 +6414,41 @@ function htmlCelda(A, pid, f) {
     ${otros.length ? H`<details class="ed-otros" ${otrosAbierto ? crudo('open') : ''}><summary>Cambiar de puesto${varios ? ' o de restaurante' : ''} (${otros.length})</summary><div class="ed-lista">${otros.map(botonOp)}</div></details>` : ''}
     <label class="chk ed-fijar"><input type="checkbox" data-accion="fijar" ${a && a.fijado ? crudo('checked') : ''} ${a ? '' : crudo('disabled')}> Fijar este turno (al rehacer el mes no se toca)</label>
     ${!a ? H`<p class="peq gris">Solo se pueden fijar celdas con turno.</p>` : ''}
-    <p class="peq"><button type="button" class="enlace" data-accion="ir-persona" data-pid="${pid}">Ver la ficha de ${p.nombre}</button> · <button type="button" class="enlace" data-accion="ver-dia" data-f="${f}">Ver el ${fechaCorta(f)} por servicios</button></p></div>`;
+    ${a && t && !esPrev ? H`<div class="botones"><button type="button" class="accion sec" data-accion="liberar-cubrir">No puede venir: quitarle el turno y ver quién lo cubre</button></div><p class="peq gris">Quita este turno (se puede deshacer arriba) y abre la lista de quién podría cubrirlo, con el motivo de quien no puede.</p>` : ''}
+    <p class="peq"><button type="button" class="enlace" data-accion="mis-turnos" data-pid="${pid}">Sus turnos de ${nombreMes(mes, false)}</button> · <button type="button" class="enlace" data-accion="ir-persona" data-pid="${pid}">Ver la ficha de ${p.nombre}</button> · <button type="button" class="enlace" data-accion="ver-dia" data-f="${f}">Ver el ${fechaCorta(f)} por servicios</button></p></div>`;
+}
+
+/** Los turnos de una persona en el mes, en una lista y en texto para mandárselos. */
+function textoTurnosPersona(A, pid) {
+  const { estado, mes } = app;
+  const p = estado.personas.find((x) => x.id === pid);
+  const T = turnoPorId(estado), Q = puestoPorId(estado);
+  const filas = diasDelMes(mes).filter((f) => !fuera(p, f)).map((f) => {
+    const a = asigEn(estado, pid, f), t = a && T.get(a.turnoId), au = ausenciaDe(estado, pid, f);
+    const donde = a && a.puestoId && a.puestoId !== p.puestos[0] ? ' · ' + (Q.get(a.puestoId) || { nombre: '' }).nombre.toLowerCase() : '';
+    const loc = a && a.localId && hayVarios(estado) ? ' · ' + nombreLocal(estado, a.localId) : '';
+    return { f, trabaja: !!t, txt: t ? `${t.codigo} ${horario(t)}${donde}${loc}` : au ? AUS_NOMBRE[au.tipo] : cerradoDia(estado, f) ? 'cerrado' : 'libre' };
+  });
+  const e = equidad(estado, mes, (estado.meses[mes] || {}).asignaciones || {}).find((x) => x.personaId === pid);
+  const dias = filas.filter((x) => x.trabaja).length;
+  const cabecera = `${p.nombre} · ${cap(nombreMes(mes))}`;
+  const resumen = `${plural(dias, 'día')} de trabajo${e && e.horas != null ? ` · ${num(e.horas)} h` : ''}`;
+  const plano = [cabecera, ...filas.map((x) => `${fechaCorta(x.f)}: ${x.txt}`), resumen].join('\n');
+  return { p, filas, resumen, plano };
+}
+
+function htmlMisTurnos(A, pid) {
+  const { estado, mes } = app;
+  if (!estado.personas.some((x) => x.id === pid)) { app.sel = null; return htmlResumen(A); }
+  const r = textoTurnosPersona(A, pid);
+  const pub = A.pub;
+  return H`<button type="button" class="enlace" data-accion="volver">‹ ${esMovil() ? 'Cerrar' : 'Volver al resumen'}</button>
+    <h3>${r.p.nombre} · ${cap(nombreMes(mes))}</h3>
+    <p class="peq gris">${r.resumen}. ${pub ? `Publicado el ${momentoES(pub.en)}${A.difs.length ? '; hay cambios posteriores sin publicar' : ''}.` : 'Borrador: todavía sin publicar.'}</p>
+    <ul class="mis-turnos">${r.filas.map((x) => H`<li class="${x.trabaja ? 'tr' : 'li'}"><button type="button" class="enlace" data-accion="abrir-celda" data-pid="${pid}" data-f="${x.f}"><b>${fechaCorta(x.f)}</b> <span>${x.txt}</span></button></li>`)}</ul>
+    <p class="rot">Para mandárselo</p>
+    <textarea class="mis-texto" readonly rows="6" aria-label="Turnos de ${r.p.nombre}">${r.plano}</textarea>
+    <div class="botones"><button type="button" class="accion" data-accion="copiar-turnos" data-pid="${pid}">Copiar el texto</button>${typeof navigator !== 'undefined' && navigator.share ? H`<button type="button" class="accion sec" data-accion="compartir-turnos" data-pid="${pid}">Compartir…</button>` : ''}</div>`;
 }
 
 function botonArreglo(k, o, i) {
@@ -6445,6 +6561,7 @@ function htmlLadoDetalle(A, s) {
   if (s.tipo === 'falta') return htmlFalta(A, s.f, s.sid, s.qid, s.lid);
   if (s.tipo === 'resp') return htmlFalta(A, s.f, s.sid, null, s.lid, true);
   if (s.tipo === 'aviso') return htmlAviso(A, s.k);
+  if (s.tipo === 'persona') return htmlMisTurnos(A, s.pid);
   if (s.tipo === 'dia') return H`<button type="button" class="enlace" data-accion="volver">‹ Volver al resumen</button>${htmlDia(A, s.f)}`;
   if (s.tipo === 'algo') return htmlAlgo(A);
   if (s.tipo === 'publicar' || s.tipo === 'historial') return htmlPublicar(A, true);
@@ -6532,7 +6649,7 @@ function pintarCuadranteReal(cuerpo) {
   if (movil && !app.verMesMovil) {
     const f = app.diaMovil && app.diaMovil.startsWith(mes) ? app.diaMovil : (hoy().startsWith(mes) ? hoy() : mes + '-01');
     app.diaMovil = f;
-    const avisosMovil = hay ? H`<p class="avisos-movil"><b>Avisos del mes:</b> ${plural(A.obligatorias.length, 'obligatoria')} · ${faltan(A.faltas.filter((a) => a.regla === 'cobertura').reduce((s, a) => s + (a.faltan || 1), 0))} · ${plural(A.preferencias.length, 'preferencia')} <button type="button" class="enlace toque" data-accion="ir-avisos">Ver</button></p>` : '';
+    const avisosMovil = hay ? H`<div class="avisos-movil">${htmlChips(A)}${htmlMiniMes(A, f)}</div>` : '';
     principal = H`${htmlInterruptorVista(false)}${htmlFiltro()}${htmlTira(A, f)}${avisosMovil}${!hay ? H`<div class="vacio"><h2>${cap(nombreMes(mes))} aún no tiene cuadrante</h2><div class="botones"><button type="button" class="accion" data-accion="generar">Generar ${nombreMes(mes, false)}</button></div></div>` : ''}${htmlDia(A, f)}<p style="padding:0 12px"><button type="button" class="enlace toque" data-accion="ver-mes-movil">Ver el mes entero (consulta)</button></p>`;
   } else {
     const mm = estado.meses[mes];
@@ -6655,10 +6772,71 @@ const accionesCuadrante = {
   'dia-movil': (el) => {
     const f = el.dataset.f;
     if (!f.startsWith(app.mes)) { app.mes = f.slice(0, 7); }
-    app.diaMovil = f; app.sel = null; pintar();
+    app.diaMovil = f; app.sel = null; app.miniMes = false; pintar();
   },
   'ir-mes': (el) => { app.mes = el.dataset.mes; app.sel = null; app.mensaje = null; pintar(); },
   'ir-avisos': () => { const l = document.getElementById('lado'); if (l) l.scrollIntoView({ block: 'start' }); },
+  'siguiente-problema': (el) => {
+    const A = app.ultimoAnalisis;
+    if (!A) return;
+    const tipo = el.dataset.tipo;
+    const dias = diasConProblema(A, app.mes)[tipo] || [];
+    if (!dias.length) return;
+    const ahora = app.diaMovil || app.mes + '-01';
+    const f = dias.find((x) => x > ahora) || dias[0];
+    const que = { oblig: 'con obligatoria sin cumplir', faltas: 'con plazas sin cubrir', prefs: 'con preferencias' }[tipo];
+    app.diaMovil = f; app.sel = null; app.miniMes = false;
+    mensaje(`${cap(fechaLarga(f))}: día ${dias.indexOf(f) + 1} de ${dias.length} ${que}. Toca otra vez el contador para ir al siguiente.`);
+    pintar();
+    window.scrollTo(0, 0);
+  },
+  'dia-mini': (el) => { app.diaMovil = el.dataset.f; app.sel = null; app.miniMes = false; pintar(); window.scrollTo(0, 0); },
+  'mini-mes': () => {
+    const A = app.ultimoAnalisis;
+    const hayProb = A ? (diasConProblema(A, app.mes).oblig.length + diasConProblema(A, app.mes).faltas.length) > 0 : false;
+    app.miniMes = !(app.miniMes === undefined ? hayProb : app.miniMes);
+    pintar();
+  },
+  'mis-turnos': (el) => seleccionar({ tipo: 'persona', pid: el.dataset.pid }),
+  'copiar-turnos': async (el) => {
+    const A = app.ultimoAnalisis;
+    if (!A) return;
+    const { plano } = textoTurnosPersona(A, el.dataset.pid);
+    // la respuesta va en el propio botón: el mensaje general sale arriba del todo y no se vería
+    try { await navigator.clipboard.writeText(plano); el.textContent = 'Copiado ✓'; }
+    catch {
+      const ta = document.querySelector('.mis-texto');
+      if (ta) { ta.focus(); ta.select(); }
+      el.textContent = 'Texto seleccionado: cópialo con el menú';
+    }
+  },
+  'compartir-turnos': async (el) => {
+    const A = app.ultimoAnalisis;
+    if (!A || !navigator.share) return;
+    const { plano, p } = textoTurnosPersona(A, el.dataset.pid);
+    try { await navigator.share({ title: `Turnos de ${p.nombre}`, text: plano }); } catch { /* cancelado */ }
+  },
+  'liberar-cubrir': () => {
+    if (!puedeActuar()) return;
+    const c = app.sel;
+    if (!c || c.tipo !== 'celda') return;
+    const { estado } = app;
+    const antes = asigEn(estado, c.pid, c.f);
+    const p = estado.personas.find((x) => x.id === c.pid);
+    const t = antes && estado.turnos.find((x) => x.id === antes.turnoId);
+    if (!antes || !t || !p) return;
+    const texto = textoCambio(estado, { pid: c.pid, f: c.f, valor: null }, antes);
+    const lid = localDe(estado, p, antes);
+    aplicar([{ pid: c.pid, f: c.f, valor: null }], `quitar turno para buscar relevo (${texto})`, `Quitado para buscar quién lo cubre: ${texto}.`);
+    const A2 = analizar(app.estado, app.mes);
+    const sid = (t.cubre || []).find((s) => A2.porFalta.get(`${c.f}|${s}|${antes.puestoId}|${lid}`));
+    if (sid) seleccionar({ tipo: 'falta', f: c.f, sid, qid: antes.puestoId, lid });
+    else {
+      app.sel = null;
+      mensaje(`Quitado: ${texto}. No hace falta cubrirlo, el servicio sigue con la gente necesaria. Puedes deshacerlo arriba.`);
+      pintar();
+    }
+  },
   'ver-mes-movil-no': () => {},
   'ver-mes-movil': () => { app.verMesMovil = !app.verMesMovil; app.sel = null; pintar(); },
   'nota': (el) => {
@@ -14720,7 +14898,7 @@ Object.defineProperty(__exp, "OTRA_FORMA", { enumerable: true, get: () => OTRA_F
 Object.defineProperty(__exp, "dictar", { enumerable: true, get: () => dictar });
 });
 
-window.PARTIDA_VERSION = "2026-12-11 06:51";
+window.PARTIDA_VERSION = "2026-12-12 15:15";
 __req("app/principal.js");
 </script>
 <script src="registro-sw.js"></script>

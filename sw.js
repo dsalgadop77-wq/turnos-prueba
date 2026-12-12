@@ -2,7 +2,7 @@
 // No se usa al abrir dist/partida.html con doble clic (file://), donde un service worker no existe.
 // Estrategia: precachear el HTML y los iconos al instalar; después, «caché primero» y, si no está, la red.
 // Nunca toca los datos del usuario (viven en el almacén local del navegador) ni hace peticiones a otros dominios.
-const VERSION = 'partida-pwa-v1'; // súbela a mano cada vez que se publique un partida.html nuevo
+const VERSION = 'partida-pwa-v2'; // súbela a mano cada vez que se publique un partida.html nuevo
 const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icono-192.png', './icons/icono-512.png', './icons/icono-maskable-512.png'];
 
 self.addEventListener('install', (e) => {
