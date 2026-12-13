@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-UegsAkp32zUZgec7iGh+eu+zLYqaG8edLCjU+SYO4T0=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-ZcKW4uB1U17GYr4Fe8J2HBogSoy5m3srgDucV80PYQQ=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -5901,7 +5901,7 @@ function confirmar({ titulo, texto, si = 'Sí', no = 'Cancelar', peligro = false
     });
     const no_ = d.querySelector('[data-dlg=no]');
     if (no_) no_.addEventListener('click', () => fin(false));
-    const primero = form.querySelector('input,select,textarea') || form.querySelector('[data-dlg=si]');
+    const primero = form.querySelector('input,select,textarea') || (peligro && no_ ? no_ : form.querySelector('[data-dlg=si]'));
     primero && primero.focus();
   });
 }
@@ -6626,7 +6626,8 @@ function htmlFalta(A, f, sid, qid, lid, esResp = false) {
   const nec = necesidadesDelDia(estado, f, lid);
   const varios = hayVarios(estado);
   if (!av) { app.sel = null; return htmlResumen(A); }
-  const cs = esResp ? candidatosResponsable(estado, mes, f, sid, lid) : candidatosFalta(estado, mes, f, sid, qid, lid);
+  const excl = app.sel && app.sel.excluir;
+  const cs = (esResp ? candidatosResponsable(estado, mes, f, sid, lid) : candidatosFalta(estado, mes, f, sid, qid, lid)).filter((x) => !excl || x.personaId !== excl);
   ult = { ops: [], arreglos: {}, cands: cs, celda: null, falta: { f, sid, qid, lid } };
   const T = turnoPorId(estado);
   const ausenteDia = (c) => (c.motivos || []).some((m) => /está de (vacaciones|baja|permiso|ausencia)|concedido librar|no ha empezado|ya no está|todavía no ha empezado|sin alta/i.test(m));
@@ -7008,7 +7009,7 @@ const accionesCuadrante = {
     aplicar([{ pid: c.pid, f: c.f, valor: null }], `quitar turno para buscar relevo (${texto})`, `Quitado para buscar quién lo cubre: ${texto}.`);
     const A2 = analizar(app.estado, app.mes);
     const sid = (t.cubre || []).find((s) => A2.porFalta.get(`${c.f}|${s}|${antes.puestoId}|${lid}`));
-    if (sid) seleccionar({ tipo: 'falta', f: c.f, sid, qid: antes.puestoId, lid });
+    if (sid) seleccionar({ tipo: 'falta', f: c.f, sid, qid: antes.puestoId, lid, excluir: c.pid });
     else {
       app.sel = null;
       mensaje(`Quitado: ${texto}. No hace falta cubrirlo, el servicio sigue con la gente necesaria. Puedes deshacerlo arriba.`);
@@ -14012,10 +14013,11 @@ function construir(an, previo, c, textoTrozo, frase) {
     if (!dedias.length) return noEnt('Falta decir cuándo no puede.', 'Por ejemplo: «Joan no puede los sábados» o «Joan no puede el viernes 12».');
     // días concretos: ausencia de tipo permiso
     for (const m of pers) for (const r of dedias) {
-      const enfermo = hay(/\b(?:malo|mala|enferm[oa]|lesionad[oa]|mal|resfriad[oa]|fiebre|gripe)\b/);
+      const enfermo = hay(/\b(?:malo|mala|enferm[oa]|lesionad[oa]|mal|resfriad[oa]|fiebre|gripe|baja)\b/);
       const a = mk('ausencia', { personaId: null, ausTipo: enfermo ? 'baja' : 'permiso', desde: r.desde, hasta: r.hasta });
       sujeto(a, 'personaId', m, c);
       a.avisos.push(enfermo ? 'Lo guardo como baja médica.' : 'Lo guardo como «permiso o falta» (ese día no se le pone turno).');
+      if (enfermo && r.it && r.it.desdeAbierto && r.desde === r.hasta) { a.abierta = true; a.hasta = sumarDias(r.desde, 365); a.avisos.push('Sin fecha de fin: la dejo abierta (podrás decir «vuelve el…»).'); }
       if (tIds) a.avisos.push('Partida no tiene medios días: se marca el día entero.');
       pasadoAviso(a, r.desde, c); avisosFecha(a, r);
       res.acciones.push(a);
@@ -15136,7 +15138,7 @@ Object.defineProperty(__exp, "OTRA_FORMA", { enumerable: true, get: () => OTRA_F
 Object.defineProperty(__exp, "dictar", { enumerable: true, get: () => dictar });
 });
 
-window.PARTIDA_VERSION = "2026-12-13 06:59";
+window.PARTIDA_VERSION = "2026-12-13 17:38";
 __req("app/principal.js");
 </script>
 <script src="registro-sw.js"></script>
