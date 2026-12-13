@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-xeUHfmR7Ne6MuSWY4xtLorWBkarlaW4bt2IxUkFj/NI=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-UegsAkp32zUZgec7iGh+eu+zLYqaG8edLCjU+SYO4T0=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -755,6 +755,27 @@ button.ed-b:hover{background:var(--azul-f);border-color:var(--azul)}
 .dm details.notrab summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
 details.revisar-mes{margin:16px 0;border-top:2px solid var(--tinta)}
 details.revisar-mes > summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer;padding:0 12px}
+/* ---- Móvil: cabecera compacta para que la primera pantalla sea el día ---- */
+@media screen and (max-width:760px){
+  .cab h1{font-size:20px;line-height:26px}
+  .cab .estado,.cab .nota-cab{font-size:12px;line-height:16px;padding:0}
+  .cab .estado .enlace{min-height:32px}
+  .cab .nota-cab,.mensaje{padding:2px 12px;line-height:18px;font-size:12px}
+  .mensaje .enlace{min-height:32px}
+  .vista-sw button{min-height:40px}
+  .chips-avisos{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;overflow-x:auto}
+  .chips-avisos .chip{min-height:34px;padding:0 10px;font-size:13px;white-space:nowrap}
+  .chips-avisos .chip.cero{display:none}
+  .chips-avisos .enlace{min-height:34px;font-size:13px}
+  .chips-avisos .ok-mes{font-size:13px;color:#1c6b3a;white-space:nowrap}
+  .avisos-movil{padding:4px 12px}
+  .tira button{height:46px}
+}
+@media screen and (max-width:760px){
+  .cab .nota-cab .enlace,.cab .estado .enlace{min-height:28px;min-width:0;padding:0 4px}
+  .cab .nota-cab{gap:0 8px}
+  .cab .estado{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+}
 
 </style>
 </head>
@@ -6373,7 +6394,7 @@ function htmlChips(A) {
   const chip = (tipo, n, txt, clase) => H`<button type="button" class="chip ${n ? clase : 'cero'}" data-accion="siguiente-problema" data-tipo="${tipo}" ${n && D[tipo].length ? '' : crudo('disabled')}><b>${num(n, 1)}</b> ${txt}</button>`;
   return H`<div class="chips-avisos" role="group" aria-label="Avisos del mes: toca uno para ir al siguiente día con ese problema">
     ${chip('oblig', A.obligatorias.length, A.obligatorias.length === 1 ? 'obligatoria' : 'obligatorias', 'rojo')}${chip('faltas', nPl, nPl === 1 ? 'plaza sin cubrir' : 'plazas sin cubrir', 'ambar')}${chip('prefs', A.preferencias.length, A.preferencias.length === 1 ? 'preferencia' : 'preferencias', 'gris')}
-    <button type="button" class="enlace toque" data-accion="ir-avisos">Lista</button></div>`;
+    ${!A.obligatorias.length && !nPl ? H`<span class="ok-mes">✓ Todo cubierto, sin obligatorias</span>` : ''}<button type="button" class="enlace toque" data-accion="ir-avisos">Lista</button></div>`;
 }
 
 /** El mes en miniatura: cada día con su marca de problema; tocar un día lo abre. */
@@ -6385,7 +6406,7 @@ function htmlMiniMes(A, actual) {
   const nProb = new Set([...oblig, ...faltas]).size;
   const abierto = app.miniMes === undefined ? nProb > 0 : app.miniMes;
   const cab = H`<button type="button" class="mini-mes-cab" data-accion="mini-mes" aria-expanded="${abierto ? 'true' : 'false'}"><span>Mes de un vistazo · ${nProb ? plural(nProb, 'día con problemas', 'días con problemas') : 'sin problemas'}</span><span aria-hidden="true">${abierto ? '▴' : '▾'}</span></button>`;
-  if (!abierto) return H`<div class="mini-mes">${cab}</div>`;
+  if (!abierto) return nProb ? H`<div class="mini-mes">${cab}</div>` : '';
   const lead = Math.max(0, diaSemana(dias[0]) - 1);
   const celdas = [...Array.from({ length: lead }, () => H`<span class="d vacio" aria-hidden="true"></span>`), ...dias.map((f) => {
     const o = oblig.has(f), fl = faltas.has(f);
@@ -15115,7 +15136,7 @@ Object.defineProperty(__exp, "OTRA_FORMA", { enumerable: true, get: () => OTRA_F
 Object.defineProperty(__exp, "dictar", { enumerable: true, get: () => dictar });
 });
 
-window.PARTIDA_VERSION = "2026-12-13 06:57";
+window.PARTIDA_VERSION = "2026-12-13 06:59";
 __req("app/principal.js");
 </script>
 <script src="registro-sw.js"></script>
