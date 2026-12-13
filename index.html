@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-EvBR1MN3GkjtrCimQllqqjTXeHEBCjr2VhxWmJuEXTw=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-vKRKJAXdk149k6jdqRGDXDFAjEiUlh9DHeJ8Dywodus=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -12813,7 +12813,7 @@ function empezarVoz() {
   const antes = est.texto.trim() ? est.texto.trim() + ' ' : '';
   est.vozError = ''; est.vozFase = 'escuchando';
   const sesion = dictar({
-    onTexto: (t) => { if (est.voz !== sesion) return; est.texto = (antes + t).slice(0, 600); const c = document.getElementById('asist-texto'); if (c) c.value = est.texto; },
+    onTexto: (t) => { if (est.voz !== sesion) return; est.texto = (antes + t).slice(0, 600); const c = document.getElementById('asist-texto'); if (c) { c.value = est.texto; c.scrollTop = c.scrollHeight; } },
     onEstado: (f) => { if (est.voz !== sesion) return; est.vozFase = f; parpadeoVoz(); },
     onFin: (error) => { if (est.voz !== sesion) return; est.voz = null; est.vozFase = ''; est.vozError = error || ''; if (est.abierto && est.paso === 'escribir') render('#asist-texto'); },
   });
@@ -14884,24 +14884,54 @@ function dictar({ onTexto, onEstado, onFin }) {
 
 function conNavegador({ onTexto, onFin }) {
   const Rec = delNavegador();
-  let vivo = true, error = null;
-  const acabar = () => { if (!vivo) return; vivo = false; onFin(error); };
-  const rec = new Rec();
-  rec.lang = 'es-ES';
-  rec.continuous = true;
-  rec.interimResults = true;
-  rec.onresult = (ev) => {
+  // Chrome corta el dictado solo (silencios, red, Android) y a veces arranca «sordo»: se vuelve a abrir
+  // el reconocedor sin que la persona lo note, conservando lo ya dictado, hasta que ella pare.
+  const MAX_REINICIOS = 40, ESPERA_OIDO_MS = 6000;
+  let vivo = true, error = null, pidioFin = false, acum = '', rec = null, reinicios = 0, reloj = null, espera = null;
+  const acabar = () => { if (!vivo) return; vivo = false; clearTimeout(reloj); clearTimeout(espera); onFin(error); };
+  const unir = (a, b) => (a && b ? a + ' ' + b : a || b);
+  const arrancar = () => {
+    espera = null;
     if (!vivo) return;
-    let t = '';
-    for (let i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript;
-    onTexto(t.trim());
+    const r = new Rec();
+    rec = r;
+    let dicho = '', oyo = false;
+    r.lang = 'es-ES';
+    r.continuous = true;
+    r.interimResults = true;
+    r.onsoundstart = r.onspeechstart = () => { oyo = true; clearTimeout(reloj); };
+    r.onresult = (ev) => {
+      if (!vivo || rec !== r) return;
+      oyo = true; clearTimeout(reloj);
+      let t = '';
+      for (let i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript;
+      dicho = t.trim();
+      onTexto(unir(acum, dicho));
+    };
+    r.onerror = (ev) => {
+      if (rec !== r || ev.error === 'aborted') return;
+      if (ev.error === 'no-speech' && !pidioFin && reinicios < MAX_REINICIOS) return; // se reabre en onend
+      error = fallo(ev.error);
+    };
+    r.onend = () => {
+      if (rec !== r) return;
+      clearTimeout(reloj);
+      acum = unir(acum, dicho);
+      if (vivo && !pidioFin && !error && reinicios < MAX_REINICIOS) { reinicios++; espera = setTimeout(arrancar, 300); return; }
+      acabar();
+    };
+    // arrancó pero no oye nada (pasa en Chrome de Android tras parar y volver a dictar): reabrir
+    reloj = setTimeout(() => { if (rec === r && vivo && !oyo && !pidioFin) { try { r.abort(); } catch { /* ya parado */ } } }, ESPERA_OIDO_MS);
+    try { r.start(); } catch { error = fallo(); setTimeout(acabar, 0); }
   };
-  rec.onerror = (ev) => { if (ev.error !== 'aborted') error = fallo(ev.error); };
-  rec.onend = acabar;
-  try { rec.start(); } catch { error = fallo(); setTimeout(acabar, 0); }
+  arrancar();
   return {
-    parar: () => { try { rec.stop(); } catch { acabar(); } },
-    cancelar: () => { vivo = false; try { rec.abort(); } catch { /* ya parado */ } },
+    parar: () => {
+      pidioFin = true;
+      if (espera) { acabar(); return; }
+      try { rec.stop(); } catch { acabar(); }
+    },
+    cancelar: () => { vivo = false; clearTimeout(reloj); clearTimeout(espera); try { rec.abort(); } catch { /* ya parado */ } },
   };
 }
 
@@ -14959,7 +14989,7 @@ Object.defineProperty(__exp, "OTRA_FORMA", { enumerable: true, get: () => OTRA_F
 Object.defineProperty(__exp, "dictar", { enumerable: true, get: () => dictar });
 });
 
-window.PARTIDA_VERSION = "2026-12-12 16:04";
+window.PARTIDA_VERSION = "2026-12-13 06:50";
 __req("app/principal.js");
 </script>
 <script src="registro-sw.js"></script>
