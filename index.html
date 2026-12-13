@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-vKRKJAXdk149k6jdqRGDXDFAjEiUlh9DHeJ8Dywodus=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-xeUHfmR7Ne6MuSWY4xtLorWBkarlaW4bt2IxUkFj/NI=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -731,6 +731,30 @@ button.ed-b:hover{background:var(--azul-f);border-color:var(--azul)}
 .dia .plaza.camb{box-shadow:inset 3px 0 0 var(--marca)}
 .dia .plaza small .rom,.ed-horas.rom{color:var(--rojo);font-weight:600}
 .ed-horas{margin:4px 0;font-size:13px}
+/* ---- Día en el móvil: compacto, con filtros y una línea por persona ---- */
+.dm .dm-barra{display:flex;align-items:center;gap:6px;padding:6px 0}
+.dm .dm-tit{flex:1;text-align:center}
+.dm .dm-tit h3{font-size:17px;line-height:22px}
+.dm .dm-tit small{display:block;color:var(--gris);font-size:12px}
+.dm .dm-nav{flex:0 0 48px;height:48px;font-size:26px;line-height:1;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:10px}
+.dm .dm-filtros{display:grid;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--linea)}
+.dm .dm-filtros select{width:100%;height:44px;font-size:16px}
+.dm .dm-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.dm .fchip{flex:0 0 auto;min-height:40px;padding:0 14px;border:1px solid var(--linea);border-radius:20px;background:#fff;font-size:14px;color:var(--tinta)}
+.dm .fchip.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.dm .fchip.borrar{border-style:dashed}
+.dm .serv{margin-top:10px}
+.dm .serv > h4{font-size:13px;letter-spacing:.02em;text-transform:uppercase}
+.dm .serv > h4 .ok{color:#1c6b3a}
+.dm .plaza.fila{grid-template-columns:1fr auto 40px;min-height:52px;border-left:5px solid var(--pc,var(--tinta));padding:4px 8px}
+.dm .plaza.fila .nm{font-weight:600;font-size:15px}
+.dm .plaza.fila .nm small{font-weight:400;font-size:12px}
+.dm .plaza.fila .hr{font-size:14px;text-align:right;max-width:120px}
+.dm .plaza.fila.camb{box-shadow:inset -3px 0 0 var(--marca)}
+.dm .dm-vacio{padding:16px 0;text-align:center}
+.dm details.notrab summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+details.revisar-mes{margin:16px 0;border-top:2px solid var(--tinta)}
+details.revisar-mes > summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer;padding:0 12px}
 
 </style>
 </head>
@@ -4447,7 +4471,7 @@ alSalirAsistente(() => { borrarEstadoGuardado(); app.estado = null; app.deshacer
 void ponerEstado;
 
 // R4K-01: mirando una versión antigua del historial solo se puede mirar; salir de la vista la cierra
-const SOLO_MIRAR = new Set(['ver-pub', 'ver-vigente', 'volver', 'abrir-historial', 'imprimir', 'cerrar-mensaje', 'nota', 'mis-turnos', 'copiar-aviso', 'copiar-turnos', 'compartir-turnos', 'siguiente-problema', 'dia-mini', 'mini-mes', 'ver-grupo', 'ver-faltas', 'ver-mas', 'ver-todas-decididas']);
+const SOLO_MIRAR = new Set(['ver-pub', 'ver-vigente', 'volver', 'abrir-historial', 'imprimir', 'cerrar-mensaje', 'nota', 'mis-turnos', 'filtro-dia', 'filtro-dia-quitar', 'copiar-aviso', 'copiar-turnos', 'compartir-turnos', 'siguiente-problema', 'dia-mini', 'mini-mes', 'ver-grupo', 'ver-faltas', 'ver-mas', 'ver-todas-decididas']);
 const SALEN = new Set(['ir', 'mes-ant', 'mes-sig', 'ir-mes', 'ir-persona']);
 function avisoSoloLectura() { mensaje('Estás viendo una versión antigua del historial (solo lectura). Pulsa «Volver a la vigente» para cambiar algo.', true); pintar(); }
 function ejecutar(nombre, el, ev) {
@@ -6230,6 +6254,105 @@ function htmlDia(A, f) {
   return H`<div class="dia">${cab}${delDia}${bloques}${nt}</div>`;
 }
 
+
+// ---------------------------------------------------------------- vista de día para el móvil (diseño compacto)
+const COLORES_PUESTO = ['#1d6fb8', '#b8661d', '#2e8b57', '#8e44ad', '#c0392b', '#16807a', '#7a6a16'];
+function filtroDia() { return app.filtroDia || (app.filtroDia = { puesto: '', serv: '', persona: '' }); }
+
+/** Una fila por persona (una sola vez aunque haga partido), agrupada por servicio, con filtros por puesto, servicio y persona. */
+function htmlDiaMovil(A, f) {
+  const { estado } = app;
+  const T = turnoPorId(estado), Q = puestoPorId(estado);
+  const FL = filtroDia();
+  const nota = estado.necesidades.fechas[f] && estado.necesidades.fechas[f].nota;
+  const personas = estado.personas.filter((x) => activaEnMes(x, f.slice(0, 7)));
+  if (FL.persona && !personas.some((p) => p.id === FL.persona)) FL.persona = '';
+  if (FL.puesto && !(estado.puestos || []).some((q) => q.id === FL.puesto)) FL.puesto = '';
+  if (FL.serv && !(estado.servicios || []).some((x) => x.id === FL.serv)) FL.serv = '';
+  const trabajan = [], libres = [];
+  for (const p of personas) {
+    const a = asigEn(estado, p.id, f);
+    if (a && T.get(a.turnoId)) trabajan.push({ p, a, t: T.get(a.turnoId) });
+    else {
+      const au = ausenciaDe(estado, p.id, f);
+      libres.push({ p, porque: fuera(p, f) ? 'fuera de contrato' : au ? AUS_NOMBRE[au.tipo] : cerradoDia(estado, f) ? 'cerrado' : 'libre' });
+    }
+  }
+  const varios = hayVarios(estado);
+  const mostrados = new Set();
+  const eqDia = new Map(equidad(estado, f.slice(0, 7), A.asig).map((x) => [x.personaId, x]));
+  const colorDe = (qid) => COLORES_PUESTO[Math.max(0, (estado.puestos || []).findIndex((q) => q.id === qid)) % COLORES_PUESTO.length];
+  const primerServ = (t) => (estado.servicios || []).find((x) => (t.cubre || []).includes(x.id));
+  const pasa = (x) => (!FL.persona || x.p.id === FL.persona) && (!FL.puesto || x.a.puestoId === FL.puesto);
+  const chip = (k, v, txt) => H`<button type="button" class="fchip ${FL[k] === v ? 'on' : ''}" data-accion="filtro-dia" data-k="${k}" data-v="${FL[k] === v ? '' : v}" aria-pressed="${FL[k] === v ? 'true' : 'false'}">${txt}</button>`;
+  const hayFiltro = !!(FL.persona || FL.puesto || FL.serv);
+  const cab = H`<div class="dm-barra"><button type="button" class="dm-nav" data-accion="dia-movil" data-f="${sumarDias(f, -1)}" aria-label="Día anterior, ${fechaLarga(sumarDias(f, -1))}">‹</button><div class="dm-tit"><h3>${cap(fechaTitulo(f))}</h3>${cerradoDia(estado, f) || nota ? H`<small>${cerradoDia(estado, f) ? 'Cerrado. ' : ''}${nota || ''}</small>` : ''}</div><button type="button" class="dm-nav" data-accion="dia-movil" data-f="${sumarDias(f, 1)}" aria-label="Día siguiente, ${fechaLarga(sumarDias(f, 1))}">›</button></div>
+    <div class="dm-filtros" role="group" aria-label="Filtros del día">
+      <select data-accion="filtro-dia" data-k="persona" aria-label="Persona"><option value="">Todas las personas</option>${personas.map((p) => H`<option value="${p.id}" ${FL.persona === p.id ? crudo('selected') : ''}>${p.nombre}</option>`)}</select>
+      <div class="dm-chips">${(estado.puestos || []).map((q) => chip('puesto', q.id, q.nombre))}${(estado.servicios || []).map((x) => chip('serv', x.id, x.nombre))}${hayFiltro ? H`<button type="button" class="fchip borrar" data-accion="filtro-dia-quitar">Quitar filtros ✕</button>` : ''}</div>
+    </div>`;
+  const grupos = (estado.servicios || []).filter((x) => !FL.serv || x.id === FL.serv).map((s) => ({ s, filas: [] }));
+  const otros = [];
+  for (const x of trabajan.filter(pasa).sort((a, b) => (tramosRelativos(a.t)[0] || { ini: 0 }).ini - (tramosRelativos(b.t)[0] || { ini: 0 }).ini || a.p.nombre.localeCompare(b.p.nombre))) {
+    const s0 = primerServ(x.t);
+    const g = s0 && grupos.find((gg) => gg.s.id === s0.id);
+    if (g) g.filas.push(x); else if (!FL.serv) otros.push(x);
+  }
+  const fila = ({ p, a, t }) => {
+    const oblC = (A.porCelda.get(`${p.id}|${f}`) || []).filter((x) => x.gravedad === 'obligatoria');
+    const mal = oblC.length > 0;
+    const cambiadaPub = !!A.pub && A.cambiadas.has(`${p.id}|${f}`);
+    if (mal) mostrados.add(oblC[0].k);
+    const q = Q.get(a.puestoId);
+    const partido = tramosRelativos(t).length > 1;
+    const hm = horasMes(A, eqDia, p.id);
+    const etiquetas = [q ? q.nombre : '', hm && hm.sobre ? hm.corto + ' (pasa del contrato)' : '', partido ? 'partido' : '', a.fijado ? 'fijado' : '', cambiadaPub ? 'cambiado' : '', mal ? 'obligatoria sin cumplir' : ''].filter(Boolean).join(' · ');
+    return H`<button type="button" class="plaza fila ${mal ? 'mal' : ''} ${cambiadaPub ? 'camb' : ''}" style="--pc:${colorDe(a.puestoId)}" data-accion="abrir-celda" data-pid="${p.id}" data-f="${f}"><span class="nm">${p.nombre}<small>${etiquetas}</small></span><span class="hr">${horario(t)}</span><span class="cod">${t.codigo}</span></button>${mal ? H`<div class="plaza-aviso"><span>${presente(oblC[0].texto)}${oblC[0].entradaTemprana ? ` Podría entrar a las ${oblC[0].entradaTemprana} como pronto.` : ''}${oblC.length > 1 ? ` (y ${oblC.length - 1} más)` : ''}</span><button type="button" class="mini si" data-accion="nota" data-k="${oblC[0].k}">Arreglar</button></div>` : ''}`;
+  };
+  const bloques = grupos.map(({ s, filas }) => {
+    let nec = 0;
+    for (const l of localesVistos(estado)) { const n = necesidadesDelDia(estado, f, l.id); nec += Object.values(n[s.id] || {}).reduce((acc, v) => acc + (Number(v) || 0), 0); }
+    const cubiertos = trabajan.filter((x) => (x.t.cubre || []).includes(s.id)).length;
+    const faltas = [];
+    if (!FL.persona) {
+      for (const l of localesVistos(estado)) {
+        const resp = A.porResp.get(`${f}|${s.id}|${l.id}`);
+        if (resp) faltas.push(H`<button type="button" class="plaza falta" data-accion="abrir-resp" data-f="${f}" data-sid="${s.id}" data-lid="${l.id}"><span class="nm">Falta un responsable de turno<small>Toca para ver quién podría</small></span><span class="cod">R</span></button>`);
+        for (const q of estado.puestos) {
+          if (FL.puesto && q.id !== FL.puesto) continue;
+          const fa = A.porFalta.get(`${f}|${s.id}|${q.id}|${l.id}`);
+          if (fa) faltas.push(H`<button type="button" class="plaza falta" data-accion="abrir-falta" data-f="${f}" data-sid="${s.id}" data-qid="${q.id}" data-lid="${l.id}"><span class="nm">Falta ${fa.faltan} en ${q.nombre.toLowerCase()}<small>Toca para ver quién podría y por qué no</small></span><span class="cod">−${fa.faltan}</span></button>`);
+        }
+      }
+    }
+    if (!filas.length && !faltas.length && (hayFiltro || !nec)) return '';
+    const estadoS = nec ? (cubiertos >= nec ? H`<span class="ok">${cubiertos}/${nec} ✓</span>` : H`<span class="rom">${cubiertos}/${nec}</span>`) : '';
+    return H`<section class="serv"><h4><span>${s.nombre} <span class="gris">${s.inicio}–${s.fin}</span></span>${estadoS}</h4>${faltas}${filas.map(fila)}</section>`;
+  });
+  const bloqueOtros = otros.length ? H`<section class="serv"><h4><span>Otros turnos</span></h4>${otros.map(fila)}</section>` : '';
+  const sinNada = trabajan.length && !trabajan.some(pasa) ? H`<p class="gris dm-vacio">Nadie coincide con el filtro este día.</p>` : '';
+  const sueltas = A.obligatorias.filter((a) => a.fecha === f && !mostrados.has(a.k) && (!FL.persona || a.personaId === FL.persona));
+  const delDia = sueltas.length ? H`<section class="avisos-dia"><h4 class="rot">Sin cumplir este día (${sueltas.length})</h4>${sueltas.map((a) => H`<div class="plaza-aviso"><span>${presente(a.texto)}${a.entradaTemprana ? ` Podría entrar a las ${a.entradaTemprana} como pronto.` : ''}</span><button type="button" class="mini si" data-accion="nota" data-k="${a.k}">Arreglar</button></div>`)}</section>` : '';
+  const lib = libres.filter((x) => !FL.persona || x.p.id === FL.persona);
+  const nt = lib.length ? H`<details class="notrab"><summary>No trabajan este día (${lib.length})</summary><ul>${lib.map(({ p, porque }) => H`<li><button type="button" class="enlace" data-accion="abrir-celda" data-pid="${p.id}" data-f="${f}">${p.nombre}</button><span class="gris">${porque}</span></li>`)}</ul></details>` : '';
+  void varios;
+  return H`<div class="dia dm">${cab}${delDia}${bloques}${bloqueOtros}${sinNada}${nt}</div>`;
+}
+
+if (typeof document !== 'undefined') {
+  // deslizar a izquierda o derecha sobre el día pasa al siguiente o al anterior
+  let x0 = null, y0 = 0;
+  document.addEventListener('touchstart', (e) => { const t = e.touches[0]; x0 = e.target.closest && e.target.closest('.dm') && !e.target.closest('select,input') ? t.clientX : null; y0 = t.clientY; }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (x0 == null) return;
+    const t = e.changedTouches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0);
+    x0 = null;
+    if (Math.abs(dx) < 80 || dy > 50) return;
+    const b = document.querySelectorAll('.dm .dm-nav')[dx < 0 ? 1 : 0];
+    if (b) b.click();
+  }, { passive: true });
+}
+
 // ---------------------------------------------------------------- avisos y mes de un vistazo (móvil)
 
 /** Días del mes con cada clase de problema, en orden. */
@@ -6566,7 +6689,7 @@ function explicacionReparto(A, av, p) {
 
 function htmlLado(A) {
   const s = app.sel;
-  if (!s) return htmlResumen(A);
+  if (!s) return esMovil() && !app.verMesMovil ? H`<details class="revisar-mes" id="revisar-mes"><summary>Revisar el mes: publicar, cobertura y avisos</summary>${htmlResumen(A)}</details>` : htmlResumen(A);
   if (['celda', 'falta', 'resp', 'aviso', 'dia'].includes(s.tipo) && hayCuadrante(app.estado, app.mes)) {
     return H`<p class="peq" style="float:right;margin:0"><button type="button" class="enlace" data-accion="abrir-publicar">Publicar…</button></p>${htmlLadoDetalle(A, s)}`;
   }
@@ -6666,7 +6789,7 @@ function pintarCuadranteReal(cuerpo) {
     const f = app.diaMovil && app.diaMovil.startsWith(mes) ? app.diaMovil : (hoy().startsWith(mes) ? hoy() : mes + '-01');
     app.diaMovil = f;
     const avisosMovil = hay ? H`<div class="avisos-movil">${htmlChips(A)}${htmlMiniMes(A, f)}</div>` : '';
-    principal = H`${htmlInterruptorVista(false)}${htmlFiltro()}${htmlTira(A, f)}${avisosMovil}${!hay ? H`<div class="vacio"><h2>${cap(nombreMes(mes))} aún no tiene cuadrante</h2><div class="botones"><button type="button" class="accion" data-accion="generar">Generar ${nombreMes(mes, false)}</button></div></div>` : ''}${htmlDia(A, f)}<p style="padding:0 12px"><button type="button" class="enlace toque" data-accion="ver-mes-movil">Ver el mes entero (consulta)</button></p>`;
+    principal = H`${htmlInterruptorVista(false)}${htmlFiltro()}${htmlTira(A, f)}${avisosMovil}${!hay ? H`<div class="vacio"><h2>${cap(nombreMes(mes))} aún no tiene cuadrante</h2><div class="botones"><button type="button" class="accion" data-accion="generar">Generar ${nombreMes(mes, false)}</button></div></div>` : ''}${htmlDiaMovil(A, f)}`;
   } else {
     const mm = estado.meses[mes];
     const cambiado = hay && mm && mm.firma && mm.firma !== firmaDatos(estado, mes);
@@ -6785,13 +6908,15 @@ const accionesCuadrante = {
   'filtro-local': (el) => { app.filtroLocal = el.dataset.lid || null; app.sel = null; pintar(); },
   'dia-cab': (el) => { if (esMovil()) { app.diaMovil = el.dataset.dia; app.verMesMovil = false; pintar(); } else seleccionar({ tipo: 'dia', f: el.dataset.dia }); },
   'ver-dia': (el) => { if (esMovil()) { app.diaMovil = el.dataset.f; app.sel = null; app.verMesMovil = false; pintar(); } else seleccionar({ tipo: 'dia', f: el.dataset.f }); },
+  'filtro-dia': (el) => { const FL = filtroDia(); FL[el.dataset.k] = el.value !== undefined && el.tagName === 'SELECT' ? el.value : (el.dataset.v || ''); pintar(); },
+  'filtro-dia-quitar': () => { app.filtroDia = { puesto: '', serv: '', persona: '' }; pintar(); },
   'dia-movil': (el) => {
     const f = el.dataset.f;
     if (!f.startsWith(app.mes)) { app.mes = f.slice(0, 7); }
     app.diaMovil = f; app.sel = null; app.miniMes = false; pintar();
   },
   'ir-mes': (el) => { app.mes = el.dataset.mes; app.sel = null; app.mensaje = null; pintar(); },
-  'ir-avisos': () => { const l = document.getElementById('lado'); if (l) l.scrollIntoView({ block: 'start' }); },
+  'ir-avisos': () => { const d = document.getElementById('revisar-mes'); if (d) d.open = true; const l = document.getElementById('lado'); if (l) l.scrollIntoView({ block: 'start' }); },
   'siguiente-problema': (el) => {
     const A = app.ultimoAnalisis;
     if (!A) return;
@@ -7090,6 +7215,7 @@ function teclaRejilla(e) {
 Object.defineProperty(__exp, "esMovil", { enumerable: true, get: () => esMovil });
 Object.defineProperty(__exp, "textoPublico", { enumerable: true, get: () => textoPublico });
 Object.defineProperty(__exp, "htmlDia", { enumerable: true, get: () => htmlDia });
+Object.defineProperty(__exp, "htmlDiaMovil", { enumerable: true, get: () => htmlDiaMovil });
 Object.defineProperty(__exp, "pintarCuadrante", { enumerable: true, get: () => pintarCuadrante });
 Object.defineProperty(__exp, "accionesCuadrante", { enumerable: true, get: () => accionesCuadrante });
 Object.defineProperty(__exp, "teclaRejilla", { enumerable: true, get: () => teclaRejilla });
@@ -14989,7 +15115,7 @@ Object.defineProperty(__exp, "OTRA_FORMA", { enumerable: true, get: () => OTRA_F
 Object.defineProperty(__exp, "dictar", { enumerable: true, get: () => dictar });
 });
 
-window.PARTIDA_VERSION = "2026-12-13 06:50";
+window.PARTIDA_VERSION = "2026-12-13 06:57";
 __req("app/principal.js");
 </script>
 <script src="registro-sw.js"></script>
