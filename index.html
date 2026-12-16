@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-e6F6+vJT7lI/G2MbvkBPGahJGWKq8/a0Npbjpy/MsbA=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-sEEYYRF8V99WWtSNFsxhVAp0nHRiEgdzrEaqbN4Q/64=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -739,7 +739,8 @@ button.ed-b:hover{background:var(--azul-f);border-color:var(--azul)}
 .dm .dm-nav{flex:0 0 48px;height:48px;font-size:26px;line-height:1;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:10px}
 .dm .dm-filtros{display:grid;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--linea)}
 .dm .dm-filtros select{width:100%;height:44px;font-size:16px}
-.dm .dm-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.dm .dm-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;touch-action:pan-x}
+.dm .dm-chips .fchip{flex:none}
 .dm .fchip{flex:0 0 auto;min-height:40px;padding:0 14px;border:1px solid var(--linea);border-radius:20px;background:#fff;font-size:14px;color:var(--tinta)}
 .dm .fchip.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
 .dm .fchip.borrar{border-style:dashed}
@@ -763,8 +764,11 @@ details.revisar-mes > summary{min-height:48px;display:flex;align-items:center;fo
   .cab .nota-cab,.mensaje{padding:2px 12px;line-height:18px;font-size:12px}
   .mensaje .enlace{min-height:32px}
   .vista-sw button{min-height:40px}
-  .chips-avisos{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;overflow-x:auto}
-  .chips-avisos .chip{min-height:34px;padding:0 10px;font-size:13px;white-space:nowrap}
+  .chips-avisos{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+  .chips-avisos .chip{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;font-size:14px;white-space:nowrap}
+  .chips-avisos .chip b{font-size:14px}
+  .chips-avisos .enlace{flex:none;white-space:nowrap}
+  .chips-avisos .ok-mes{flex:none}
   .chips-avisos .chip.cero{display:none}
   .chips-avisos .enlace{min-height:34px;font-size:13px}
   .chips-avisos .ok-mes{font-size:13px;color:#1c6b3a;white-space:nowrap}
@@ -6309,7 +6313,7 @@ function htmlDiaMovil(A, f) {
   const hayFiltro = !!(FL.persona || FL.puesto || FL.serv);
   const cab = H`<div class="dm-barra"><button type="button" class="dm-nav" data-accion="dia-movil" data-f="${sumarDias(f, -1)}" aria-label="Día anterior, ${fechaLarga(sumarDias(f, -1))}">‹</button><div class="dm-tit"><h3>${cap(fechaTitulo(f))}</h3>${cerradoDia(estado, f) || nota ? H`<small>${cerradoDia(estado, f) ? 'Cerrado. ' : ''}${nota || ''}</small>` : ''}</div><button type="button" class="dm-nav" data-accion="dia-movil" data-f="${sumarDias(f, 1)}" aria-label="Día siguiente, ${fechaLarga(sumarDias(f, 1))}">›</button></div>
     <div class="dm-filtros" role="group" aria-label="Filtros del día">
-      <select data-accion="filtro-dia" data-k="persona" aria-label="Persona"><option value="">Todas las personas</option>${personas.map((p) => H`<option value="${p.id}" ${FL.persona === p.id ? crudo('selected') : ''}>${p.nombre}</option>`)}</select>
+      <select data-accion="filtro-dia" data-k="persona" aria-label="Persona"><option value="">Todas las personas</option>${[...personas].sort((x, y) => x.nombre.localeCompare(y.nombre, 'es', { sensitivity: 'base' })).map((p) => H`<option value="${p.id}" ${FL.persona === p.id ? crudo('selected') : ''}>${p.nombre}</option>`)}</select>
       <div class="dm-chips">${(estado.puestos || []).map((q) => chip('puesto', q.id, q.nombre))}${(estado.servicios || []).map((x) => chip('serv', x.id, x.nombre))}${hayFiltro ? H`<button type="button" class="fchip borrar" data-accion="filtro-dia-quitar">Quitar filtros ✕</button>` : ''}</div>
     </div>`;
   const grupos = (estado.servicios || []).filter((x) => !FL.serv || x.id === FL.serv).map((s) => ({ s, filas: [] }));
@@ -6363,12 +6367,12 @@ function htmlDiaMovil(A, f) {
 if (typeof document !== 'undefined') {
   // deslizar a izquierda o derecha sobre el día pasa al siguiente o al anterior
   let x0 = null, y0 = 0;
-  document.addEventListener('touchstart', (e) => { const t = e.touches[0]; x0 = e.target.closest && e.target.closest('.dm') && !e.target.closest('select,input') ? t.clientX : null; y0 = t.clientY; }, { passive: true });
+  document.addEventListener('touchstart', (e) => { const t = e.touches[0]; x0 = e.target.closest && e.target.closest('.dm') && !e.target.closest('select,input,.dm-filtros,.dm-chips') ? t.clientX : null; y0 = t.clientY; }, { passive: true });
   document.addEventListener('touchend', (e) => {
     if (x0 == null) return;
     const t = e.changedTouches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0);
     x0 = null;
-    if (Math.abs(dx) < 80 || dy > 50) return;
+    if (Math.abs(dx) < 80 || dy > 50 || Math.abs(dx) < dy * 2.5) return;
     const b = document.querySelectorAll('.dm .dm-nav')[dx < 0 ? 1 : 0];
     if (b) b.click();
   }, { passive: true });
@@ -6394,7 +6398,7 @@ function htmlChips(A) {
   const chip = (tipo, n, txt, clase) => H`<button type="button" class="chip ${n ? clase : 'cero'}" data-accion="siguiente-problema" data-tipo="${tipo}" ${n && D[tipo].length ? '' : crudo('disabled')}><b>${num(n, 1)}</b> ${txt}</button>`;
   return H`<div class="chips-avisos" role="group" aria-label="Avisos del mes: toca uno para ir al siguiente día con ese problema">
     ${chip('oblig', A.obligatorias.length, A.obligatorias.length === 1 ? 'obligatoria' : 'obligatorias', 'rojo')}${chip('faltas', nPl, nPl === 1 ? 'plaza sin cubrir' : 'plazas sin cubrir', 'ambar')}${chip('prefs', A.preferencias.length, A.preferencias.length === 1 ? 'preferencia' : 'preferencias', 'gris')}
-    ${!A.obligatorias.length && !nPl ? H`<span class="ok-mes">✓ Todo cubierto, sin obligatorias</span>` : ''}<button type="button" class="enlace toque" data-accion="ir-avisos">Lista</button></div>`;
+    ${!A.obligatorias.length && !nPl ? H`<span class="ok-mes">✓ Todo cubierto, sin obligatorias</span>` : ''}<button type="button" class="enlace toque" data-accion="ir-avisos">Ver avisos</button></div>`;
 }
 
 /** El mes en miniatura: cada día con su marca de problema; tocar un día lo abre. */
@@ -15148,7 +15152,7 @@ Object.defineProperty(__exp, "OTRA_FORMA", { enumerable: true, get: () => OTRA_F
 Object.defineProperty(__exp, "dictar", { enumerable: true, get: () => dictar });
 });
 
-window.PARTIDA_VERSION = "2026-12-16 06:23";
+window.PARTIDA_VERSION = "2026-12-16 06:33";
 __req("app/principal.js");
 </script>
 <script src="registro-sw.js"></script>
