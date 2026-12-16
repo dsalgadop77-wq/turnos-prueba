@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-ZcKW4uB1U17GYr4Fe8J2HBogSoy5m3srgDucV80PYQQ=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-e6F6+vJT7lI/G2MbvkBPGahJGWKq8/a0Npbjpy/MsbA=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -12944,6 +12944,9 @@ function render(enfocar) {
   const velo = document.getElementById('asistente-velo'); if (velo) velo.hidden = false;
   const foco = (prev && document.getElementById(prev)) || (enfocar && el.querySelector(enfocar)) || el.querySelector('textarea, [data-accion="asistente-hacer"]:not([disabled]), button');
   if (foco && foco.focus) foco.focus();
+  // al repintar se recrea el cuadro y su desplazamiento vuelve arriba: lo llevamos al final (dictado)
+  const ta = document.getElementById('asist-texto');
+  if (ta && est.paso === 'escribir') { ta.scrollTop = ta.scrollHeight; if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => { ta.scrollTop = ta.scrollHeight; }); }
 }
 
 // ---------------------------------------------------------------- flujo
@@ -12956,12 +12959,19 @@ function mostrar(res) {
   est.paso = 'previa';
   render('[data-accion="asistente-hacer"]:not([disabled]), select, input[type=text]');
 }
+/** El cuadro crece con lo dictado (hasta 9 líneas) y se lleva al final; en el móvil se repite tras pintar, porque Chrome Android ignora el primer desplazamiento. */
+function ajustarCuadro(c) {
+  const bajar = () => { c.style.height = 'auto'; c.style.height = Math.min(c.scrollHeight + 4, 220) + 'px'; c.scrollTop = c.scrollHeight; try { c.setSelectionRange(c.value.length, c.value.length); } catch { /* sin selección */ } };
+  bajar();
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(bajar);
+  setTimeout(bajar, 80);
+}
 function parpadeoVoz() { render('#asist-voz'); }
 function empezarVoz() {
   const antes = est.texto.trim() ? est.texto.trim() + ' ' : '';
   est.vozError = ''; est.vozFase = 'escuchando';
   const sesion = dictar({
-    onTexto: (t) => { if (est.voz !== sesion) return; est.texto = (antes + t).slice(0, 600); const c = document.getElementById('asist-texto'); if (c) { c.value = est.texto; c.scrollTop = c.scrollHeight; } },
+    onTexto: (t) => { if (est.voz !== sesion) return; est.texto = (antes + t).slice(0, 600); const c = document.getElementById('asist-texto'); if (c) { c.value = est.texto; ajustarCuadro(c); } },
     onEstado: (f) => { if (est.voz !== sesion) return; est.vozFase = f; parpadeoVoz(); },
     onFin: (error) => { if (est.voz !== sesion) return; est.voz = null; est.vozFase = ''; est.vozError = error || ''; if (est.abierto && est.paso === 'escribir') render('#asist-texto'); },
   });
@@ -15138,7 +15148,7 @@ Object.defineProperty(__exp, "OTRA_FORMA", { enumerable: true, get: () => OTRA_F
 Object.defineProperty(__exp, "dictar", { enumerable: true, get: () => dictar });
 });
 
-window.PARTIDA_VERSION = "2026-12-13 17:38";
+window.PARTIDA_VERSION = "2026-12-16 06:23";
 __req("app/principal.js");
 </script>
 <script src="registro-sw.js"></script>
