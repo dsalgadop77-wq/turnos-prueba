@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-P839e4Er5kG4exYWBEX5sqYReXXyUI/rBVFgLFMoexo=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-ExLiIXoLf7xkpSqFyemeC6dtdQbhKeufKPDCA8sK1qY=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -1076,8 +1076,8 @@ button.pill:hover{filter:brightness(.96)}
 .nec td.cerr,.tira button.cerr,.mini-rejilla .d.cerr{background:repeating-linear-gradient(135deg,var(--sup) 0 3px,var(--raya) 3px 4px)}
 
 /* avatares y fichas de turno */
-.av{display:inline-grid;place-items:center;flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--f);color:var(--x);font-size:11px;font-weight:700;font-style:normal}
-.av::before{content:attr(data-ini)}
+.av[data-ini]{display:inline-grid;place-items:center;flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--f);color:var(--x);font-size:11px;font-weight:700;font-style:normal}
+.av[data-ini]::before{content:attr(data-ini)}
 .ficha{display:inline-grid;place-items:center;position:relative;overflow:hidden;min-width:28px;height:27px;padding:0 3px;border-radius:6px;background:var(--f,var(--sup2));color:var(--x,var(--gris));font-size:12px;line-height:1;font-weight:700;font-style:normal}
 .ficha.f-n{background:var(--c);color:#fff}
 .ficha.f-p{padding-bottom:6px}
@@ -1365,7 +1365,7 @@ body .dm .plaza.fila .nm small{font-size:12px;line-height:15px}
 .mosaico div.mf.mf-cab{min-height:14px}
 .mosaico .tiras{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:1px}
 .mosaico .mf-cab b{display:flex;justify-content:center;font-size:9px;line-height:12px;font-weight:600;color:var(--t3);white-space:nowrap}
-.mosaico .mf-cab b.mal{color:var(--rojo);font-weight:800}
+.mosaico .mf-cab b.mal{color:var(--rojo);font-weight:800;box-shadow:inset 0 -2px var(--rojo)}
 .mosaico .n{display:block;min-width:0;font-size:13px;line-height:16px;font-weight:600;white-space:nowrap;overflow:hidden}
 body .mosaico .n small{display:block;font-weight:400;font-size:11px;line-height:13px;color:var(--t3)}
 .mosaico .n .cnt{display:inline-block;font-size:11px;line-height:14px;min-width:14px;text-align:center;border-radius:7px;background:var(--rojo);color:var(--sup);padding:0}
@@ -1435,6 +1435,9 @@ body .dm .plaza.fila .nm small{line-height:14px}
   .cab .mesnav{display:block!important}
   .cab h1 small{display:inline}
 }
+
+/* imprimir desde el móvil: fuera los botones de la barra y los avisos (en papel no se aplican los estilos de móvil) */
+@media print{.mtop button,.msub,.banda-movil,.inferior,.menu-mas,.velo-mas{display:none!important}}
 
 </style>
 </head>
@@ -6746,10 +6749,9 @@ function pastillaEstado(hay) {
   const nPl = A ? A.faltas.filter((a) => a.regla === 'cobertura').reduce((s, a) => s + (a.faltan || 1), 0) : 0;
   const nDif = pub ? diferencias(pub, (estado.meses[mes] && estado.meses[mes].asignaciones) || {}, estado).length : 0;
   const partes = [];
-  if (nDif) partes.push(plural(nDif, 'cambio') + ' sin publicar');
   if (nObl) partes.push(plural(nObl, 'obligatoria'));
   if (nPl) partes.push(`${num(nPl)} sin cubrir`);
-  return H`<button type="button" class="pastilla ${nObl ? 'rojo' : nPl || nDif ? 'ambar' : 'bien'}" data-accion="revisar" aria-label="Revisar y publicar ${nombreMes(mes)}: ${pub ? 'publicado' : 'borrador'}"><span><b>${pub ? 'Publicado' : 'Borrador'}</b><small>${partes.join(' · ') || 'Todo cubierto ✓'}</small></span>${icono('adelante')}</button>`;
+  return H`<button type="button" class="pastilla ${nObl ? 'rojo' : nPl || nDif ? 'ambar' : 'bien'}" data-accion="revisar" aria-label="Revisar y publicar ${nombreMes(mes)}: ${pub ? 'publicado' : 'borrador'}"><span><b>${pub ? 'Publicado' : 'Borrador'}${nDif ? ` · ${plural(nDif, 'cambio')}` : ''}</b><small>${partes.join(' · ') || 'Todo cubierto ✓'}</small></span>${icono('adelante')}</button>`;
 }
 
 /** Barra superior. «hay» = el mes tiene cuadrante. */
@@ -6952,7 +6954,7 @@ function htmlFiltro() {
   if (ls.length < 2) return '';
   const f = app.filtroLocal && ls.some((l) => l.id === app.filtroLocal) ? app.filtroLocal : '';
   return H`<div class="mensaje" role="group" aria-label="Restaurante"><span><b>Restaurante:</b> ${[{ id: '', nombre: 'los dos' + (ls.length > 2 ? ` (${ls.length})` : '') }, ...ls].map((l, i) => H`${i ? ' · ' : ''}<button type="button" class="enlace" data-accion="filtro-local" data-lid="${l.id}" ${l.id === f ? crudo('aria-pressed="true" style="font-weight:700;color:var(--tinta);text-decoration:none"') : crudo('aria-pressed="false"')}>${l.id ? `${l.nombre} (${letraLocal(estado, l.id)})` : l.nombre}</button>`)}</span>
-    <span class="gris peq">La letra pequeña de abajo en cada celda dice en qué restaurante trabaja.</span></div>`;
+    ${esMovil() ? '' : H`<span class="gris peq">La letra pequeña de abajo en cada celda dice en qué restaurante trabaja.</span>`}</div>`;
 }
 
 function htmlRejilla(A) {
@@ -7312,7 +7314,7 @@ function htmlMosaico(A, personas, eq) {
     return H`<i class="${ausenciaDe(estado, p.id, f) ? 'aus' : cerradoDia(estado, f) ? 'cerr' : ''}"></i>`;
   };
   const grupos = [...estado.puestos.map((q) => ({ q, ps: personas.filter((p) => p.puestos[0] === q.id) })), { q: { id: '', nombre: 'Sin puesto' }, ps: personas.filter((p) => !estado.puestos.some((q) => q.id === p.puestos[0])) }].filter((g) => g.ps.length);
-  return H`<div class="mosaico" style="--n:${dias.length}"><div class="mf mf-cab" aria-hidden="true"><span></span><span class="tiras">${dias.map((f) => H`<b class="${conFalta.has(f) ? 'mal' : ''}">${diaNumero(f) % 7 === 1 || conFalta.has(f) ? diaNumero(f) : ''}</b>`)}</span></div>
+  return H`<div class="mosaico" style="--n:${dias.length}"><div class="mf mf-cab" aria-hidden="true"><span></span><span class="tiras">${dias.map((f) => H`<b class="${conFalta.has(f) ? 'mal' : ''}">${diaNumero(f) % 7 === 1 ? diaNumero(f) : ''}</b>`)}</span></div>
     ${grupos.map(({ q, ps }) => H`<div class="${clasePuesto(estado, q.id)}"><p class="grupo">${q.nombre}</p><ul>${ps.map((x) => {
       const hm = horasMes(A, eq, x.id);
       const n = dias.filter((f) => asigEn(estado, x.id, f)).length;
@@ -7402,9 +7404,10 @@ function htmlChips(A) {
   const { mes } = app;
   const D = diasConProblema(A, mes);
   const nPl = A.faltas.filter((a) => a.regla === 'cobertura').reduce((s, a) => s + (a.faltan || 1), 0);
+  const nPref = A.preferencias.filter((a) => a.regla !== 'sinMesAnterior').length; // la falta del mes anterior tiene su propia nota
   const chip = (tipo, n, txt, clase) => H`<button type="button" class="chip ${n ? clase : 'cero'}" data-accion="siguiente-problema" data-tipo="${tipo}" ${n && D[tipo].length ? '' : crudo('disabled')}><b>${num(n, 1)}</b> ${txt}</button>`;
   return H`<div class="chips-avisos" role="group" aria-label="Avisos del mes: toca uno para ir al siguiente día con ese problema">
-    ${chip('oblig', A.obligatorias.length, A.obligatorias.length === 1 ? 'obligatoria' : 'obligatorias', 'rojo')}${chip('faltas', nPl, nPl === 1 ? 'plaza sin cubrir' : 'plazas sin cubrir', 'ambar')}${chip('prefs', A.preferencias.length, A.preferencias.length === 1 ? 'preferencia' : 'preferencias', 'gris')}
+    ${chip('oblig', A.obligatorias.length, A.obligatorias.length === 1 ? 'obligatoria' : 'obligatorias', 'rojo')}${chip('faltas', nPl, nPl === 1 ? 'plaza sin cubrir' : 'plazas sin cubrir', 'ambar')}${chip('prefs', nPref, nPref === 1 ? 'preferencia' : 'preferencias', 'gris')}
     ${!A.obligatorias.length && !nPl ? H`<span class="ok-mes">✓ Todo cubierto, sin obligatorias</span>` : ''}</div>`;
 }
 
@@ -7814,7 +7817,8 @@ function pintarCuadrante(cuerpo) {
     const pubs = real.meses[app.mes].publicaciones;
     const p = pubs[vv.i];
     app.estado = { ...real, meses: { ...real.meses, [app.mes]: { ...real.meses[app.mes], asignaciones: JSON.parse(JSON.stringify(p.copia.asignaciones || {})), publicaciones: pubs.slice(0, vv.i + 1) } } };
-    try { pintarCuadranteReal(cuerpo); } finally { app.estado = real; }
+    app.pubsTodas = pubs; // el historial sigue enseñando todas, no solo las anteriores a la que se mira
+    try { pintarCuadranteReal(cuerpo); } finally { app.estado = real; app.pubsTodas = null; }
     const env = document.getElementById('env');
     const donde = env || cuerpo.querySelector('.principal > *');
     if (donde) donde.insertAdjacentHTML('beforebegin', String(H`<p class="version-antigua" role="status"><b>Versión ${vv.i + 1} de ${pubs.length}</b> (publicada el ${momentoES(p.en)}): solo lectura. <button type="button" class="enlace" data-accion="ver-vigente">Volver a la vigente</button></p>`));
@@ -8984,13 +8988,14 @@ function htmlPublicar(A, detalle = false) {
   }
 
   if (app.sel && app.sel.tipo === 'historial') {
+    const todas = app.pubsTodas || pubs;
     return H`<button type="button" class="enlace" data-accion="volver">‹ Volver al resumen</button>
       <h3>Historial de ${nombreMes(mes)}</h3>
       <p class="peq gris">Cada publicación guarda una copia completa (turnos con sus horas, puestos y nombres): cambiar después un turno o borrar a alguien no altera lo publicado.</p>
-      <ul class="notas">${[...pubs].map((p, i) => ({ p, i })).reverse().map(({ p, i }) => {
-        const previa = i > 0 ? pubs[i - 1] : null;
+      <ul class="notas">${[...todas].map((p, i) => ({ p, i })).reverse().map(({ p, i }) => {
+        const previa = i > 0 ? todas[i - 1] : null;
         const difs = previa ? diferencias(previa, p.copia.asignaciones, { turnos: p.copia.turnos }) : [];
-        return H`<li><button type="button" data-accion="ver-pub" data-i="${i}"><span class="num">${i + 1}</span><span><b>${momentoES(p.en)}</b>${i === pubs.length - 1 ? ' · vigente' : ''}<br>${p.motivo || 'Sin motivo'}${previa ? H` · ${plural(difs.length, 'cambio')} respecto a la anterior` : (/primera publicaci/i.test(p.motivo || '') ? '' : ' · primera publicación')}${p.notas && p.notas.length ? H`<br><span class="pre">Publicada ${p.notas.join('; ')}.</span>` : ''}</span></button>
+        return H`<li><button type="button" data-accion="ver-pub" data-i="${i}"><span class="num">${i + 1}</span><span><b>${momentoES(p.en)}</b>${i === todas.length - 1 ? ' · vigente' : ''}<br>${p.motivo || 'Sin motivo'}${previa ? H` · ${plural(difs.length, 'cambio')} respecto a la anterior` : (/primera publicaci/i.test(p.motivo || '') ? '' : ' · primera publicación')}${p.notas && p.notas.length ? H`<br><span class="pre">Publicada ${p.notas.join('; ')}.</span>` : ''}</span></button>
           ${abierta === i && previa ? H`<ul class="peq" style="margin:0 0 8px 24px;padding:0">${difs.length ? difs.map((d) => H`<li>${textoDif(d, previa.copia, p.copia, estado)}</li>`) : H`<li>Sin cambios.</li>`}</ul>${htmlAvisosPersonas(avisosPorPersona(difs, previa.copia, p.copia, estado, mes))}` : ''}</li>`;
       })}</ul>`;
   }
@@ -16314,7 +16319,7 @@ Object.defineProperty(__exp, "OTRA_FORMA", { enumerable: true, get: () => OTRA_F
 Object.defineProperty(__exp, "dictar", { enumerable: true, get: () => dictar });
 });
 
-window.PARTIDA_VERSION = "2026-12-16 19:10";
+window.PARTIDA_VERSION = "2026-12-16 19:30";
 __req("app/principal.js");
 </script>
 <script src="registro-sw.js"></script>
