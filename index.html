@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-fG+Z2WiQ2kBU2JoKD6x+rvHlszWUPedqXylpmzAP3Ys=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-ekSV6dti4b8XgH6NI0N5b8F4zQ3OxxomWKMe0E5feZM=' 'sha256-yoSSZqDg9+6QPKy44vpb+RfC9DFcx+FR1mBVSUF4RqI=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -1438,6 +1438,121 @@ body .dm .plaza.fila .nm small{line-height:14px}
 
 /* imprimir desde el móvil: fuera los botones de la barra y los avisos (en papel no se aplican los estilos de móvil) */
 @media print{.mtop button,.msub,.banda-movil,.inferior,.menu-mas,.velo-mas{display:none!important}}
+
+/* ---- vista de semana: móvil (una fila por persona, siete columnas) y escritorio (la rejilla, con solo siete días) ---- */
+.vista-pc{display:inline-flex;align-self:center;border:1px solid var(--linea);border-radius:10px;overflow:hidden}
+.vista-pc button{border:0;background:var(--fondo);padding:0 12px;height:32px;font-weight:600;font-size:13px;color:var(--tinta)}
+.vista-pc button[aria-pressed=true]{background:var(--tinta);color:var(--fondo)}
+.semana-barra{display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--linea);flex:0 0 auto}
+.semana-barra h2{font-size:16px;line-height:22px;font-weight:600;margin:0;min-width:150px;text-align:center}
+.semana-barra .peq{margin-left:12px}
+table.rej.sem{width:100%}
+.rej.sem td.c,.rej.sem td.c.prev{min-width:92px;width:auto;max-width:none;height:46px;font-size:18px;line-height:20px;color:inherit;background-clip:padding-box}
+.rej.sem td.c.prev.lib{color:#b9bec7}
+.rej.sem td.c .hor{display:block;font-size:12px;line-height:14px;font-weight:400;color:var(--gris)}
+.rej.sem thead th.dh{height:44px;font-size:15px;min-width:92px}
+.rej.sem thead th .dl{font-size:12px}
+.rej.sem .nom{min-width:150px;max-width:150px}
+.rej.sem .hs{left:150px}
+.rej.sem td.sig,.rej.sem th.otro-mes{opacity:.55;cursor:default}
+.rej.sem td.sig:hover{outline:0}
+.rej.sem td.c .n{top:-2px;left:3px}
+@media screen and (max-width:760px){
+  .vista-pc{display:none}
+  .vista-sw button{width:auto;min-width:48px;padding:0 9px}
+  .semana-m .dia-fijo{padding:0}
+  .sem-cab,.sem-f{display:grid;grid-template-columns:72px repeat(7,minmax(0,1fr))}
+  .sem-cab{border-top:1px solid var(--suave)}
+  .sh{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:54px;padding:2px 0;border:0;border-left:1px solid var(--suave);background:var(--fondo);color:var(--tinta);min-width:0}
+  .sh small{font-size:14px;line-height:16px;color:var(--gris)}
+  .sh b{font-size:17px;line-height:20px}
+  .sh[aria-current=date] b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+  .sh .sc{display:block;font-size:14px;line-height:17px;font-weight:700;min-width:30px;text-align:center;border-radius:6px}
+  .sh .sc.ok{color:var(--verde)}
+  .sh .sc.cerr{color:var(--gris);font-weight:400}
+  .sh .sc.mal{color:var(--rojo);background:var(--rojo-f);border:1px dashed var(--rojo)}
+  .sh.fs,.sc-c.fs{background:var(--finde)}
+  .sh.cerr,.sc-c.cerr{background:repeating-linear-gradient(135deg,var(--fondo) 0 3px,var(--linea) 3px 4px)}
+  .sh.fuera-mes{opacity:.55}
+  .sem-g{display:flex;align-items:center;gap:6px;padding:4px 8px;font-size:14px;line-height:18px;font-weight:700;background:var(--sup2);border-top:1px solid var(--linea)}
+  .sem-f{border-top:1px solid var(--suave)}
+  .sem-n{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:2px 2px 2px 9px;box-shadow:inset 3px 0 0 var(--c,var(--linea));font-size:14px;line-height:17px;text-align:left}
+  .sem-n b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sem-n small{font-size:14px;line-height:16px;color:var(--gris)}
+  .sc-c{display:grid;place-items:center;min-height:48px;min-width:0;padding:0;border:0;border-left:1px solid var(--suave);border-radius:0;background:var(--fondo);position:relative}
+  .sc-c .ficha{min-width:0;width:34px;height:38px;font-size:16px;border-radius:7px}
+  .sc-c .sv-v{color:var(--des);font-size:16px}
+  .sc-c.sig{opacity:.55}
+  .sc-c.mal::after{content:"";position:absolute;inset:3px;border:2px solid var(--rojo);border-radius:8px;pointer-events:none}
+  .sc-c.sel{outline:2px solid var(--azul);outline-offset:-2px;background:var(--azul-f)}
+  .sem-ley{padding:0 8px}
+  .sem-ley b{margin-right:4px}
+  .sem-ley .sem-fl b{color:var(--rojo)}
+  .sem-ley span:nth-last-child(2) b{color:var(--verde)}
+}
+@media print{.vista-pc,.semana-barra{display:none!important}}
+.rej.sem td.c.f-n .hor{color:inherit;opacity:.9}
+.rej.sem td.c.f-d .hor,.rej.sem td.c.f-p .hor{color:inherit;opacity:.8}
+
+/* comentarios y auditoría gratuita; tema arriba a la derecha */
+.menu-cab .cab-der{display:flex;align-items:center;gap:4px}
+#feedback fieldset.campo{border:0;padding:0;margin:0 0 8px}
+#feedback fieldset .et{padding:0;margin-bottom:4px}
+#feedback .fb-item{display:flex;align-items:flex-start;gap:8px;margin:6px 0}
+#feedback select,#feedback input[type=text]{width:100%}
+
+/* necesidades: lo que se puede escribir se ve distinto de lo que solo se lee */
+.nec:not(.efectiva) td input{background:var(--azul-f);box-shadow:inset 0 0 0 1px var(--linea);cursor:text}
+.nec:not(.efectiva) td input:hover{box-shadow:inset 0 0 0 1px var(--azul)}
+.nec:not(.efectiva) td input:focus{background:var(--sup);box-shadow:inset 0 0 0 2px var(--azul);outline:none}
+.nec.efectiva td{background:var(--sup2);color:var(--gris)}
+.nec.efectiva td.cerr{background:repeating-linear-gradient(135deg,var(--sup2) 0 3px,var(--raya) 3px 4px)}
+.como-encaja{margin:8px 0 14px;border:1px solid var(--linea);border-radius:10px;background:var(--sup);padding:0 12px}
+.como-encaja summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.como-encaja dl{margin:0 0 10px}
+.como-encaja dt{font-weight:700;margin-top:6px}
+.como-encaja dd{margin:0 0 2px;color:var(--gris)}
+
+/* ===== Compartir: enviar por WhatsApp o correo, aviso sin cuadrante, gestoría y «otro programa» (21-12-2026) ===== */
+.compartir a.accion{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.compartir .envio{flex-wrap:wrap}
+.compartir .envio .accion,.compartir .envio .accion:first-child{flex:1 1 150px;width:auto}
+.compartir .envio .accion .svg{width:18px;height:18px;flex:none}
+.compartir .falta-dato{margin:8px 0 0}
+.compartir .sin-cuadrante{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;margin:0 0 12px;padding:12px;border:1px solid var(--ocre);border-radius:14px;background:var(--ocre-f)}
+.compartir .sin-cuadrante .opc-ic{background:var(--sup);color:var(--ocre)}
+.compartir .sin-cuadrante b{display:block;line-height:19px}
+.compartir .sin-cuadrante p{margin:2px 0 0;font-size:13px;line-height:17px;color:var(--tinta)}
+.compartir .tarjeta-cab{padding:12px 12px 8px;border-bottom:1px solid var(--linea)}
+.compartir .tarjeta-cab h2{margin:0}
+.compartir .tarjeta-cab p{margin:2px 0 0;font-size:13px;line-height:17px;color:var(--t3)}
+.compartir .opc-bajar{font-size:13px;font-weight:600;color:var(--azul)}
+.compartir button.opc:disabled .opc-bajar{color:var(--des)}
+.compartir button.opc:disabled .opc-ic{opacity:.6}
+.compartir .gestoria button.opc{grid-template-columns:40px 1fr auto}
+.compartir .gestoria details.opc-d > summary{border-bottom:0}
+.compartir .gestoria details.opc-d[open] > summary{border-bottom:1px solid var(--linea)}
+.compartir .gestoria details.opc-d > :not(summary){margin-top:8px}
+.compartir .gestoria table.esquema{border-collapse:collapse;font-size:12px;line-height:17px;width:calc(100% - 24px);margin-bottom:12px}
+.compartir .gestoria table.esquema th,.compartir .gestoria table.esquema td{border:1px solid var(--linea);padding:3px 6px;text-align:left;vertical-align:top}
+.compartir .gestoria table.esquema th{background:var(--sup2)}
+.compartir .herramienta p{margin:0 0 8px;font-size:13px;color:var(--t3)}
+.compartir .herramienta .campo{margin:8px 0}
+.compartir .herramienta .campo input,.compartir .herramienta .campo textarea{width:100%}
+.compartir .herr-grupos{display:grid;gap:10px;margin:10px 0}
+.compartir .herr-g{display:block;margin-bottom:4px;font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.03em}
+.compartir .herramienta .ej-herr{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0}
+.compartir .chip-herr{min-height:34px;padding:0 12px;border:1px solid var(--borde);border-radius:18px;background:var(--sup);color:var(--tinta);font-size:13px;font-weight:500;cursor:pointer}
+.compartir .chip-herr:hover{background:var(--sup2)}
+.compartir .chip-herr:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+@media (max-width:760px){
+  .compartir .sin-cuadrante{grid-template-columns:40px 1fr}
+  .compartir .sin-cuadrante .accion{grid-column:1 / -1;width:100%}
+  .tarjeta .botones.envio .accion,.compartir .envio .accion:first-child{width:auto;flex:1 1 calc(50% - 4px);min-width:0;padding:0 10px}
+  .tarjeta .botones.envio .accion.wa,.tarjeta .botones.envio .accion[data-accion=compartir-persona]{flex:1 1 100%}
+  .compartir .falta-dato .enlace{display:flex;min-height:44px;padding:0;text-align:left}
+  .compartir .chip-herr{min-height:44px;padding:0 14px;font-size:15px;border-radius:22px}
+}
 
 </style>
 </head>
@@ -3731,6 +3846,7 @@ function localDeAsignacion(estado, persona, a, _locales) {
 function finAusencia(a) {
   const desde = a && normalizarFecha(a.desde);
   if (!desde) return null;
+  if (a.abierta) return '9999-12-31'; // CO-102: «sin fecha de fin» no caduca (el hasta guardado es solo un marcador)
   const hasta = normalizarFecha(a.hasta);
   if (hasta) return hasta;
   if (a.tipo === 'baja' && (a.hasta == null || a.hasta === '')) return '9999-12-31';
@@ -3740,7 +3856,10 @@ function finAusencia(a) {
 /** Locales permitidos de una persona (ids). Vacío o ausente = todos. */
 function localesPermitidos(estado, persona, _locales) {
   const ls = (_locales || localesDe(estado)).map((l) => l.id);
-  const p = persona && Array.isArray(persona.locales) ? persona.locales.map(String).filter((x) => ls.includes(x)) : [];
+  const pedidos = persona && Array.isArray(persona.locales) ? persona.locales.map(String) : [];
+  const p = pedidos.filter((x) => ls.includes(x));
+  // CO-110: una lista explícita sin ningún restaurante válido no es «todos»: es ninguno
+  if (!p.length && pedidos.length) return [];
   return p.length ? p : ls;
 }
 
@@ -3847,7 +3966,7 @@ function cobertura(estado0, mes, asignaciones0 = {}) {
       if (!t || noDisponible(estado, p, fecha)) continue;
       const lid = localDeAsignacion(estado, p, a, ls);
       hay[lid] = hay[lid] || {};
-      for (const sid of t.cubre || []) {
+      for (const sid of [...new Set(t.cubre || [])]) {
         hay[lid][sid] = hay[lid][sid] || {};
         hay[lid][sid][a.puestoId] = (hay[lid][sid][a.puestoId] || 0) + 1;
       }
@@ -4771,6 +4890,21 @@ function verificarMes(estado0, mes, asignaciones0 = {}) {
           out.push({ regla: 'noCoincidir', gravedad: OBL, personaId: a, otraPersonaId: b, fecha: f, texto: `${na} y ${nb} no deben coincidir y el ${dm(f)} trabajan a la vez ${textoDuracion(comun)}.` });
         }
       }
+      // CO-105: turnos de noche que pasan de medianoche: el tramo de un día se solapa con el del siguiente
+      for (let i = 0; i + 1 < ctx.fechas.length; i++) {
+        const f = ctx.fechas[i], g = ctx.fechas[i + 1];
+        for (const [p1, p2] of [[a, b], [b, a]]) {
+          const x = asignaciones[p1] && asignaciones[p1][f];
+          const y = asignaciones[p2] && asignaciones[p2][g];
+          if (!x || !y || !ctx.turnos.has(x.turnoId) || !ctx.turnos.has(y.turnoId)) continue;
+          let comun = 0;
+          for (const u of ctx.turnos.get(x.turnoId).f.tr) for (const v of ctx.turnos.get(y.turnoId).f.tr) comun += solape(u.ini, u.fin, v.ini + 1440, v.fin + 1440);
+          if (comun > 0) {
+            const na = ctx.personas.get(a).nombre, nb = ctx.personas.get(b).nombre;
+            out.push({ regla: 'noCoincidir', gravedad: OBL, personaId: a, otraPersonaId: b, fecha: g, texto: `${na} y ${nb} no deben coincidir y entre el ${dm(f)} y el ${dm(g)} trabajan a la vez ${textoDuracion(comun)}.` });
+          }
+        }
+      }
     }
   }
 
@@ -4790,7 +4924,7 @@ function verificarMes(estado0, mes, asignaciones0 = {}) {
       const pe = ctx.personas.get(pid);
       if (!a || !pe || !ctx.turnos.has(a.turnoId) || noDisponible(estado, pe, f)) continue;
       const lid = localDeAsignacion(estado, pe, a, ctx.locales);
-      for (const sid of ctx.turnos.get(a.turnoId).t.cubre || []) {
+      for (const sid of ctx.turnos.get(a.turnoId).t.cubre ? [...new Set(ctx.turnos.get(a.turnoId).t.cubre)] : []) {
         const k = lid + '|' + sid + '|' + a.puestoId;
         hay[k] = (hay[k] || 0) + 1;
         if (pe.responsable) conResp.add(lid + '|' + sid);
@@ -4891,8 +5025,8 @@ const SECCIONES = [
   ['local', 'Local'], ['reglas', 'Reglas'], ['reparto', 'Reparto'], ['salidas', 'Compartir'], ['copias', 'Copias'],
 ];
 // en escritorio: cuatro destinos y, debajo, lo que es ajustar el local
-const DESTINOS = ['cuadrante', 'equipo', 'ausencias', 'salidas'];
-const AJUSTES = ['preparar', 'necesidades', 'local', 'reglas', 'reparto', 'copias'];
+const DESTINOS = ['cuadrante', 'reparto', 'equipo', 'ausencias', 'salidas'];
+const AJUSTES = ['preparar', 'necesidades', 'local', 'reglas', 'copias'];
 const ICONO_SECCION = { cuadrante: 'cuadrante', equipo: 'equipo', ausencias: 'sol', salidas: 'salidas' };
 const PAGINAS = { equipo: htmlEquipo, local: htmlLocal, necesidades: htmlNecesidades, reglas: htmlReglas, ausencias: htmlAusencias, reparto: htmlReparto, salidas: htmlSalidas, copias: htmlCopias, preparar: htmlPreparar };
 
@@ -4994,7 +5128,7 @@ function htmlSecciones() {
     return H`<button type="button" data-accion="ir" data-vista="${id}" ${app.vista === id ? crudo('aria-current="page"') : ''}>${icono(ICONO_SECCION[id] || id)}<span>${t}</span></button>`;
   };
   return H`<nav class="secciones" aria-label="Secciones"><span class="logo" aria-hidden="true">P</span>${DESTINOS.map(boton)}<p class="ajustes-rot">Ajustes</p>${AJUSTES.map(boton)}<span class="hueco-carril"></span>
-    <button type="button" data-accion="tema" title="Tema: ${nombreTema()}. Toca para cambiarlo.">${icono('tema')}<span>Tema</span></button>${htmlBotonFeedback()}</nav>`;
+    ${htmlBotonFeedback()}</nav>`;
 }
 /** Estado del mes en chips. Los que avisan de algo abren el resumen. */
 function htmlEstadoMes() {
@@ -5030,8 +5164,9 @@ function htmlCabecera() {
   return H`<span class="marca">Partida</span>
     <nav class="mesnav" aria-label="Cambiar de mes"><button type="button" class="ic-b" data-accion="mes-ant" aria-label="Mes anterior, ${nombreMes(mesAnterior(mes), false)}" title="${cap(nombreMes(mesAnterior(mes), false))}">${icono('atras')}</button>
     <h1>${cap(nombreMes(mes))} <small>${nombreCabecera(estado)}</small></h1><button type="button" class="ic-b" data-accion="mes-sig" aria-label="Mes siguiente, ${nombreMes(mesSiguiente(mes), false)}" title="${cap(nombreMes(mesSiguiente(mes), false))}">${icono('adelante')}</button></nav>
+    ${app.vista === 'cuadrante' ? H`<div class="vista-pc" role="group" aria-label="Ver el cuadrante por"><button type="button" data-accion="ver-mes-pc" aria-pressed="${app.verSemana ? 'false' : 'true'}">Mes</button><button type="button" data-accion="ver-semana-pc" aria-pressed="${app.verSemana ? 'true' : 'false'}">Semana</button></div>` : ''}
     <div class="estado-mes" aria-live="polite">${htmlEstadoMes()}${!salud.ok ? H`<span class="pill mal">No se guarda</span>` : ''}${estado.ejemplo ? H`<span class="pill ejemplo" role="note">Ejemplo</span><button type="button" class="enlace" data-accion="borrar-ejemplo">Empezar el mío</button><button type="button" class="enlace volver" data-accion="portada" title="Volver a la portada para elegir otra opción: el ejemplo de dos restaurantes o empezar el tuyo">Portada</button>` : ''}</div>
-    <div class="estado">${htmlBotonAsistente()}<button type="button" class="ic-b" data-accion="deshacer" ${ultimo && !app.generando ? '' : crudo('disabled')} aria-label="${ultimo ? 'Deshacer: ' + ultimo.texto : 'Deshacer'}" title="${ultimo ? 'Deshacer: ' + ultimo.texto + ' (Ctrl+Z)' : 'Nada que deshacer en esta sesión (para volver atrás usa las copias de «Copias»)'}">${icono('deshacer')}</button><button type="button" class="ic-b solo-pc" data-accion="rehacer" ${app.rehacer.length && !app.generando ? '' : crudo('disabled')} aria-label="Rehacer lo deshecho" title="Rehacer lo deshecho (Ctrl+Y)">${icono('rehacer')}</button><button type="button" class="ic-b solo-pc" data-accion="imprimir" aria-label="Imprimir" title="Imprimir">${icono('imprimir')}</button><button type="button" class="accion sec solo-pc" data-accion="algo">Ha pasado algo</button>${publicar}</div>
+    <div class="estado">${htmlBotonAsistente()}<button type="button" class="ic-b" data-accion="deshacer" ${ultimo && !app.generando ? '' : crudo('disabled')} aria-label="${ultimo ? 'Deshacer: ' + ultimo.texto : 'Deshacer'}" title="${ultimo ? 'Deshacer: ' + ultimo.texto + ' (Ctrl+Z)' : 'Nada que deshacer en esta sesión (para volver atrás usa las copias de «Copias»)'}">${icono('deshacer')}</button><button type="button" class="ic-b solo-pc" data-accion="rehacer" ${app.rehacer.length && !app.generando ? '' : crudo('disabled')} aria-label="Rehacer lo deshecho" title="Rehacer lo deshecho (Ctrl+Y)">${icono('rehacer')}</button><button type="button" class="ic-b solo-pc" data-accion="imprimir" aria-label="Imprimir" title="Imprimir">${icono('imprimir')}</button><button type="button" class="ic-b solo-pc" data-accion="tema" aria-label="Cambiar el tema (ahora ${nombreTema()})" title="Tema: ${nombreTema()}. Toca para cambiarlo.">${icono('tema')}</button><button type="button" class="accion sec solo-pc" data-accion="algo">Ha pasado algo</button>${publicar}</div>
     ${htmlSecciones()}
     ${htmlNotaCabecera()}`;
 }
@@ -5409,6 +5544,8 @@ const app = {
   foco: null,           // celda con el foco de teclado {pid,f} o {fila,f}
   diaMovil: null,       // fecha de la vista de día en móvil
   verMesMovil: false,
+  verSemana: false,     // vista de semana (móvil y escritorio); no se guarda con el restaurante
+  semana: null,         // lunes de la semana abierta
   revisar: false, mesPersona: null, hojaFiltros: false, aMano: null, verPorque: false,
   menuMas: false,
   panel: null,          // estado del panel en páginas (formulario abierto)
@@ -5607,6 +5744,7 @@ const { ahora, fechaValida } = __req("app/util.js");
 const { REGLAS_UI, validarRegla } = __req("app/validar.js");
 const { idLibre } = __req("motor/tiempo.js");
 const { CLAVES_REGLAS } = __req("motor/reglas.js");
+const { normalizarTelefono, normalizarCorreo } = __req("util/contacto.js");
 
 const K = { estado: 'partida.estado', copias: 'partida.copias', ui: 'partida.ui', ilegible: 'partida.ilegible' };
 const MAX_COPIAS = 10;
@@ -5871,7 +6009,10 @@ function normalizarEstado(e) {
         tramos: (Array.isArray(t.tramos) ? t.tramos : []).filter(esObj).map((r) => ({ inicio: texto(r.inicio, 5), fin: texto(r.fin, 5) })),
         cubre: (Array.isArray(t.cubre) ? t.cubre : []).filter(idValido) };
       const pm = Math.floor(Number(t.pausaMin));
-      if (pm > 0) x.pausaMin = Math.min(pm, 120);
+      // CO-101: una pausa igual o mayor que lo que se trabaja dejaría horas negativas: se descarta
+      const mins = (h) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(h)); return m ? Number(m[1]) * 60 + Number(m[2]) : NaN; };
+      const trab = x.tramos.reduce((s, r) => { const i = mins(r.inicio), f = mins(r.fin); return s + (Number.isFinite(i) && Number.isFinite(f) ? (f > i ? f - i : f + 1440 - i) : 0); }, 0);
+      if (pm > 0 && pm < trab) x.pausaMin = Math.min(pm, 120);
       return x;
     }),
     necesidades: { semana: {}, fechas: {} },
@@ -5922,6 +6063,8 @@ function normalizarEstado(e) {
       noPuede: (Array.isArray(p.noPuede) ? p.noPuede : []).filter((x) => esObj(x) && Number(x.dia) >= 1 && Number(x.dia) <= 7).map((x) => (idValido(x.turnoId) ? { dia: Number(x.dia), turnoId: x.turnoId } : { dia: Number(x.dia) })),
       libraPreferido: (Array.isArray(p.libraPreferido) ? p.libraPreferido : []).map(Number).filter((d) => d >= 1 && d <= 7),
       evitaPartido: !!p.evitaPartido, responsable: !!p.responsable, menor: !!p.menor,
+      ...(normalizarTelefono(p.telefono).valor ? { telefono: normalizarTelefono(p.telefono).valor } : {}),
+      ...(normalizarCorreo(p.correo).valor ? { correo: normalizarCorreo(p.correo).valor.slice(0, 120) } : {}),
       ...(Number.isInteger(p.maxPartidosSemana) && p.maxPartidosSemana >= 0 && p.maxPartidosSemana <= 7 ? { maxPartidosSemana: p.maxPartidosSemana } : {}),
       noCoincidirCon: (Array.isArray(p.noCoincidirCon) ? p.noCoincidirCon : []).filter(idValido),
       localPrincipal: idValido(p.localPrincipal) ? p.localPrincipal : null,
@@ -5934,7 +6077,7 @@ function normalizarEstado(e) {
     if (!fechaValida(a.desde) || !idValido(a.personaId)) continue;
     out.ausencias.push({ id: idValido(a.id) ? idLibre(a.id, usadosA) : idLibre('a', usadosA) /* R4K-08 */, personaId: a.personaId, desde: a.desde,
       hasta: fechaValida(a.hasta) && a.hasta >= a.desde ? a.hasta : a.desde, tipo: ['vacaciones', 'baja', 'permiso', 'pedido'].includes(a.tipo) ? a.tipo : 'permiso', nota: texto(a.nota, 200),
-      ...(a.concedido === false ? { concedido: false } : {}), ...(a.abierta ? { abierta: true } : {}) });
+      ...(a.concedido === false ? { concedido: false } : {}), ...((a.abierta || (a.tipo === 'baja' && (a.hasta == null || a.hasta === ''))) ? { abierta: true } : {}) });
   }
   if (esObj(e.meses)) {
     for (const [m, v] of Object.entries(e.meses)) {
@@ -5997,6 +6140,7 @@ Object.defineProperty(__exp, "MAX_COPIAS", { enumerable: true, get: () => MAX_CO
 __def("app/util.js", function (__exp) {
 // Utilidades de la interfaz: HTML escapado, fechas en castellano, números con coma.
 const { diaSemana, diasDelMes, nombreDia, numero, textoDuracion, aMin, tramosRelativos } = __req("motor/tiempo.js");
+const { CONVENIOS_DISPONIBLES } = __req("motor/reglas.js");
 
 /** Texto ya preparado como HTML (no se vuelve a escapar). */
 class Crudo { constructor(s) { this.s = s; } toString() { return this.s; } }
@@ -6127,15 +6271,46 @@ const AVISO_SIN_CONVENIO = 'Partida NO comprueba descansos, horas, pausas ni lib
 const htmlAvisoSinConvenio = (visible, id = 'aviso-sinconv') => H`<div class="aviso" id="${id}" role="note" ${visible ? '' : crudo('hidden')}><b>Sin convenio.</b> ${AVISO_SIN_CONVENIO}</div>`;
 
 /**
- * Dirección a la que se envían los comentarios («Enviar comentarios» en la cabecera). ÚNICO sitio donde se define.
- * Vacía = todavía no hay dirección: el formulario ofrece «Copiar» y «Descargar .txt». Con dirección, abre el correo de la persona (mailto:).
+ * Dirección de correo para comentarios por programa de correo (mailto:). Ya no se usa en la aplicación: el envío va por
+ * FEEDBACK_CLAVE. Se deja vacía para no publicar ninguna dirección en la web.
  */
 const FEEDBACK_EMAIL = '';
+/**
+ * Envío de «Enviar comentarios» y «Solicitar auditoría» sin servidor propio: un servicio de formularios (Web3Forms) que
+ * reenvía cada mensaje por correo al titular. La clave pública se pide en web3forms.com con el correo del titular
+ * (la dirección de destino queda en el servicio, no en este código). Vacía = el envío aún no está conectado.
+ * Solo funciona en la copia web (la CSP de esa copia abre solo ese servicio); el fichero suelto no tiene red.
+ */
+const FEEDBACK_CLAVE = '';
+const FEEDBACK_URL = 'https://api.web3forms.com/submit';
+/** Cómo se presenta la cuota de la versión a medida (precio sin cerrar: se cambia aquí, en un solo sitio). */
+const TEXTO_CUOTA_A_MEDIDA = 'una cuota mensual mayor que la estándar; te la decimos tras la auditoría, sin compromiso';
 
 /** ¿Pantalla de móvil? Es el mismo corte que la hoja de estilo. */
 const esMovil = () => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
 /** Pone el cursor en un campo solo en escritorio: en el móvil sacaría el teclado sin pedirlo. */
 function enfocarCampo(el, opciones) { if (el && !esMovil()) el.focus(opciones); }
+
+/** Opciones del desplegable de convenio, ordenadas: primero los incluidos (por comunidad) y luego las demás situaciones. */
+function opcionesConvenio(seleccionado, limpiar = (n) => n) {
+  const incluidos = ['baleares', 'cataluna', 'madrid'];
+  const g1 = incluidos.map((id) => CONVENIOS_DISPONIBLES.find((c) => c.id === id)).filter(Boolean);
+  const g2 = CONVENIOS_DISPONIBLES.filter((c) => !incluidos.includes(c.id)).sort((a, b) => (a.id === 'estatuto' ? -1 : b.id === 'estatuto' ? 1 : 0));
+  const op = (c) => H`<option value="${c.id}" ${c.id === seleccionado ? crudo('selected') : ''}>${limpiar(c.nombre)}</option>`;
+  return H`<optgroup label="Convenios incluidos">${g1.map(op)}</optgroup><optgroup label="Otras comunidades o sin convenio">${g2.map(op)}</optgroup>`;
+}
+const AYUDA_CONVENIO = H`<p class="ayuda">¿No está tu convenio? Elige «Solo Estatuto de los Trabajadores» (los mínimos legales) y ajusta lo que haga falta en «Reglas», o <button type="button" class="enlace" data-accion="feedback-convenio">pídenos el tuyo</button>.</p>`;
+
+/** Explicación corta de cómo encajan puestos, servicios, turnos y necesidades (la ven «Local» y «Necesidades»). */
+const COMO_ENCAJA = H`<details class="plegable como-encaja" data-k="ayuda:encaja"><summary>¿Cómo encajan puestos, servicios, turnos y necesidades?</summary>
+  <dl>
+    <dt>Puestos (en «Local»)</dt><dd>Las áreas del restaurante: sala, cocina, barra… Cada persona tiene un puesto principal. Si falta una sala o un área, se añade en «Local».</dd>
+    <dt>Servicios (en «Local»)</dt><dd>Las franjas del día en que abre: comida, cena… Son lo que hay que cubrir.</dd>
+    <dt>Necesidades (en «Necesidades»)</dt><dd>Cuántas personas de cada puesto hacen falta en cada servicio, para cada día de la semana. Ahí se escribe el número («Comida · sala · sábado: 5»).</dd>
+    <dt>Tipos de turno (en «Local»)</dt><dd>Los horarios concretos que se pueden poner a una persona: mañana, tarde, partido… Cada turno dice qué servicio o servicios cubre (un partido cubre comida y cena).</dd>
+    <dt>Cómo se juntan</dt><dd>Las necesidades dicen <b>cuánta gente</b> hace falta; los turnos dicen <b>con qué horarios</b> se cubre. El cuadrante elige para cada persona el turno que cubre lo que falta.</dd>
+    <dt>¿Distinta gente según el turno?</dt><dd>El número lo fija cada servicio y día, no el turno. Si a una hora necesitas otra cantidad (por ejemplo un refuerzo para el cierre), crea otro servicio con su horario y ponle su número en «Necesidades».</dd>
+  </dl></details>`;
 
 Object.defineProperty(__exp, "Crudo", { enumerable: true, get: () => Crudo });
 Object.defineProperty(__exp, "crudo", { enumerable: true, get: () => crudo });
@@ -6173,8 +6348,14 @@ Object.defineProperty(__exp, "clave", { enumerable: true, get: () => clave });
 Object.defineProperty(__exp, "AVISO_SIN_CONVENIO", { enumerable: true, get: () => AVISO_SIN_CONVENIO });
 Object.defineProperty(__exp, "htmlAvisoSinConvenio", { enumerable: true, get: () => htmlAvisoSinConvenio });
 Object.defineProperty(__exp, "FEEDBACK_EMAIL", { enumerable: true, get: () => FEEDBACK_EMAIL });
+Object.defineProperty(__exp, "FEEDBACK_CLAVE", { enumerable: true, get: () => FEEDBACK_CLAVE });
+Object.defineProperty(__exp, "FEEDBACK_URL", { enumerable: true, get: () => FEEDBACK_URL });
+Object.defineProperty(__exp, "TEXTO_CUOTA_A_MEDIDA", { enumerable: true, get: () => TEXTO_CUOTA_A_MEDIDA });
 Object.defineProperty(__exp, "esMovil", { enumerable: true, get: () => esMovil });
 Object.defineProperty(__exp, "enfocarCampo", { enumerable: true, get: () => enfocarCampo });
+Object.defineProperty(__exp, "opcionesConvenio", { enumerable: true, get: () => opcionesConvenio });
+Object.defineProperty(__exp, "AYUDA_CONVENIO", { enumerable: true, get: () => AYUDA_CONVENIO });
+Object.defineProperty(__exp, "COMO_ENCAJA", { enumerable: true, get: () => COMO_ENCAJA });
 Object.defineProperty(__exp, "diasDelMes", { enumerable: true, get: () => diasDelMes });
 Object.defineProperty(__exp, "diaSemana", { enumerable: true, get: () => diaSemana });
 Object.defineProperty(__exp, "nombreDia", { enumerable: true, get: () => nombreDia });
@@ -6187,6 +6368,7 @@ __def("app/validar.js", function (__exp) {
 // Cada función recibe lo escrito (textos) y devuelve { valor, errores: { campo: frase } }.
 const { leerNumero, leerFecha, leerHora, clave, fechaES, num } = __req("app/util.js");
 const { tramosRelativos } = __req("motor/tiempo.js");
+const { normalizarTelefono, normalizarCorreo } = __req("util/contacto.js");
 
 const MAX_NOMBRE = 60;
 const leerMin = (h) => { const [a, b] = String(h).split(':').map(Number); return a * 60 + b; };
@@ -6255,6 +6437,10 @@ function validarPersona(datos, estado, idPropio = null, anio = new Date().getFul
   if (fin === null) errores.fin = errorFecha(datos.fin);
   v.alta = alta || null; v.fin = fin || null;
   if (v.alta && v.fin && v.fin < v.alta) errores.fin = `El fin (${fechaES(v.fin)}) no puede ser antes del alta (${fechaES(v.alta)}).`;
+  const tel = normalizarTelefono(datos.telefono);
+  if (tel.error) errores.telefono = tel.error; else if (tel.valor) v.telefono = tel.valor;
+  const cor = normalizarCorreo(datos.correo);
+  if (cor.error) errores.correo = cor.error; else if (cor.valor) v.correo = cor.valor;
   v.responsable = !!datos.responsable;
   v.menor = !!datos.menor;
   v.evitaPartido = !!datos.evitaPartido;
@@ -6455,6 +6641,192 @@ Object.defineProperty(__exp, "validarAusencia", { enumerable: true, get: () => v
 Object.defineProperty(__exp, "validarCantidad", { enumerable: true, get: () => validarCantidad });
 Object.defineProperty(__exp, "REGLAS_UI", { enumerable: true, get: () => REGLAS_UI });
 Object.defineProperty(__exp, "validarRegla", { enumerable: true, get: () => validarRegla });
+});
+
+__def("util/contacto.js", function (__exp) {
+// Teléfono y correo de una persona, para mandarle sus turnos por WhatsApp o por correo.
+// Funciones puras, sin DOM. Los datos solo viven en el navegador; aquí solo se construyen los enlaces.
+const { construirMailto, correoValido } = __req("util/feedback.js");
+
+/**
+ * Teléfono escrito a mano → solo dígitos con prefijo de país (sin «+»), para wa.me.
+ * Acepta dígitos, espacios, guiones, puntos, paréntesis y un «+» o «00» delante.
+ * 9 cifras que empiezan por 6, 7 o 9 son de España: se añade 34.
+ * → { valor: '34612345678' | '', error: '' }  (vacío es válido: el campo es opcional)
+ */
+function normalizarTelefono(t) {
+  const crudo = String(t == null ? '' : t).trim();
+  if (!crudo) return { valor: '', error: '' };
+  if (/[^\d\s+().-]/.test(crudo) || (crudo.indexOf('+') > 0)) return { valor: '', error: 'El teléfono solo puede llevar números, espacios, guiones y un + al principio.' };
+  let d = crudo.replace(/\D/g, '');
+  if (crudo.startsWith('+')) { /* ya lleva prefijo */ } else if (d.startsWith('00')) d = d.slice(2);
+  else if (/^[679]\d{8}$/.test(d)) d = '34' + d;
+  if (d.length < 8 || d.length > 15) return { valor: '', error: 'Revisa el teléfono: parece corto o largo. Ejemplo: 612 34 56 78.' };
+  return { valor: d, error: '' };
+}
+
+/** Correo escrito a mano → { valor, error }. Vacío es válido. */
+function normalizarCorreo(c) {
+  const v = String(c == null ? '' : c).trim();
+  if (!v) return { valor: '', error: '' };
+  if (!correoValido(v)) return { valor: '', error: 'Revisa el correo: tiene que ser como nombre@ejemplo.es.' };
+  return { valor: v, error: '' };
+}
+
+/** Teléfono para mostrar: «+34 612 34 56 78». */
+function telefonoLegible(d) {
+  const s = String(d || '');
+  if (/^34\d{9}$/.test(s)) return `+34 ${s.slice(2, 5)} ${s.slice(5, 7)} ${s.slice(7, 9)} ${s.slice(9)}`;
+  return s ? '+' + s : '';
+}
+
+/** Enlace de WhatsApp: directo al chat si hay teléfono; si no, WhatsApp para elegir contacto. */
+function enlaceWhatsapp(telefono, texto) {
+  const t = String(telefono || '').replace(/\D/g, '');
+  return `https://wa.me/${t}?text=${encodeURIComponent(texto)}`;
+}
+
+/** Enlace mailto con el límite del cuerpo (recorta por líneas enteras y avisa). → { url, recortado, completo } */
+function enlaceCorreo(correo, asunto, texto) {
+  return construirMailto(String(correo || '').trim(), asunto, texto);
+}
+
+/**
+ * Los dos envíos de los turnos de una persona.
+ * p: { nombre, telefono?, correo? } · texto: lo que se manda · asunto: para el correo.
+ * → { whatsapp: { url, directo }, correo: { url, directo, recortado, completo } }
+ *   «directo» = hay teléfono/correo guardado: se abre ya el chat o el mensaje para esa persona.
+ */
+function enviosDe(p, texto, asunto) {
+  const tel = String((p && p.telefono) || '').replace(/\D/g, '');
+  const cor = String((p && p.correo) || '').trim();
+  const mail = enlaceCorreo(cor, asunto, texto);
+  return {
+    whatsapp: { url: enlaceWhatsapp(tel, texto), directo: !!tel },
+    correo: { url: mail.url, directo: !!cor, recortado: mail.recortado, completo: mail.completo },
+  };
+}
+
+Object.defineProperty(__exp, "normalizarTelefono", { enumerable: true, get: () => normalizarTelefono });
+Object.defineProperty(__exp, "normalizarCorreo", { enumerable: true, get: () => normalizarCorreo });
+Object.defineProperty(__exp, "telefonoLegible", { enumerable: true, get: () => telefonoLegible });
+Object.defineProperty(__exp, "enlaceWhatsapp", { enumerable: true, get: () => enlaceWhatsapp });
+Object.defineProperty(__exp, "enlaceCorreo", { enumerable: true, get: () => enlaceCorreo });
+Object.defineProperty(__exp, "enviosDe", { enumerable: true, get: () => enviosDe });
+});
+
+__def("util/feedback.js", function (__exp) {
+// Comentarios para quien da Partida. La aplicación no tiene red: solo construye un texto que la persona copia, descarga o
+// manda con su programa de correo (mailto:). Aquí solo hay funciones puras, sin DOM, para poder probarlas.
+const { diasDelMes } = __req("motor/tiempo.js");
+
+/** Hasta cuántos caracteres (ya codificados para la dirección) lleva el cuerpo de un mailto: más largo, algunos programas lo cortan. */
+const MAX_MAILTO = 1800;
+
+const TIPOS_SOLICITUD = { regla: 'Regla que falta', mejora: 'Mejora pedida desde el asistente', herramienta: 'Herramienta que usa' };
+
+/** Texto de una solicitud guardada (regla, mejora o herramienta). */
+function textoItem(s, n) {
+  const t = s.tipo || 'regla';
+  const cab = `${n}. ${TIPOS_SOLICITUD[t] || TIPOS_SOLICITUD.regla}: ${s.que}`;
+  const extra = [s.quien && `   A quién afecta: ${s.quien}`, s.porque && `   Por qué: ${s.porque}`, s.ejemplo && `   ${t === 'mejora' ? 'Frase completa' : 'Ejemplo'}: ${s.ejemplo}`].filter(Boolean);
+  return [cab, ...extra].join('\n');
+}
+
+/**
+ * Resumen del estado SIN nombres ni notas ni motivos de ausencia: personas como P1…Pn, ausencias solo contadas,
+ * y la rejilla del mes con códigos de turno. Sirve para reproducir un fallo sin datos personales.
+ */
+function resumenSinNombres(estado, mes) {
+  if (!estado || !estado.personas) return '';
+  const L = [];
+  const q = (id) => { const p = (estado.puestos || []).find((x) => x.id === id); return p ? p.abrev || p.nombre : id; };
+  L.push(`Convenio: ${(estado.local && estado.local.convenio) || '?'} · restaurantes: ${(estado.locales || []).length || 1} · mes: ${mes}`);
+  L.push(`Puestos: ${(estado.puestos || []).map((p) => p.nombre).join(', ') || '-'}`);
+  L.push(`Servicios: ${(estado.servicios || []).map((s) => `${s.nombre} ${s.inicio}-${s.fin}`).join(', ') || '-'}`);
+  L.push(`Turnos: ${(estado.turnos || []).map((t) => `${t.codigo}=${(t.tramos || []).map((x) => x.inicio + '-' + x.fin).join('+')}`).join(', ') || '-'}`);
+  L.push(`Reglas cambiadas: ${Object.keys(estado.reglas || {}).join(', ') || 'ninguna'}`);
+  L.push(`Ausencias apuntadas: ${(estado.ausencias || []).length} (sin motivo ni nombre)`);
+  L.push('Equipo:');
+  const idx = new Map();
+  estado.personas.forEach((p, i) => { idx.set(p.id, 'P' + (i + 1)); L.push(`  P${i + 1}: puesto ${(p.puestos || []).map(q).join('/') || '-'}, ${p.contrato || '?'}, ${p.horasSemana ?? '?'} h/semana`); });
+  const asig = (estado.meses && estado.meses[mes] && estado.meses[mes].asignaciones) || {};
+  if (Object.values(asig).some((x) => x && Object.keys(x).length)) {
+    const cod = new Map((estado.turnos || []).map((t) => [t.id, t.codigo]));
+    L.push(`Cuadrante de ${mes} (un código por día, «.» = sin turno):`);
+    for (const p of estado.personas) L.push(`  ${idx.get(p.id)}: ${diasDelMes(mes).map((f) => (asig[p.id] && asig[p.id][f] ? cod.get(asig[p.id][f].turnoId) || '?' : '.')).join(' ')}`);
+  } else L.push('Sin cuadrante este mes.');
+  return L.join('\n');
+}
+
+/**
+ * El texto completo del envío. datos: { mensaje, correo, local, items: [solicitudes], adjunto: texto|'' , version }
+ * Lo que no se rellena se dice («sin decir»): así el que lo lee sabe que no es un olvido suyo.
+ */
+function textoFeedback({ mensaje = '', correo = '', local = '', items = [], adjunto = '', version = '', fecha = '' }) {
+  const L = [`Comentarios sobre Partida${version ? ' · versión ' + version : ''}${fecha ? ' · ' + fecha : ''}`, ''];
+  L.push('Qué me falta o qué falla:', mensaje.trim() || '(sin escribir)', '');
+  L.push(`Mi correo (para contestarme): ${correo.trim() || '(sin decir)'}`);
+  L.push(`Mi local: ${local.trim() || '(sin decir)'}`);
+  if (items.length) { L.push('', `Solicitudes apuntadas en la aplicación (${items.length}):`); items.forEach((s, i) => L.push(textoItem(s, i + 1))); }
+  if (adjunto) L.push('', 'Estado de mi cuadrante, sin nombres:', adjunto);
+  return L.join('\n') + '\n';
+}
+
+const HOY_CUADRANTE = { papel: 'En papel o pizarra', excel: 'En Excel u hoja de cálculo', whatsapp: 'Por WhatsApp', otra: 'Con otra aplicación' };
+const SERVICIO = { estandar: 'La aplicación de siempre (la configuro yo)', medida: 'A medida (la configuráis vosotros por mí)' };
+
+/** Texto de una solicitud de auditoría gratuita. d: { local, nombre, correo, telefono, ciudad, empleados, locales, hoy, servicio, problema, cuadrante, version, fecha } */
+function textoAuditoria(d) {
+  const v = (x) => String(x == null ? '' : x).trim() || '(sin decir)';
+  const L = [`Solicitud de auditoría gratuita${d.version ? ' · versión ' + d.version : ''}${d.fecha ? ' · ' + d.fecha : ''}`, ''];
+  L.push(`Local: ${v(d.local)}`, `Persona de contacto: ${v(d.nombre)}`, `Correo: ${v(d.correo)}`, `Teléfono: ${v(d.telefono)}`, `Ciudad: ${v(d.ciudad)}`);
+  L.push(`Empleados: ${v(d.empleados)}`, `Restaurantes: ${v(d.locales)}`, `Cómo hacen hoy el cuadrante: ${HOY_CUADRANTE[d.hoy] || '(sin decir)'}`);
+  L.push(`Servicio que le interesa: ${SERVICIO[d.servicio] || '(sin decir)'}`, '');
+  L.push('Qué problema tienen con los turnos:', String(d.problema || '').trim() || '(sin escribir)');
+  if (String(d.cuadrante || '').trim()) L.push('', 'Su cuadrante actual (pegado):', String(d.cuadrante).trim());
+  return L.join('\n') + '\n';
+}
+
+/**
+ * Dirección mailto: con el texto. Si el cuerpo codificado pasa de `max`, se recorta por una línea entera y se añade una nota.
+ * → { url, recortado: bool, enviado: texto que va en el correo, completo: texto entero }
+ */
+function construirMailto(email, asunto, texto, max = MAX_MAILTO) {
+  const cod = (s) => encodeURIComponent(s);
+  const NOTA = '\n[… texto recortado: el resto está copiado en tu portapapeles; pégalo aquí debajo]';
+  let cuerpo = texto, recortado = false;
+  if (cod(cuerpo).length > max) {
+    recortado = true;
+    const lineas = texto.split('\n');
+    cuerpo = '';
+    for (const l of lineas) {
+      const sig = cuerpo + l + '\n';
+      if (cod(sig + NOTA).length > max) break;
+      cuerpo = sig;
+    }
+    if (!cuerpo) { // una sola línea enorme: se corta por caracteres
+      let n = Math.min(texto.length, max); cuerpo = texto.slice(0, n);
+      while (n > 0 && cod(cuerpo + NOTA).length > max) { n -= 20; cuerpo = texto.slice(0, Math.max(n, 0)); }
+    }
+    cuerpo = cuerpo.replace(/\n$/, '') + NOTA;
+  }
+  return { url: `mailto:${email}?subject=${cod(asunto)}&body=${cod(cuerpo)}`, recortado, enviado: cuerpo, completo: texto };
+}
+
+/** ¿Parece una dirección de correo? (comprobación mínima: algo@algo.algo, sin espacios). */
+const correoValido = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s || '').trim());
+
+Object.defineProperty(__exp, "MAX_MAILTO", { enumerable: true, get: () => MAX_MAILTO });
+Object.defineProperty(__exp, "TIPOS_SOLICITUD", { enumerable: true, get: () => TIPOS_SOLICITUD });
+Object.defineProperty(__exp, "textoItem", { enumerable: true, get: () => textoItem });
+Object.defineProperty(__exp, "resumenSinNombres", { enumerable: true, get: () => resumenSinNombres });
+Object.defineProperty(__exp, "textoFeedback", { enumerable: true, get: () => textoFeedback });
+Object.defineProperty(__exp, "HOY_CUADRANTE", { enumerable: true, get: () => HOY_CUADRANTE });
+Object.defineProperty(__exp, "SERVICIO", { enumerable: true, get: () => SERVICIO });
+Object.defineProperty(__exp, "textoAuditoria", { enumerable: true, get: () => textoAuditoria });
+Object.defineProperty(__exp, "construirMailto", { enumerable: true, get: () => construirMailto });
+Object.defineProperty(__exp, "correoValido", { enumerable: true, get: () => correoValido });
 });
 
 __def("app/motorweb.js", function (__exp) {
@@ -6762,7 +7134,7 @@ function htmlCabeceraMovil(hay) {
   }
   if (vista === 'cuadrante') {
     return H`<div class="mtop"><button type="button" class="ib" data-accion="mes-ant" aria-label="Mes anterior">${icono('atras')}</button><h1 class="mes">${cap(nombreMes(mes))}</h1><button type="button" class="ib" data-accion="mes-sig" aria-label="Mes siguiente">${icono('adelante')}</button>${btnHistoria()}</div>
-      <div class="msub">${pastillaEstado(hay)}<div class="vista-sw" role="group" aria-label="Vista del cuadrante"><button type="button" data-accion="vista-dia" aria-pressed="${app.verMesMovil ? 'false' : 'true'}">Día</button><button type="button" data-accion="vista-mes" aria-pressed="${app.verMesMovil ? 'true' : 'false'}">Mes</button></div></div>`;
+      <div class="msub">${pastillaEstado(hay)}<div class="vista-sw" role="group" aria-label="Vista del cuadrante"><button type="button" data-accion="vista-dia" aria-pressed="${app.verMesMovil || app.verSemana ? 'false' : 'true'}">Día</button><button type="button" data-accion="vista-semana" aria-pressed="${app.verSemana && !app.verMesMovil ? 'true' : 'false'}">Semana</button><button type="button" data-accion="vista-mes" aria-pressed="${app.verMesMovil ? 'true' : 'false'}">Mes</button></div></div>`;
   }
   const atras = app.panel ? H`<button type="button" class="ib" data-accion="cerrar-panel" aria-label="Volver">${icono('atras')}</button>`
     : EN_MAS.includes(vista) ? H`<button type="button" class="atras-mas" data-accion="atras-mas" aria-label="Volver a Más">${icono('atras')}<span>Más</span></button>` : '';
@@ -6781,11 +7153,11 @@ function htmlInferiorMovil() {
   const ir = (v, texto, dato) => fila(texto, `data-accion="ir" data-vista="${v}"`, dato, vista === v);
   const grupo = (t, filas) => H`<div role="group" aria-label="${t}"><h2>${t}</h2>${filas}</div>`;
   const menu = H`<div class="velo-mas" data-accion="menu-mas"></div><div class="menu-mas" role="menu" aria-label="Más secciones">
-    <div class="menu-cab"><b>Más</b><button type="button" class="ib" data-accion="menu-mas" aria-label="Cerrar">${icono('cerrar')}</button></div>
+    <div class="menu-cab"><b>Más</b><span class="cab-der"><button type="button" class="ib" data-accion="tema" aria-label="Cambiar el tema (ahora ${nombreTema()})" title="Tema: ${nombreTema()}">${icono('tema')}</button><button type="button" class="ib" data-accion="menu-mas" aria-label="Cerrar">${icono('cerrar')}</button></span></div>
     ${grupo('Mi local', [ir('equipo', 'Equipo', plural(estado.personas.length, 'persona')), ir('local', 'Local y turnos'), ir('necesidades', 'Necesidades por día'), ir('reglas', 'Reglas')])}
     ${grupo('Este mes', [ir('preparar', 'Preparar el mes'), ir('reparto', 'Reparto de horas'), fila('Ha pasado algo', 'data-accion="algo"')])}
     ${grupo('Datos', [ir('copias', 'Copias y datos')])}
-    ${grupo('Ayuda', [fila('Enviar comentarios', 'data-accion="feedback-abrir"'), fila('Tema', 'data-accion="tema"', nombreTema()), estado.ejemplo ? fila('Volver a la portada', 'data-accion="portada"') : '', estado.ejemplo ? fila('Borrar el ejemplo y empezar el mío', 'data-accion="borrar-ejemplo"') : ''])}
+    ${grupo('Ayuda', [fila('Solicitar auditoría gratuita', 'data-accion="feedback-auditoria"'), fila('Enviar comentarios', 'data-accion="feedback-abrir"'), estado.ejemplo ? fila('Volver a la portada', 'data-accion="portada"') : '', estado.ejemplo ? fila('Borrar el ejemplo y empezar el mío', 'data-accion="borrar-ejemplo"') : ''])}
   </div>`;
   return H`${menu}<nav class="inferior" aria-label="Navegación principal">${nav}</nav>`;
 }
@@ -6878,7 +7250,7 @@ const { mesesARevisar } = __req("motor/verificar.js");
 const { porQueFalta } = __req("motor/explicar.js");
 const { confirmar } = __req("app/dialogo.js");
 const { reglasEfectivas, CATALOGO } = __req("motor/reglas.js");
-const { sumarDias, diaSemana, diasDelMes, mesAnterior, mesSiguiente, tramosRelativos } = __req("motor/tiempo.js");
+const { sumarDias, diaSemana, diasDelMes, mesAnterior, mesSiguiente, tramosRelativos, lunesDe } = __req("motor/tiempo.js");
 const { faltan, esMovil } = __req("app/util.js");
 const { icono, yaVisto, marcarVisto } = __req("app/movil.js");
 const { H, crudo, cap, nombreMes, fechaCorta, fechaLarga, fechaTitulo, DIA_LETRA, DIA_CORTO, horario, num, plural, diaNumero, momentoES, hoy } = __req("app/util.js");
@@ -6957,10 +7329,10 @@ function htmlFiltro() {
     ${esMovil() ? '' : H`<span class="gris peq">La letra pequeña de abajo en cada celda dice en qué restaurante trabaja.</span>`}</div>`;
 }
 
-function htmlRejilla(A) {
+function htmlRejilla(A, { semana = null, imp = false } = {}) {
   const { estado, mes } = app;
-  const fechas = diasDelMes(mes);
-  const prev = diasPrevios(mes);
+  const fechas = semana ? diasDeSemana(semana) : diasDelMes(mes);
+  const prev = semana ? [] : diasPrevios(mes);
   const T = turnoPorId(estado), Q = puestoPorId(estado);
   const festivos = new Set(estado.local.festivos || []);
   const eq = new Map(equidad(estado, mes, A.asig).map((x) => [x.personaId, x]));
@@ -6993,13 +7365,14 @@ function htmlRejilla(A) {
   const faltaDia = new Map();
   for (const a of A.faltas) if (a.regla === 'cobertura') faltaDia.set(a.fecha, (faltaDia.get(a.fecha) || 0) + (a.faltan || 1));
   const hayMes = hayCuadrante(estado, mes);
-  let h = String(H`<thead><tr><th class="nom" scope="col">Persona<button type="button" class="ver-prev no-imp" data-accion="ver-prev" aria-pressed="${app.verPrev ? 'true' : 'false'}" title="Ver o esconder los días del mes anterior">‹ ${nombreMes(mesAnterior(mes), false).slice(0, 3)}</button></th><th class="hs" title="Horas por semana de contrato">h/s</th>`);
+  let h = String(H`<thead><tr><th class="nom" scope="col">Persona${semana ? '' : H`<button type="button" class="ver-prev no-imp" data-accion="ver-prev" aria-pressed="${app.verPrev ? 'true' : 'false'}" title="Ver o esconder los días del mes anterior">‹ ${nombreMes(mesAnterior(mes), false).slice(0, 3)}</button>`}</th><th class="hs" title="Horas por semana de contrato">h/s</th>`);
   prev.forEach((f, i) => {
     h += String(H`<th class="prev ${i === prev.length - 1 ? 'finprev' : ''}" title="${fechaLarga(f)} (mes anterior, se puede editar)"><span class="dl">${DIA_LETRA[diaSemana(f)]}</span>${diaNumero(f)}</th>`);
   });
   for (const f of fechas) {
     const ds = diaSemana(f);
-    h += String(H`<th class="dh ${sel && sel.tipo === 'celda' && sel.f === f ? 'sel-dia' : ''} ${ds >= 6 ? 'fs' : ''} ${festivos.has(f) ? 'fest' : ''} ${cerradoDia(estado, f) ? 'cerr' : ''}" data-dia="${f}" title="Ver el ${fechaLarga(f)} por servicios${festivos.has(f) ? ' (festivo)' : ''}${faltaDia.get(f) ? `: faltan ${faltaDia.get(f)}` : ''}"><span class="dl">${DIA_LETRA[ds]}</span>${diaNumero(f)}<i class="cob pan ${!hayMes || cerradoDia(estado, f) ? 'no' : faltaDia.get(f) ? 'mal' : 'ok'}"></i></th>`);
+    if (semana && f.slice(0, 7) !== mes) { h += String(H`<th class="dh otro-mes ${ds >= 6 ? 'fs' : ''}" title="${fechaLarga(f)}: ${f < mes ? 'mes anterior' : 'mes siguiente'}"><span class="dl">${semana ? DIA_CORTO[ds] : DIA_LETRA[ds]}</span>${diaNumero(f)}<i class="cob no"></i></th>`); continue; }
+    h += String(H`<th class="dh ${sel && sel.tipo === 'celda' && sel.f === f ? 'sel-dia' : ''} ${ds >= 6 ? 'fs' : ''} ${festivos.has(f) ? 'fest' : ''} ${cerradoDia(estado, f) ? 'cerr' : ''}" data-dia="${f}" title="Ver el ${fechaLarga(f)} por servicios${festivos.has(f) ? ' (festivo)' : ''}${faltaDia.get(f) ? `: faltan ${faltaDia.get(f)}` : ''}"><span class="dl">${semana ? DIA_CORTO[ds] : DIA_LETRA[ds]}</span>${diaNumero(f)}<i class="cob pan ${!hayMes || cerradoDia(estado, f) ? 'no' : faltaDia.get(f) ? 'mal' : 'ok'}"></i></th>`);
   }
   h += '<th class="tot" title="Horas del mes / objetivo del contrato (solo cómputo de este mes)">h mes</th><th class="tot" title="Sábados y domingos trabajados">S+D</th><th class="tot" title="Turnos partidos">part.</th></tr></thead><tbody>';
 
@@ -7016,7 +7389,7 @@ function htmlRejilla(A) {
       const e = eq.get(p.id);
       const lp = varios && p.localPrincipal ? H` <span class="gris" title="Normalmente en ${nombreLocal(estado, p.localPrincipal)}">·${letraLocal(estado, p.localPrincipal)}</span>` : '';
       h += String(H`<tr data-nav="${p.id}"><th class="nom ${sel && sel.tipo === 'celda' && sel.pid === p.id ? 'sel-nom' : ''}" scope="row" title="${p.nombre}${p.responsable ? ' · responsable de turno' : ''}${p.menor ? ' · menor de edad' : ''}${varios && p.localPrincipal ? ' · normalmente en ' + nombreLocal(estado, p.localPrincipal) : ''}">${avatar(estado, p)}${marcasNom}${nombreCorto(p.nombre, susAvisos.length ? 1 : 0)}${p.responsable ? H` <span class="gris" title="responsable de turno">·R</span>` : ''}${p.menor ? H` <span class="gris" title="menor de edad">·m</span>` : ''}${lp}</th><td class="hs">${p.contrato === 'extra' ? 'extra' : num(p.horasSemana)}</td>`);
-      for (const f of [...prev, ...fechas]) h += celda(A, p, f, T, Q, prev, sel, varios, filtrado ? vistos[0].id : null);
+      for (const f of [...prev, ...fechas]) h += celda(A, p, f, T, Q, prev, sel, varios, filtrado ? vistos[0].id : null, !!semana);
       const sobre = deNombre.some((a) => a.regla === 'horasContrato');
       const parte = e.objetivo ? Math.max(0, Math.min(100, Math.round(e.horas / e.objetivo * 100))) : 100;
       h += String(H`<td class="tot mes ${sobre ? 'sobre' : ''} ${e.objetivo != null && e.objetivo - e.horas >= 4 ? 'bajo' : ''}" style="--w:${parte}%" title="${e.objetivo != null ? `${num(e.horas)} h de ${num(e.objetivo)} h del contrato este mes` : 'Extra: sin horas fijas'}">${num(e.horas, 0)}${e.objetivo != null ? H`<span class="de">/${num(e.objetivo, 0)}</span>` : ''}</td><td class="tot">${e.sabados + e.domingos}</td><td class="tot">${e.partidos}</td></tr>`);
@@ -7039,12 +7412,17 @@ function htmlRejilla(A) {
         () => 'R', `Responsable ${s.nombre}`);
     }
   }
-  return `<table class="rej" id="rej" role="grid" aria-label="Cuadrante de ${nombreMes(mes)}">${h}</tbody></table>`;
+  return `<table class="rej${semana ? ' sem' : ''}"${imp ? '' : ' id="rej"'} role="grid" aria-label="Cuadrante ${semana ? 'de la semana del ' + fechaLarga(semana) : 'de ' + nombreMes(mes)}">${h}</tbody></table>`;
 }
 
-function celda(A, p, f, T, Q, prev, sel, varios, filtroLid) {
+function celda(A, p, f, T, Q, prev, sel, varios, filtroLid, semana = false) {
   const { estado, mes } = app;
   const esPrev = !f.startsWith(mes);
+  if (semana && f.slice(0, 7) > mes) {
+    // día del mes siguiente dentro de la semana: se ve, pero se edita desde su mes
+    const as = asigEn(estado, p.id, f), ts = as && T.get(as.turnoId);
+    return String(H`<td class="c prev sig ${diaSemana(f) >= 6 ? 'fs' : ''}" aria-label="${p.nombre}, ${fechaLarga(f)}: ${ts ? ts.nombre : 'sin turno'} (mes siguiente, se cambia desde ese mes)">${ts ? ts.codigo : ''}</td>`);
+  }
   const a = asigEn(estado, p.id, f);
   const t = a && T.get(a.turnoId);
   const au = ausenciaDe(estado, p.id, f);
@@ -7074,7 +7452,7 @@ function celda(A, p, f, T, Q, prev, sel, varios, filtroLid) {
   else { txt = H`<span class="pan mas">+</span><span class="imp">·</span>`; desc = 'libre (toca para ponerle un turno)'; }
   if (prop) { txt = prop.codigo || '·'; desc = `pasaría a ${prop.texto} (propuesta de «Ha pasado algo»)`; }
   const etiqueta = `${p.nombre}, ${fechaLarga(f)}: ${desc}${marcas.length ? '. ' + marcas.map((x) => (x.gravedad === 'obligatoria' ? '! ' : '') + x.texto).join(' ') : ''}${a && !esPrev ? '. Toca para cambiarlo' : ''}`;
-  return String(H`<td class="${cls}" tabindex="-1" data-p="${p.id}" data-f="${f}" title="${etiqueta}" aria-label="${etiqueta}">${m ? H`<span class="n">${m.num}</span>` : ''}${txt}</td>`);
+  return String(H`<td class="${cls}" tabindex="-1" data-p="${p.id}" data-f="${f}" title="${etiqueta}" aria-label="${etiqueta}">${m ? H`<span class="n">${m.num}</span>` : ''}${txt}${semana && t && !prop ? H`<small class="hor">${horario(t)}</small>` : ''}</td>`);
 }
 
 function hayMesAnterior(estado, mes) {
@@ -7287,18 +7665,18 @@ function htmlBarraDia(f) {
   return H`<div class="dm-barra"><button type="button" class="dm-nav" data-accion="dia-movil" data-f="${sumarDias(f, -1)}" aria-label="Día anterior, ${fechaLarga(sumarDias(f, -1))}">${icono('atras')}</button><div class="dm-tit"><h3>${cap(fechaTitulo(f))}</h3>${cerradoDia(estado, f) || nota ? H`<small>${cerradoDia(estado, f) ? 'Cerrado. ' : ''}${nota || ''}</small>` : ''}</div><button type="button" class="dm-nav" data-accion="dia-movil" data-f="${sumarDias(f, 1)}" aria-label="Día siguiente, ${fechaLarga(sumarDias(f, 1))}">${icono('adelante')}</button><button type="button" class="btn-filtros ${n ? 'on' : ''}" data-accion="filtros-abrir" aria-label="Filtros del día${n ? `, ${n} puestos` : ''}">${icono('filtro')}<span>Filtros${n ? ` (${n})` : ''}</span></button></div>
     ${n ? H`<div class="dm-resumen"><button type="button" class="fchip on" data-accion="filtro-dia-quitar" aria-label="Quitar filtros">${textoFiltro()} ×</button></div>` : ''}`;
 }
-function htmlHojaFiltros(f) {
+function htmlHojaFiltros(f, semana = false) {
   const { estado } = app;
   const FL = filtroDia();
   const personas = estado.personas.filter((x) => activaEnMes(x, f.slice(0, 7)));
   const chip = (k, v, txt) => H`<button type="button" class="fchip ${FL[k] === v ? 'on' : ''}" data-accion="filtro-dia" data-k="${k}" data-v="${FL[k] === v ? '' : v}" aria-pressed="${FL[k] === v ? 'true' : 'false'}">${txt}</button>`;
-  return H`<div class="velo-f" data-accion="filtros-cerrar"></div><div class="hoja-filtros dm-filtros" role="dialog" aria-label="Filtros del día">
+  return H`<div class="velo-f" data-accion="filtros-cerrar"></div><div class="hoja-filtros dm-filtros" role="dialog" aria-label="${semana ? 'Filtros de la semana' : 'Filtros del día'}">
     <div class="hoja-cab"><b>Filtros</b><button type="button" class="ib" data-accion="filtros-cerrar" aria-label="Cerrar">${icono('cerrar')}</button></div>
     <label class="rot" for="f-persona">Persona</label>
     <select id="f-persona" data-accion="filtro-dia" data-k="persona"><option value="">Todas las personas</option>${[...personas].sort((x, y) => x.nombre.localeCompare(y.nombre, 'es', { sensitivity: 'base' })).map((p) => H`<option value="${p.id}" ${FL.persona === p.id ? crudo('selected') : ''}>${p.nombre}</option>`)}</select>
     <p class="rot">Puesto</p><div class="dm-chips">${(estado.puestos || []).map((q) => chip('puesto', q.id, q.nombre))}</div>
-    <p class="rot">Servicio</p><div class="dm-chips">${(estado.servicios || []).map((x) => chip('serv', x.id, x.nombre))}</div>
-    <div class="botones"><button type="button" class="accion" data-accion="filtros-cerrar">Ver el día</button>${FL.persona || FL.puesto || FL.serv ? H`<button type="button" class="accion sec" data-accion="filtro-dia-quitar">Quitar filtros</button>` : ''}</div>
+    ${semana ? '' : H`<p class="rot">Servicio</p><div class="dm-chips">${(estado.servicios || []).map((x) => chip('serv', x.id, x.nombre))}</div>`}
+    <div class="botones"><button type="button" class="accion" data-accion="filtros-cerrar">${semana ? 'Ver la semana' : 'Ver el día'}</button>${FL.persona || FL.puesto || (!semana && FL.serv) ? H`<button type="button" class="accion sec" data-accion="filtro-dia-quitar">Quitar filtros</button>` : ''}</div>
   </div>`;
 }
 
@@ -7371,6 +7749,108 @@ function htmlMesMovil(A) {
     <div class="cal">${DIA_LETRA.slice(1, 8).map((l) => H`<span class="dl" aria-hidden="true">${l}</span>`)}${fechas.map(celdaCal)}</div>
     <p class="peq gris">${estado.turnos.map((t) => H`<b>${t.codigo}</b> ${t.nombre.toLowerCase()} ${horario(t)}. `)}v vacaciones, b baja, p permiso, d día pedido.</p>
     <div class="botones"><button type="button" class="accion" data-accion="mis-turnos" data-pid="${p.id}">Mandarle sus turnos</button></div></div>`;
+}
+
+// ---------------------------------------------------------------- vista de semana (móvil y escritorio)
+
+const diasDeSemana = (lunes) => Array.from({ length: 7 }, (_, i) => sumarDias(lunes, i));
+/** Lunes de la semana abierta: la recordada si toca el mes en pantalla; si no, la del día abierto, la de hoy o la del día 1. */
+function semanaAbierta() {
+  const dias = diasDelMes(app.mes), ini = dias[0], fin = dias[dias.length - 1];
+  let s = app.semana;
+  if (!s || sumarDias(s, 6) < ini || s > fin) {
+    const base = app.sel && app.sel.f && app.sel.f.startsWith(app.mes) ? app.sel.f : app.diaMovil && app.diaMovil.startsWith(app.mes) ? app.diaMovil : (hoy().startsWith(app.mes) ? hoy() : ini);
+    s = lunesDe(base);
+    if (base === ini && diaSemana(ini) >= 5) s = sumarDias(s, 7); // si el día 1 cae de jueves en adelante, mejor la primera semana casi entera
+  }
+  app.semana = s;
+  return s;
+}
+/** «4–10 ene» o, si cruza de mes, «28 dic–3 ene». */
+function rangoSemana(lunes) {
+  const fin = sumarDias(lunes, 6);
+  const m = (f) => nombreMes(f.slice(0, 7), false).slice(0, 3);
+  return lunes.slice(0, 7) === fin.slice(0, 7) ? `${diaNumero(lunes)}–${diaNumero(fin)} ${m(fin)}` : `${diaNumero(lunes)} ${m(lunes)}–${diaNumero(fin)} ${m(fin)}`;
+}
+const faltasPorDia = (A) => { const m = new Map(); for (const a of A.faltas) if (a.regla === 'cobertura') m.set(a.fecha, (m.get(a.fecha) || 0) + (a.faltan || 1)); return m; };
+
+/** Barra de la semana en el móvil: flechas, rango y filtros (igual que la del día). */
+function htmlBarraSemana(lunes) {
+  const FL = filtroDia();
+  const n = [FL.persona, FL.puesto].filter(Boolean).length;
+  const sig = sumarDias(lunes, 7), ant = sumarDias(lunes, -7);
+  return H`<div class="dm-barra"><button type="button" class="dm-nav" data-accion="semana-ant" aria-label="Semana anterior, del ${fechaLarga(ant)}">${icono('atras')}</button><div class="dm-tit"><h3>${rangoSemana(lunes)}</h3><small>${cap(nombreMes(app.mes, false))}</small></div><button type="button" class="dm-nav" data-accion="semana-sig" aria-label="Semana siguiente, del ${fechaLarga(sig)}">${icono('adelante')}</button><button type="button" class="btn-filtros ${n ? 'on' : ''}" data-accion="filtros-abrir" aria-label="Filtros de la semana${n ? `, ${n} puestos` : ''}">${icono('filtro')}<span>Filtros${n ? ` (${n})` : ''}</span></button></div>
+    ${n ? H`<div class="dm-resumen"><button type="button" class="fchip on" data-accion="filtro-dia-quitar" aria-label="Quitar filtros">${textoFiltro()} ×</button></div>` : ''}`;
+}
+
+/** Móvil: una fila por persona y siete columnas, con la cobertura de cada día arriba. */
+function htmlSemanaMovil(A, lunes) {
+  const { estado, mes } = app;
+  const T = turnoPorId(estado), Q = puestoPorId(estado);
+  const dias = diasDeSemana(lunes);
+  const FL = filtroDia();
+  const falta = faltasPorDia(A);
+  const hay = hayCuadrante(estado, mes);
+  const obl = new Set(A.obligatorias.map((a) => a.fecha));
+  const enMes = (f) => f.startsWith(mes);
+  const vistos = localesVistos(estado);
+  const filtrado = hayVarios(estado) && vistos.length === 1;
+  let personas = (estado.personas || []).filter((p) => activaEnMes(p, mes) && (!filtrado || localesPersona(estado, p).some((l) => l.id === vistos[0].id)));
+  if (FL.persona && !personas.some((p) => p.id === FL.persona)) FL.persona = '';
+  if (FL.puesto && !(estado.puestos || []).some((q) => q.id === FL.puesto)) FL.puesto = '';
+  if (FL.persona) personas = personas.filter((p) => p.id === FL.persona);
+  if (FL.puesto) personas = personas.filter((p) => p.puestos[0] === FL.puesto || dias.some((f) => { const a = asigEn(estado, p.id, f); return a && a.puestoId === FL.puesto; }));
+  const cab = dias.map((f) => {
+    const ds = diaSemana(f), cerr = cerradoDia(estado, f), nf = falta.get(f);
+    const dentro = enMes(f);
+    const marca = !dentro || !hay ? '' : cerr ? H`<span class="sc cerr" aria-hidden="true">—</span>` : nf ? H`<span class="sc mal" aria-hidden="true">−${nf}</span>` : H`<span class="sc ok" aria-hidden="true">✓</span>`;
+    const dice = !dentro ? 'otro mes' : !hay ? '' : cerr ? 'cerrado' : nf ? `faltan ${nf}` : obl.has(f) ? 'cubierto, con una obligatoria sin cumplir' : 'cubierto';
+    return H`<button type="button" class="sh ${ds >= 6 ? 'fs' : ''} ${cerr ? 'cerr' : ''} ${dentro ? '' : 'fuera-mes'} ${nf ? 'falta' : ''}" data-accion="ver-dia" data-f="${f}" ${f === hoy() ? crudo('aria-current="date"') : ''} aria-label="${fechaLarga(f)}${dice ? ': ' + dice : ''}. Ver el día"><small>${DIA_CORTO[ds]}</small><b>${diaNumero(f)}</b>${marca}</button>`;
+  });
+  const grupos = [...(estado.puestos || []).map((q) => ({ q, ps: personas.filter((p) => p.puestos[0] === q.id) })), { q: { id: '', nombre: 'Sin puesto' }, ps: personas.filter((p) => !Q.has(p.puestos[0])) }].filter((g) => g.ps.length);
+  const celdaS = (p, f) => {
+    const a = asigEn(estado, p.id, f), t = a && T.get(a.turnoId), au = ausenciaDe(estado, p.id, f), ds = diaSemana(f);
+    const cerr = cerradoDia(estado, f) && !a;
+    const sig = f.slice(0, 7) > mes;
+    const marcas = enMes(f) ? (A.porCelda.get(`${p.id}|${f}`) || []) : [];
+    const mal = marcas.some((x) => x.gravedad === 'obligatoria');
+    const sel = app.sel && app.sel.tipo === 'celda' && app.sel.pid === p.id && app.sel.f === f;
+    let cont, desc;
+    if (t) { cont = H`<span class="ficha ${clasePuesto(estado, a.puestoId || p.puestos[0])} ${franja(t)}">${t.codigo}</span>`; desc = `${t.nombre} ${horario(t)}`; }
+    else if (fuera(p, f)) { cont = H`<span class="sv-v">–</span>`; desc = 'fuera de contrato'; }
+    else if (au) { cont = H`<span class="ficha aus">${AUS_LETRA[au.tipo] || 'a'}</span>`; desc = AUS_NOMBRE[au.tipo] || 'ausente'; }
+    else if (cerr) { cont = ''; desc = 'cerrado'; }
+    else { cont = H`<span class="sv-v">·</span>`; desc = 'libre'; }
+    const clase = `sc-c ${ds >= 6 ? 'fs' : ''} ${cerr ? 'cerr' : ''} ${mal ? 'mal' : ''} ${sel ? 'sel' : ''} ${sig ? 'sig' : ''}`;
+    const aria = `${p.nombre}, ${fechaLarga(f)}: ${desc}${mal ? ', obligatoria sin cumplir' : ''}`;
+    if (sig) return H`<span class="${clase}" aria-label="${aria} (mes siguiente)">${cont}</span>`;
+    return H`<button type="button" class="${clase}" data-accion="abrir-celda" data-pid="${p.id}" data-f="${f}" aria-label="${aria}">${cont}</button>`;
+  };
+  const ap = (nombre) => { const [pri, ...resto] = String(nombre).trim().split(/\s+/); return { pri, ini: resto.map((r) => r.charAt(0).toUpperCase() + '.').join(' ') }; };
+  const filas = grupos.map(({ q, ps }) => H`<div class="sem-g ${clasePuesto(estado, q.id)}"><span class="punto"></span>${q.nombre}</div>${ps.map((p) => {
+    const n = ap(p.nombre);
+    const avisos = A.avisos.filter((a) => a.personaId === p.id && a.gravedad === 'obligatoria' && !a.publicar).length;
+    return H`<div class="sem-f ${clasePuesto(estado, p.puestos[0])}" role="row"><span class="sem-n" role="rowheader" title="${p.nombre}"><b>${n.pri}</b>${n.ini ? H`<small>${n.ini}</small>` : ''}</span>${dias.map((f) => celdaS(p, f))}</div>`;
+  })}`);
+  const sinNadie = !personas.length ? H`<div class="dm-vacio"><p>Nadie con este filtro (${textoFiltro()}) en esta semana.</p><button type="button" class="accion sec" data-accion="filtro-dia-quitar">Quitar filtros</button></div>` : '';
+  return { cabecera: H`<div class="sem-cab" role="row"><span class="sem-n" aria-hidden="true"></span>${cab}</div>`, cuerpo: H`<div class="sem" role="grid" aria-label="Semana del ${fechaLarga(lunes)}">${filas}</div>${sinNadie}<p class="leyenda-mes sem-ley">${estado.turnos.map((t) => H`<span><b>${t.codigo}</b>${t.nombre.toLowerCase()}</span>`)}<span><b>v</b>ausente</span><span class="sem-fl"><b>−1</b>falta gente</span><span><b>✓</b>cubierto</span><span><b>—</b>cerrado</span></p>` };
+}
+
+/** Pasa a otra semana; si ya no toca el mes en pantalla, cambia de mes. */
+function moverSemana(dias) {
+  const s = sumarDias(semanaAbierta(), dias);
+  const fin = sumarDias(s, 6);
+  const dm = diasDelMes(app.mes);
+  if (s > dm[dm.length - 1]) app.mes = s.slice(0, 7);
+  else if (fin < dm[0]) app.mes = fin.slice(0, 7);
+  app.semana = s; app.sel = null; app.mensaje = null; app.diaMovil = null; app.foco = null; app.scrollRejilla = null; app.mesPersona = null; app.hojaFiltros = false;
+  pintar();
+}
+
+/** Escritorio: barra sobre la rejilla con las semanas. */
+function htmlBarraSemanaPC(lunes) {
+  const sig = sumarDias(lunes, 7), ant = sumarDias(lunes, -7);
+  return H`<div class="semana-barra no-imp"><button type="button" class="ic-b" data-accion="semana-ant" aria-label="Semana anterior, del ${fechaLarga(ant)}" title="Semana anterior">${icono('atras')}</button><h2>Semana del ${rangoSemana(lunes)}</h2><button type="button" class="ic-b" data-accion="semana-sig" aria-label="Semana siguiente, del ${fechaLarga(sig)}" title="Semana siguiente">${icono('adelante')}</button><span class="gris peq">Las notas y avisos son los mismos que en el mes. Para imprimir sale el mes entero.</span></div>`;
 }
 
 if (typeof document !== 'undefined') {
@@ -7845,6 +8325,13 @@ function pintarCuadranteReal(cuerpo) {
   if (movil && app.revisar) {
     const f = app.diaMovil && app.diaMovil.startsWith(mes) ? app.diaMovil : mes + '-01';
     principal = H`<div class="revisar">${hay ? H`<div class="avisos-movil">${htmlChips(A)}${htmlMiniMes(A, f)}</div>` : ''}<div class="revisar-resumen" id="revisar-mes">${htmlResumen(A)}</div></div>`;
+  } else if (movil && app.verSemana) {
+    const mm = estado.meses[mes];
+    const enCeldas = new Set([...A.porCelda.values()].flat().map((a) => a.num).filter(Boolean));
+    const lunes = semanaAbierta();
+    const S = htmlSemanaMovil(A, lunes);
+    principal = H`<div class="no-imp semana-m"><div class="dia-fijo">${htmlBarraSemana(lunes)}${S.cabecera}</div>${htmlFiltro()}${!hay ? H`<p class="pista">Aún sin generar. <button type="button" class="enlace" data-accion="generar">Generar ${nombreMes(mes, false)}</button></p>` : ''}${S.cuerpo}</div><div class="solo-imp"><p class="solo-imp-cab">${lineaVersion(mm, mes, A)}</p><div class="env">${crudo(htmlRejilla(A, { imp: true }))}</div>${htmlLeyenda()}<ol class="notas-imp">${[...A.obligatorias.filter((a) => a.num && enCeldas.has(a.num))].sort((a, b) => a.num - b.num).map((a) => H`<li value="${a.num}">${presente(textoPublico(a))}</li>`)}</ol></div>`;
+    if (app.hojaFiltros) filtros = htmlHojaFiltros(lunes.startsWith(mes) ? lunes : mes + '-01', true);
   } else if (movil && app.verMesMovil) {
     const mm = estado.meses[mes];
     const enCeldas = new Set([...A.porCelda.values()].flat().map((a) => a.num).filter(Boolean));
@@ -7867,7 +8354,11 @@ function pintarCuadranteReal(cuerpo) {
       : '';
     void cambiado;
     const enCeldas = new Set([...A.porCelda.values()].flat().map((a) => a.num).filter(Boolean));
-    principal = H`${aviso}${htmlFiltro()}<div class="env ${app.verPrev ? '' : 'sin-prev'}" id="env">${crudo(htmlRejilla(A))}</div>${htmlLeyenda()}
+    const lunesPC = app.verSemana ? semanaAbierta() : null;
+    const rejilla = lunesPC
+      ? H`${htmlBarraSemanaPC(lunesPC)}<div class="env no-imp" id="env">${crudo(htmlRejilla(A, { semana: lunesPC }))}</div><div class="env solo-imp">${crudo(htmlRejilla(A, { imp: true }))}</div>`
+      : H`<div class="env ${app.verPrev ? '' : 'sin-prev'}" id="env">${crudo(htmlRejilla(A))}</div>`;
+    principal = H`${aviso}${htmlFiltro()}${rejilla}${htmlLeyenda()}
       <ol class="solo-imp notas-imp">${[...A.obligatorias.filter((a) => a.num && enCeldas.has(a.num))].sort((a, b) => a.num - b.num).map((a) => H`<li value="${a.num}">${presente(textoPublico(a))}</li>`)}</ol>`;
     principal = H`<p class="solo-imp-cab">${lineaVersion(mm, mes, A)}</p>${principal}`;
     void enCeldas;
@@ -7893,7 +8384,7 @@ function pintarCuadranteReal(cuerpo) {
   if (movil && app.sel) {
     const lado = document.getElementById('lado');
     const s = app.sel;
-    const fila = s.tipo === 'celda' ? cuerpo.querySelector(`.plaza[data-pid="${CSS.escape(s.pid)}"][data-f="${s.f}"], .cal-d[data-f="${s.f}"]`) : null;
+    const fila = s.tipo === 'celda' ? cuerpo.querySelector(`.plaza[data-pid="${CSS.escape(s.pid)}"][data-f="${s.f}"], .cal-d[data-f="${s.f}"], .sc-c[data-pid="${CSS.escape(s.pid)}"][data-f="${s.f}"]`) : null;
     const colocar = () => {
       if (!lado || !fila || !document.contains(fila)) return;
       const tope = lado.getBoundingClientRect().top - 8;
@@ -7992,14 +8483,19 @@ const accionesCuadrante = {
   'abrir-falta': (el) => seleccionar({ tipo: 'falta', f: el.dataset.f, sid: el.dataset.sid, qid: el.dataset.qid, lid: el.dataset.lid }),
   'abrir-resp': (el) => seleccionar({ tipo: 'resp', f: el.dataset.f, sid: el.dataset.sid, lid: el.dataset.lid }),
   'filtro-local': (el) => { app.filtroLocal = el.dataset.lid || null; app.sel = null; pintar(); },
-  'dia-cab': (el) => { if (esMovil()) { app.diaMovil = el.dataset.dia; app.verMesMovil = false; pintar(); } else seleccionar({ tipo: 'dia', f: el.dataset.dia }); },
-  'ver-dia': (el) => { if (esMovil()) { app.diaMovil = el.dataset.f; app.sel = null; app.verMesMovil = false; pintar(); } else seleccionar({ tipo: 'dia', f: el.dataset.f }); },
+  'dia-cab': (el) => { if (esMovil()) { app.diaMovil = el.dataset.dia; app.verMesMovil = false; app.verSemana = false; pintar(); } else seleccionar({ tipo: 'dia', f: el.dataset.dia }); },
+  'ver-dia': (el) => { if (esMovil()) { app.diaMovil = el.dataset.f; app.sel = null; app.verMesMovil = false; app.verSemana = false; pintar(); window.scrollTo(0, 0); } else seleccionar({ tipo: 'dia', f: el.dataset.f }); },
   'filtro-dia': (el) => { const FL = filtroDia(); FL[el.dataset.k] = el.value !== undefined && el.tagName === 'SELECT' ? el.value : (el.dataset.v || ''); pintar(); },
   'filtro-dia-quitar': () => { app.filtroDia = { puesto: '', serv: '', persona: '' }; app.hojaFiltros = false; pintar(); },
   'filtros-abrir': () => { app.hojaFiltros = true; pintar(); },
   'filtros-cerrar': () => { app.hojaFiltros = false; pintar(); },
-  'vista-dia': () => { app.verMesMovil = false; app.sel = null; pintar(); window.scrollTo(0, 0); },
-  'vista-mes': () => { app.verMesMovil = true; app.mesPersona = null; app.sel = null; pintar(); window.scrollTo(0, 0); },
+  'vista-dia': () => { app.verMesMovil = false; app.verSemana = false; app.sel = null; pintar(); window.scrollTo(0, 0); },
+  'vista-semana': () => { app.verMesMovil = false; app.verSemana = true; app.sel = null; app.hojaFiltros = false; pintar(); window.scrollTo(0, 0); },
+  'semana-ant': () => { moverSemana(-7); },
+  'semana-sig': () => { moverSemana(7); },
+  'ver-semana-pc': () => { app.verSemana = true; app.semana = null; pintar(); },
+  'ver-mes-pc': () => { app.verSemana = false; pintar(); },
+  'vista-mes': () => { app.verMesMovil = true; app.verSemana = false; app.mesPersona = null; app.sel = null; pintar(); window.scrollTo(0, 0); },
   'mes-persona': (el) => { app.mesPersona = el.dataset.pid || null; app.sel = null; pintar(); window.scrollTo(0, 0); },
   'revisar': () => { app.revisar = true; app.sel = null; app.mensaje = null; app.miniMes = undefined; pintar(); window.scrollTo(0, 0); },
   'revisar-volver': () => { app.revisar = false; app.sel = null; pintar(); window.scrollTo(0, 0); },
@@ -8025,13 +8521,13 @@ const accionesCuadrante = {
     const f = dias.find((x) => x > ahora) || dias[0];
     const que = { oblig: 'con obligatoria sin cumplir', faltas: 'con plazas sin cubrir', prefs: 'con preferencias' }[tipo];
     app.diaMovil = f; app.sel = null; app.miniMes = false;
-    app.revisar = false; app.verMesMovil = false; app.miniMes = undefined;
+    app.revisar = false; app.verMesMovil = false; app.verSemana = false; app.miniMes = undefined;
     mensaje(`${cap(fechaLarga(f))}: día ${dias.indexOf(f) + 1} de ${dias.length} ${que}.`);
     if (app.mensaje && dias.length > 1) app.mensaje.siguiente = tipo;
     pintar();
     window.scrollTo(0, 0);
   },
-  'dia-mini': (el) => { app.diaMovil = el.dataset.f; app.sel = null; app.miniMes = undefined; app.revisar = false; app.verMesMovil = false; pintar(); window.scrollTo(0, 0); },
+  'dia-mini': (el) => { app.diaMovil = el.dataset.f; app.sel = null; app.miniMes = undefined; app.revisar = false; app.verMesMovil = false; app.verSemana = false; pintar(); window.scrollTo(0, 0); },
   'mini-mes': () => {
     const A = app.ultimoAnalisis;
     const hayProb = A ? (diasConProblema(A, app.mes).oblig.length + diasConProblema(A, app.mes).faltas.length) > 0 : false;
@@ -8055,6 +8551,7 @@ const accionesCuadrante = {
     pintar();
   },
   'mis-turnos': (el) => seleccionar({ tipo: 'persona', pid: el.dataset.pid }),
+  'reparto-persona': (el) => { app.vista = 'cuadrante'; app.revisar = false; app.verSemana = false; if (esMovil()) { app.verMesMovil = true; app.mesPersona = el.dataset.pid; app.sel = null; pintar(); window.scrollTo(0, 0); } else { seleccionar({ tipo: 'persona', pid: el.dataset.pid }); } },
   'copiar-turnos': async (el) => {
     const A = app.ultimoAnalisis;
     if (!A) return;
@@ -8095,7 +8592,7 @@ const accionesCuadrante = {
     }
   },
   'ver-mes-movil-no': () => {},
-  'ver-mes-movil': () => { app.verMesMovil = !app.verMesMovil; app.sel = null; pintar(); },
+  'ver-mes-movil': () => { app.verMesMovil = !app.verMesMovil; app.verSemana = false; app.sel = null; pintar(); },
   'nota': (el) => {
     const A = app.ultimoAnalisis;
     const av = A && A.avisos.find((a) => a.k === el.dataset.k);
@@ -8338,7 +8835,7 @@ __def("app/analisis.js", function (__exp) {
 // Todo se apoya en el verificador independiente (verificar.js) y en explicar.js.
 const { verificarMes, verificarPersona } = __req("motor/verificar.js");
 const { reglasEfectivas } = __req("motor/reglas.js");
-const { necesidadesDelDia, publicacionVigente, avisosCambio, diferencias } = __req("motor/resumen.js");
+const { necesidadesDelDia, publicacionVigente, avisosCambio, diferencias, noDisponible } = __req("motor/resumen.js");
 const { candidatos } = __req("motor/explicar.js");
 const { sumarDias, mesAnterior, solape, tramosRelativos, diaSemana } = __req("motor/tiempo.js");
 const { ahora, fechaCorta, horario } = __req("app/util.js");
@@ -8420,8 +8917,9 @@ function faltasDia(estado, asig, f) {
     const a = suyas && suyas[f];
     const t = a && turnos.get(a.turnoId);
     if (!t || !personas.has(pid)) continue;
+    if (noDisponible(estado, personas.get(pid), f)) continue; // CO-114: quien está de baja o fuera no cubre
     const lid = localDe(estado, personas.get(pid), a);
-    for (const s of t.cubre || []) {
+    for (const s of new Set(t.cubre || [])) {
       const k = `${s}|${a.puestoId}|${lid}`;
       hay[k] = (hay[k] || 0) + 1;
       if (personas.get(pid).responsable) conResp.add(`${s}|${lid}`);
@@ -9383,6 +9881,11 @@ async function calcularReparacion(prop) {
     }
   }
   if (prop.cierra) for (const pid of Object.keys(base)) if (base[pid][prop.cierra] && base[pid][prop.cierra].fijado) { delete base[pid][prop.cierra].fijado; desfijadas++; }
+  // CO-111: el motor también lee los candados de lo ya guardado en el estado que recibe: se quitan ahí también
+  const guardadas = (e2.meses && e2.meses[mes] && e2.meses[mes].asignaciones) || {};
+  const quitar = (pid, f) => { const g = guardadas[pid] && guardadas[pid][f]; if (g && g.fijado) delete g.fijado; };
+  if (prop.personaId && guardadas[prop.personaId]) for (const f of Object.keys(guardadas[prop.personaId])) if (f >= desde && f <= (prop.hasta || ultimo)) quitar(prop.personaId, f);
+  if (prop.cierra) for (const pid of Object.keys(guardadas)) quitar(pid, prop.cierra);
   propuesta = { ...prop, desde, sobre: JSON.stringify(estado) };
   paso = 'calculando';
   app.generando = true;
@@ -9481,6 +9984,7 @@ __def("app/equipo.js", function (__exp) {
 // La misma validación (validarPersona) en el alta, la edición y el alta rápida.
 const { app, cambiar, pintar, mensaje, puedeActuar, purgarDePublicaciones } = __req("app/nucleo.js");
 const { validarPersona } = __req("app/validar.js");
+const { telefonoLegible } = __req("util/contacto.js");
 const { campo, desplegable, casillas, casilla, leerForm, enfocarError } = __req("app/formulario.js");
 const { confirmar } = __req("app/dialogo.js");
 const { H, crudo, num, fechaES, nuevoId, hoy, plural, DIA_CORTO, leerFecha, nombreMes, clave, enfocarCampo, esMovil } = __req("app/util.js");
@@ -9498,14 +10002,14 @@ function datosDe(p) {
     horasSemana: num(p.horasSemana, 2), complementarias: p.complementarias ? num(p.complementarias, 2) : '', alta: fechaES(p.alta), fin: fechaES(p.fin),
     responsable: p.responsable, menor: p.menor, evitaPartido: p.evitaPartido, libraPreferido: (p.libraPreferido || []).map(String),
     np: (p.noPuede || []).map((x) => `${x.dia}|${x.turnoId || '*'}`), noCoincidirCon: [...(p.noCoincidirCon || [])],
-    localPrincipal: p.localPrincipal || '', locales: [...(p.locales || [])],
+    localPrincipal: p.localPrincipal || '', locales: [...(p.locales || [])], telefono: p.telefono ? telefonoLegible(p.telefono) : '', correo: p.correo || '',
     ls: Object.entries(p.localesServicios || {}).flatMap(([l, ss]) => (ss || []).map((s) => `${l}|${s}`)),
   };
 }
 function nuevaPersonaDatos(estado) {
   return { nombre: '', puestoPrincipal: (estado.puestos[0] || {}).id || '', otrosPuestos: [], contrato: 'completo', horasSemana: '40', complementarias: '', alta: '', fin: '',
     responsable: false, menor: false, evitaPartido: false, libraPreferido: [], np: [], noCoincidirCon: [],
-    localPrincipal: estado.locales && estado.locales.length ? estado.locales[0].id : '', locales: [] };
+    localPrincipal: estado.locales && estado.locales.length ? estado.locales[0].id : '', locales: [], telefono: '', correo: '' };
 }
 /** De lo leído del formulario a lo que valida validarPersona. */
 function aValidar(d) {
@@ -9543,7 +10047,7 @@ function htmlFormPersona() {
     <h3>${editando ? editando.nombre : P.copiaDe ? `Nueva persona (copia de ${P.copiaDe})` : 'Nueva persona'}</h3>
     ${editando && editando.fin && editando.fin < hoy() ? H`<p class="gris">De baja desde el ${fechaES(editando.fin)}.</p>` : ''}
     ${campo({ nombre: 'nombre', etiqueta: 'Nombre y apellido', valor: d.nombre, error: e.nombre, extra: 'maxlength="200" autocomplete="off"' })}
-    ${desplegable({ nombre: 'puestoPrincipal', etiqueta: 'Puesto principal', valor: d.puestoPrincipal, opciones: puestos, error: e.puestoPrincipal, vacia: puestos.length ? '' : 'No hay puestos' })}
+    ${desplegable({ nombre: 'puestoPrincipal', etiqueta: 'Puesto principal', valor: d.puestoPrincipal, opciones: puestos, error: e.puestoPrincipal, vacia: puestos.length ? '' : 'No hay puestos', ayuda: 'Los puestos (sala, cocina, barra…) se añaden en «Local».' })}
     ${puestos.length > 1 ? casillas({ nombre: 'otrosPuestos', etiqueta: 'También sabe hacer', valores: d.otrosPuestos, opciones: puestos.filter(([id]) => id !== d.puestoPrincipal), ayuda: 'Solo se le pondrá en estos puestos si hace falta.' }) : ''}
     <div class="fila2">${desplegable({ nombre: 'contrato', etiqueta: 'Contrato', valor: d.contrato, opciones: CONTRATOS, error: e.contrato, extra: 'data-recargar="persona"' })}
     ${campo({ nombre: 'horasSemana', etiqueta: d.contrato === 'extra' ? 'Horas/semana como mucho' : 'Horas por semana', valor: d.horasSemana, error: e.horasSemana, extra: 'inputmode="decimal" autocomplete="off"' })}</div>
@@ -9554,6 +10058,11 @@ function htmlFormPersona() {
       <p class="rot">En cada restaurante, solo a estos servicios (obligatorio)</p>
       <table class="matriz"><thead><tr><th>Restaurante</th>${estado.servicios.map((s) => H`<th>${s.nombre}</th>`)}</tr></thead><tbody>${localesDe(estado).map((l) => H`<tr><td>${l.nombre}</td>${estado.servicios.map((s) => H`<td><input type="checkbox" name="ls" data-lista="1" value="${l.id}|${s.id}" ${(d.ls || []).includes(`${l.id}|${s.id}`) ? crudo('checked') : ''} aria-label="${l.nombre}: solo ${s.nombre.toLowerCase()}"></td>`)}</tr>`)}</tbody></table>
       <p class="ayuda">Sin marcar en un restaurante: allí puede hacer todos los servicios. Por ejemplo, marca solo «Comida» si al otro restaurante solo va a mediodía.</p>` : ''}
+    <details class="mas" ${d.telefono || d.correo || e.telefono || e.correo ? 'open' : ''}>
+      <summary>Para enviarle sus turnos (opcional)</summary>
+      ${campo({ nombre: 'telefono', etiqueta: 'Teléfono móvil (para enviarle sus turnos por WhatsApp)', valor: d.telefono, error: e.telefono, tipo: 'tel', ayuda: 'Con o sin prefijo: 612 34 56 78. Se guarda solo en este navegador.', extra: 'inputmode="tel" autocomplete="off" maxlength="30"' })}
+      ${campo({ nombre: 'correo', etiqueta: 'Correo (para enviarle sus turnos por correo)', valor: d.correo, error: e.correo, tipo: 'email', ayuda: 'Se guarda solo en este navegador.', extra: 'inputmode="email" autocomplete="off" maxlength="120"' })}
+    </details>
     ${casilla({ nombre: 'responsable', etiqueta: 'Responsable de turno (puede llevar un servicio)', valor: d.responsable })}
     ${casilla({ nombre: 'menor', etiqueta: 'Menor de edad (sin noche, 8 h al día, 2 libres seguidos)', valor: d.menor })}
     <details class="mas" open>
@@ -9584,7 +10093,7 @@ function enviarPersona(form) {
   if (P.id) {
     cambiar(`editar a ${v.valor.nombre}`, (e) => {
       const p = e.personas.find((x) => x.id === P.id);
-      delete p.localesServicios;
+      delete p.localesServicios; delete p.telefono; delete p.correo;
       Object.assign(p, v.valor);
       if (p.responsable && !e.reglas.responsablePorServicio && !e.reglas.responsableApagadoAMano) e.reglas.responsablePorServicio = true;
       // si alguien la tenía en «no coincidir», se mantiene; si la quitamos aquí, también se quita allí
@@ -9688,7 +10197,7 @@ const accionesEquipo = {
   'duplicar-persona': () => {
     const P = app.panel; const p = P && app.estado.personas.find((x) => x.id === P.id);
     if (!p) return;
-    app.panel = { tipo: 'persona', id: null, copiaDe: p.nombre, datos: { ...datosDe(p), nombre: '', alta: '', fin: '', noCoincidirCon: [] }, errores: {} };
+    app.panel = { tipo: 'persona', id: null, copiaDe: p.nombre, datos: { ...datosDe(p), nombre: '', alta: '', fin: '', noCoincidirCon: [], telefono: '', correo: '' }, errores: {} };
     mensaje(`Copia de ${p.nombre}: escribe el nombre de la persona nueva.`);
     pintar();
     enfocarCampo(document.querySelector('#form-persona input[name=nombre]'));
@@ -10263,7 +10772,7 @@ const { CONVENIOS_DISPONIBLES, reglasPorConvenio } = __req("motor/reglas.js");
 const { minutosEfectivos, esPartido } = __req("motor/resumen.js");
 const { reglasEfectivas } = __req("motor/reglas.js");
 const { tramosRelativos } = __req("motor/tiempo.js");
-const { H, crudo, htmlAvisoSinConvenio, AVISO_SIN_CONVENIO, nuevoId, horario, fechaES, leerFecha, DIA_CORTO, duracion, plural, nombreMes, clave, hoy, enfocarCampo } = __req("app/util.js");
+const { H, crudo, COMO_ENCAJA, opcionesConvenio, AYUDA_CONVENIO, htmlAvisoSinConvenio, AVISO_SIN_CONVENIO, nuevoId, horario, fechaES, leerFecha, DIA_CORTO, duracion, plural, nombreMes, clave, hoy, enfocarCampo } = __req("app/util.js");
 const { hayVarios, letraLocal, localDe } = __req("app/locales.js");
 
 function enviarRestaurante(form) {
@@ -10399,7 +10908,7 @@ function htmlLocal() {
     <h2>El local</h2>
     <form id="form-local" novalidate class="fila2" style="max-width:720px;align-items:end">
       ${campo({ nombre: 'nombre', etiqueta: 'Nombre del restaurante', valor: P && P.tipo === 'local' ? P.datos.nombre : L.nombre, error: P && P.tipo === 'local' ? P.errores.nombre : '', extra: 'maxlength="80"' })}
-      <div class="campo"><label for="conv">Convenio</label><select id="conv" name="convenio">${CONVENIOS_DISPONIBLES.map((c) => H`<option value="${c.id}" ${c.id === L.convenio ? crudo('selected') : ''}>${c.nombre.replace(/\b[IVXL]+ Convenio (de )?/, '').replace(/Convenio (de )?/, '')}</option>`)}</select>${htmlAvisoSinConvenio(L.convenio === 'ninguno')}</div>
+      <div class="campo"><label for="conv">Convenio</label><select id="conv" name="convenio">${opcionesConvenio(L.convenio, (n) => n.replace(/\b[IVXL]+ Convenio (de )?/, '').replace(/Convenio (de )?/, ''))}</select>${AYUDA_CONVENIO}${htmlAvisoSinConvenio(L.convenio === 'ninguno')}</div>
       <div class="botones" style="margin:0 0 12px"><button type="submit" class="accion sec">Guardar nombre y convenio</button></div>
     </form>
     <h2>Restaurantes <small>${varios ? estado.locales.length : 1}</small></h2>
@@ -10415,8 +10924,10 @@ function htmlLocal() {
     <h2>Festivos</h2>
     <p class="peq gris">Se cuentan aparte en el reparto justo (quién trabaja festivos) y se marcan con F en la rejilla.</p>
     ${htmlListaFechas('festivo', [...L.festivos].sort(), 'Festivo el')}
+    ${COMO_ENCAJA}
     <h2>Puestos <small>${estado.puestos.length}</small></h2>
-    <table class="lista"><thead><tr><th>Puesto</th><th>Letra</th><th class="num">Personas</th><th>Formación</th></tr></thead><tbody>
+    <p class="peq gris">La columna «Personas del equipo» cuenta a quién tienes en ese puesto, no cuánta gente hace falta: eso se escribe en <button type="button" class="enlace" data-accion="ir" data-vista="necesidades">Necesidades</button>.</p>
+    <table class="lista"><thead><tr><th>Puesto</th><th>Letra</th><th class="num">Personas del equipo</th><th>Formación</th></tr></thead><tbody>
       ${estado.puestos.map((q) => {
         const quien = estado.personas.filter((p) => p.puestos.includes(q.id) && !(p.fin && p.fin < hoy()));
         return H`<tr class="fila ${P && P.tipo === 'puesto' && P.id === q.id ? 'sel' : ''}" data-accion="editar-puesto" data-id="${q.id}" tabindex="0"><td><b>${q.nombre}</b></td><td>${q.abrev}</td><td class="num">${quien.length}</td><td class="peq">${q.formacion ? H`exige formación · formados: ${quien.map((p) => p.nombre).join(', ') || H`<span class="rom">nadie</span>`}` : ''}</td></tr>`;
@@ -10691,7 +11202,7 @@ const { confirmar } = __req("app/dialogo.js");
 const { esCerrado, necesidadesDelDia } = __req("motor/resumen.js");
 const { sumarDias, diaSemana, diasDelMes, mesSiguiente } = __req("motor/tiempo.js");
 const { localesDe, hayVarios, nombreLocal } = __req("app/locales.js");
-const { H, crudo, DIA_CORTO, fechaES, fechaLarga, leerFecha, plural, nuevoId, enfocarCampo, esMovil } = __req("app/util.js");
+const { H, crudo, COMO_ENCAJA, DIA_CORTO, fechaES, fechaLarga, leerFecha, plural, nuevoId, enfocarCampo, esMovil } = __req("app/util.js");
 
 const errores = new Map(); // clave de casilla → { valor, frase }
 const DIAS = [1, 2, 3, 4, 5, 6, 7];
@@ -10750,7 +11261,7 @@ function htmlEfectiva(estado, lid) {
   const semana = Array.from({ length: 7 }, (_, i) => sumarDias(lunes, i));
   const nec = semana.map((f) => necesidadesDelDia(estado, f, varios ? lid : undefined) || {});
   const abierto = (n) => Object.values(n).some((q) => q && Object.values(q).some((x) => Number(x) > 0));
-  return H`<h2>Lo que resulta la semana del ${fechaES(lunes)}${varios ? ' en ' + nombreLocal(estado, lid) : ''}</h2>
+  return H`<h2>Resultado de la semana del ${fechaES(lunes)}${varios ? ' en ' + nombreLocal(estado, lid) : ''} <small>solo lectura</small></h2>
     <p class="intro">Semana normal, temporadas y fechas concretas combinadas: es lo que usa el generador. Debajo de cada día, qué capa manda. <button type="button" class="enlace" data-accion="sem-efectiva" data-d="-1">‹ semana anterior</button> · <button type="button" class="enlace" data-accion="sem-efectiva" data-d="1">semana siguiente ›</button></p>
     <div style="overflow-x:auto"><table class="nec efectiva"><thead><tr><th class="pu"></th>${semana.map((f) => H`<th>${DIA_CORTO[diaSemana(f) || 7]} ${Number(f.slice(8))}<br><span class="peq gris" style="font-weight:400">${abierto(nec[semana.indexOf(f)]) ? capaDelDia(estado, f, lid) : 'cerrado'}</span></th>`)}</tr></thead><tbody>
     ${estado.servicios.map((s) => estado.puestos.map((q) => H`<tr><th class="pu" scope="row">${s.nombre} · ${q.nombre.toLowerCase()}</th>${nec.map((n) => { const v = n[s.id] && n[s.id][q.id]; return H`<td class="${abierto(n) ? '' : 'cerr'}">${v || (abierto(n) ? '0' : '')}</td>`; })}</tr>`))}
@@ -10770,6 +11281,7 @@ function htmlNecesidades() {
   const principal = H`<div class="pagina">
     <h2>Necesidades</h2>
     <p class="intro">Cuántas personas hacen falta en cada puesto, por servicio y día de la semana. ${esMovil() ? 'Toca el número y escríbelo: se guarda solo.' : 'Escribe el número y pasa a la siguiente casilla con Tab o Enter: se guarda solo.'} Los días de cierre se cambian en «Local».</p>
+    ${COMO_ENCAJA}
     ${varios ? H`<p role="group" aria-label="Restaurante"><b>Restaurante:</b> ${localesDe(estado).map((l, i) => H`${i ? ' · ' : ''}<button type="button" class="enlace" data-accion="nec-local" data-lid="${l.id}" ${l.id === lid ? crudo('aria-pressed="true" style="font-weight:700;color:var(--tinta);text-decoration:none"') : ''}>${l.nombre}</button>`)}</p>
       ${!propia ? H`<p class="aviso p">${nombreLocal(estado, lid)} usa la tabla común (la misma para todos los restaurantes sin tabla propia). Si cambias una casilla, pasa a tener la suya, copiada de la común.</p>` : ''}` : ''}
     <div aria-live="polite">${listaErr.length ? H`<div class="aviso">${listaErr.map((e) => H`<div>${e.frase}</div>`)}<div class="peq">Esas casillas no se han guardado.</div></div>` : ''}</div>
@@ -11191,7 +11703,10 @@ function formularioRegla(estado) {
     cuerpo = H`<div class="campo"><label for="rn-n">${q.antes} … ${q.despues}</label><input type="text" inputmode="decimal" id="rn-n" name="n" value="${draft.n}" placeholder="${ahora != null ? 'ahora: ' + num(ahora, 2) : 'ahora: sin límite'}" style="max-width:120px"> <span class="peq gris">${def.unidad || ''}${def.min != null ? ` · de ${num(def.min)} a ${num(def.max)}` : ''}</span></div><p class="peq gris">Vale para todo el equipo. ${t.dura ? 'Obligatoria: el generador no la rompe; si no llega, deja la falta.' : 'Preferencia: se cumple cuando se puede.'} Es el mismo valor que hay en la tabla de arriba.</p>`;
   } else if (t.id === 'g-partidosseguidos') { cuerpo = H`<p>${ef.evitarPartidosSeguidos ? 'Ya está activa.' : 'Ahora mismo no está activa.'} Preferencia: nadie hace partido dos días seguidos salvo que no quede otra.</p>`; boton = 'Activar'; }
   else if (t.id === 'g-domingo') { cuerpo = H`<p>${ef.domingoLibreAlMes ? 'Ya está activa.' : 'Ahora mismo no está activa.'} Preferencia: cada persona libra al menos un domingo en el mes.</p>`; boton = 'Activar'; }
-  return H`<form id="form-regla-nueva" novalidate class="regla-form"><input type="hidden" name="tipo" value="${t.id}"><p class="rot" style="margin-top:0">Rellena los datos <span class="peq gris" style="font-weight:400">(como en «${t.ejemplo(nombres(estado))}») · ${t.dura ? 'obligatoria' : 'preferencia'}</span></p>${cuerpo}${e}<div class="botones"><button type="submit" class="accion">${boton}</button><button type="button" class="enlace" data-accion="regla-tipo" data-tipo="">Cancelar</button></div></form>`;
+  const alternar = t.id === 'dia' || t.id === 'librar' ? H`<fieldset class="campo" style="border:0;padding:0;margin:0 0 8px"><legend class="et" style="padding:0">Qué importancia tiene</legend>
+    <label class="fb-item" style="display:flex;gap:8px;margin:4px 0"><input type="radio" name="importancia" data-accion="regla-tipo" data-tipo="dia" ${t.id === 'dia' ? crudo('checked') : ''}> <span><b>Obligatoria</b>: nunca se le pone turno ese día.</span></label>
+    <label class="fb-item" style="display:flex;gap:8px;margin:4px 0"><input type="radio" name="importancia" data-accion="regla-tipo" data-tipo="librar" ${t.id === 'librar' ? crudo('checked') : ''}> <span><b>Preferencia</b>: se respeta cuando se puede.</span></label></fieldset>` : '';
+  return H`<form id="form-regla-nueva" novalidate class="regla-form"><input type="hidden" name="tipo" value="${t.id}"><p class="rot" style="margin-top:0">Rellena los datos <span class="peq gris" style="font-weight:400">(como en «${t.ejemplo(nombres(estado))}») · ${t.dura ? 'obligatoria' : 'preferencia'}</span></p>${alternar}${cuerpo}${e}<div class="botones"><button type="submit" class="accion">${boton}</button><button type="button" class="enlace" data-accion="regla-tipo" data-tipo="">Cancelar</button></div></form>`;
 }
 const nombres = (estado) => estado.personas.slice(0, 2).map((p) => p.nombre.split(' ')[0]);
 
@@ -11367,8 +11882,8 @@ function htmlReglas() {
     <h2>Tus preferencias de reparto</h2>
     <p class="intro">Cómo te gusta repartir los turnos. Son preferencias: si no se puede, el cuadrante sale igual y te dice cuáles no se han cumplido.</p>
     <table class="lista bloques"><thead><tr><th>Preferencia</th><th>Valor</th><th>Tipo</th><th></th></tr></thead><tbody>${REGLAS_UI.filter((d) => cliente.has(d.clave)).map(fila)}</tbody></table>
-    <p class="rot">Si no se pueden cumplir todas, ¿cuál cede primero?</p>
-    <p class="peq gris">Arriba, la más importante; la última es la primera que se deja de cumplir.</p>
+    <h3>Orden de prioridades en caso de conflicto</h3>
+    <p class="peq gris">Si no se pueden cumplir todas las preferencias a la vez, la de arriba es la más importante y la última es la primera que se deja de cumplir. Cambia el orden con las flechas ↑ ↓ de cada fila.</p>
     <ol class="peq prioridades" style="max-width:560px">${prio.map((id, i) => H`<li style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--suave);min-height:32px"><span>${NOMBRES_PRIORIDAD[id] || id}${i === prio.length - 1 ? H` <span class="gris">(cede primero)</span>` : ''}</span>
       <span><button type="button" class="mini" data-accion="prioridad" data-i="${i}" data-dir="-1" ${i === 0 ? crudo('disabled') : ''} aria-label="Subir ${NOMBRES_PRIORIDAD[id] || id}">↑</button> <button type="button" class="mini" data-accion="prioridad" data-i="${i}" data-dir="1" ${i === prio.length - 1 ? crudo('disabled') : ''} aria-label="Bajar ${NOMBRES_PRIORIDAD[id] || id}">↓</button></span></li>`)}</ol>
     <h2>Del convenio</h2>
@@ -11378,6 +11893,17 @@ function htmlReglas() {
     <table class="lista"><thead><tr><th>Regla</th><th>Qué hace</th><th>Tipo</th><th>Fuente</th></tr></thead><tbody>
       ${fijas.map((c) => H`<tr><td><b>${c.nombre}</b></td><td class="peq">${c.id === 'diaPedido' ? 'Un día pedido concedido es obligatorio: no se pone turno ese día. Si no está concedido, es una preferencia fuerte: se respeta salvo que deje una falta.' : c.descripcion}</td><td class="peq">${c.comprueba === 'no' ? 'no se comprueba' : c.id === 'diaPedido' ? 'obligatoria si está concedido; si no, preferencia' : c.tipo === 'dura' ? 'obligatoria' : c.tipo === 'blanda' ? 'preferencia' : 'falta'}</td><td class="peq gris">${fuenteLimpia(c.fuente)}</td></tr>`)}
     </tbody></table>
+    <h2>Lo que no vigilamos con seguridad</h2>
+    <div class="aviso" role="note" data-dudas-abiertas>
+      <p><b>Sin revisar por un laboralista:</b></p>
+      <ul>
+        <li>No comprobamos que el día libre sea un día natural completo.</li>
+        <li>No está confirmado si el descanso semanal de 36 horas debe ser seguido.</li>
+        <li>La pausa dentro del turno la contamos de forma prudente.</li>
+        <li>No calculamos la jornada anual, las vacaciones ni las horas extra del año.</li>
+      </ul>
+      <p>Antes de fiarte, consúltalo con tu gestoría.</p>
+    </div>
   </div>`;
   const lado = H`<h2>Cómo se cambia</h2><p class="gris">${esMovil() ? 'Escribe el valor y sal de la casilla' : 'Escribe el valor y pulsa Tab o Enter'}: se guarda solo y el cuadrante se vuelve a comprobar. Un valor fuera de lo razonable no se guarda y se dice por qué.</p>
     <p class="peq gris">Las reglas marcadas «no se comprueba» (${CATALOGO.filter((c) => c.comprueba === 'no').map((c) => c.nombre.toLowerCase()).join(', ') || 'ninguna'}) quedan fuera de este cálculo mensual.</p>`;
@@ -11722,7 +12248,7 @@ function htmlReparto() {
         const delGrupo = filas.filter((y) => y.contrato === x.contrato).length;
         const lejos = (k) => (delGrupo > 2 && Math.abs(x[k] - media(k, x.contrato)) >= Math.max(3, media(k, x.contrato) * 0.5) ? 'cifra-pre' : '');
         const dif = x.diferencia;
-        return H`<tr><td><b>${x.nombre}</b></td><td>${x.contrato}</td><td class="num">${num(x.horas)}</td><td class="num">${x.objetivo == null ? '—' : num(x.objetivo)}</td>
+        return H`<tr><td><b>${x.nombre}</b><br><button type="button" class="enlace peq" data-accion="reparto-persona" data-pid="${x.personaId}">Ver sus turnos</button></td><td>${x.contrato}</td><td class="num">${num(x.horas)}</td><td class="num">${x.objetivo == null ? '—' : num(x.objetivo)}</td>
           <td class="num ${dif != null && Math.abs(dif) > Math.max(6, (x.objetivo || 0) * 0.05) ? 'cifra-pre' : ''}">${dif == null ? '—' : (dif > 0 ? '+' : '') + num(dif)}</td>
           <td class="num">${x.dias}</td><td class="num ${lejos('findesTrabajados')}">${x.findesTrabajados}</td><td class="num" title="${x.findesAusente ? `Sin contar ${x.findesAusente} de ausencia` : ''}">${x.findesLibres - (x.findesAusente || 0)}</td><td class="num">${x.sabados}</td><td class="num">${x.domingos}</td>
           <td class="num ${lejos('cierres')}">${x.cierres}</td><td class="num ${lejos('partidos')}">${x.partidos}</td>${form.length ? H`<td class="num">${textoForm(x.personaId)}</td>` : ''}<td class="num">${x.festivos}</td>${varios ? localesDe(estado).map((l) => H`<td class="num">${(x.porLocal && x.porLocal[l.id]) || 0}</td>`) : ''}${conLunes ? H`<td class="num">${x.lunes ? (nuncaLunes(x.personaId) ? H`<span class="gris" title="No puede trabajar los lunes: sus lunes libres no cuentan como lunes dados">no trabaja lunes</span>` : `${x.lunes.libre}/${x.lunes.partido}/${x.lunes.tarde}/${x.lunes.manana}`) : ''}</td>` : ''}</tr>`;
@@ -11731,8 +12257,14 @@ function htmlReparto() {
     </tbody></table>
     <p class="peq gris">${plural(conObj.length, 'persona')} con horas de contrato; los extras no tienen objetivo. «Diferencia» en ocre subrayado: más de 6 h (o del 5 %) por encima o por debajo.</p>` : H`<p class="gris">Aún no hay cuadrante este mes.</p>`}
   </div>`;
-  const lado = H`<h2>Cómo leerlo</h2><p>Esta tabla solo cuenta lo que hay en el cuadrante: aquí no se cambia nada. Si alguien acumula fines de semana, cierres o partidos, cambia turnos en el <button type="button" class="enlace" data-accion="ir" data-vista="cuadrante">Cuadrante</button>: toca la celda de esa persona y elige otro turno en el editor; cada botón dice qué arregla y qué rompe.</p>
-    <p class="gris">Si prefieres que Partida vuelva a repartirlo todo (respetando lo que hayas fijado), pulsa «Rehacer el mes» en el <button type="button" class="enlace" data-accion="ir" data-vista="cuadrante">Cuadrante</button>.</p>`;
+  const lado = H`<h2>Qué hacer si no cuadra</h2>
+    <p class="gris">Esta tabla solo cuenta lo que hay en el cuadrante; los cambios se hacen allí. Pulsa «Ver sus turnos» en la fila de la persona:</p>
+    <ul class="peq">
+      <li><b>Se pasa de horas</b> (diferencia en positivo): quítale o cámbiale un turno. El hueco que deje saldrá marcado para que lo cubra otra persona.</li>
+      <li><b>Se queda corta</b> (en negativo): ponle un turno en un día libre, o dale un turno que ahora hace alguien que se pasa.</li>
+      <li><b>Acumula fines de semana, cierres o partidos</b>: reparte esos turnos con quien tiene menos. El editor de cada turno dice qué arregla y qué rompe.</li>
+      <li><b>El objetivo no es el que esperabas</b>: las horas del contrato se cambian en <button type="button" class="enlace" data-accion="ir" data-vista="equipo">Equipo</button>.</li></ul>
+    <p class="gris">Si prefieres que Partida lo vuelva a repartir todo, pulsa «Rehacer el mes» en el <button type="button" class="enlace" data-accion="ir" data-vista="cuadrante">Cuadrante</button>: respeta lo que hayas fijado.</p>`;
   return { principal, lado };
 }
 
@@ -11757,6 +12289,8 @@ const { normalizarEstado } = __req("app/almacen.js");
 const { csvLargo, icsCalendario, COLUMNAS_CSV_LARGO, tramosDelMes, campoCSV } = __req("util/exportar.js");
 const { anadirSolicitud } = __req("app/feedback.js");
 const { icono } = __req("app/movil.js");
+const { enviosDe } = __req("util/contacto.js");
+const { accionesEquipo } = __req("app/equipo.js");
 const { H, crudo, num, nombreMes, fechaCorta, DIA_CORTO, horario, plural, clave, esMovil } = __req("app/util.js");
 
 function ausente(estado, pid, f) { return (estado.ausencias || []).some((a) => a.tipo !== 'pedido' && a.personaId === pid && a.desde <= f && f <= (a.hasta || a.desde)); }
@@ -11852,7 +12386,7 @@ let personaElegida = null;
 let personaIcs = null;
 let herrOk = '';
 /** Ejemplos habituales, SOLO como ayuda para escribir: no se afirma que Partida sea compatible con ninguna. */
-const HERRAMIENTAS_EJEMPLO = ['Excel de la gestoría', 'Sesame', 'Factorial', 'Skello', 'Kenjo', 'Bizneo', 'Turnozo', 'A3', 'Sage', 'Holded', 'Google Calendar', 'Outlook'];
+const GRUPOS_HERRAMIENTAS = [['Gestoría y nóminas', ['Excel de la gestoría', 'A3', 'Sage', 'Holded']], ['Turnos y fichaje', ['Sesame', 'Factorial', 'Skello', 'Kenjo', 'Bizneo', 'Turnozo']], ['Calendario', ['Google Calendar', 'Outlook']]];
 const slug = (t) => clave(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function htmlSalidas() {
@@ -11864,7 +12398,12 @@ function htmlSalidas() {
   return htmlCompartir({ estado, mes, hay, ps, texto });
 }
 
-/** Compartir: primero mandar a cada persona (WhatsApp), luego publicar y el resto en filas cortas; la gestoría, plegada. */
+/** Iconos propios de esta pantalla (los demás vienen de movil.js). */
+const trazo = (t) => crudo(`<svg class="svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t}</svg>`);
+const IC_CORREO = trazo('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>');
+const IC_BAJAR = trazo('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>');
+
+/** Compartir: primero mandar a cada persona (WhatsApp o correo), luego publicar, imprimir y calendario; la gestoría y «otro programa», aparte. */
 function htmlCompartir({ estado, mes, hay, ps, texto }) {
   const pub = publicacionVigente(estado, mes);
   const n = pub ? diferencias(pub, (estado.meses[mes] && estado.meses[mes].asignaciones) || {}, estado).length : 0;
@@ -11873,38 +12412,55 @@ function htmlCompartir({ estado, mes, hay, ps, texto }) {
   const persona = (id, etiqueta, accion, elegida) => H`<label class="rot" for="${id}">${etiqueta}</label><select id="${id}" data-accion="${accion}">${ps.map((p) => H`<option value="${p.id}" ${p.id === elegida ? crudo('selected') : ''}>${p.nombre}</option>`)}</select>`;
   const quien = ps.find((p) => p.id === personaElegida);
   const nombre1 = quien ? quien.nombre.split(' ')[0] : '';
-  const fila = (ic, titulo, sub, attrs) => H`<button type="button" class="opc" ${crudo(attrs)} ${no}><span class="opc-ic">${icono(ic)}</span><span><b>${titulo}</b><small>${sub}</small></span>${icono('adelante')}</button>`;
+  const envio = hay && quien ? enviosDe(quien, texto, `Tus turnos de ${nombreMes(mes)}`) : null;
+  const GENERA = 'Genera el mes primero';
+  const fila = (ic, titulo, sub, attrs) => H`<button type="button" class="opc" ${crudo(attrs)} ${no}><span class="opc-ic">${icono(ic)}</span><span><b>${titulo}</b><small>${hay ? sub : GENERA}</small></span>${icono('adelante')}</button>`;
+  const filaBajar = (titulo, sub, attrs) => H`<button type="button" class="opc" ${crudo(attrs)} ${no}><span class="opc-ic">${IC_BAJAR}</span><span><b>${titulo}</b><small>${hay ? sub : GENERA}</small></span><span class="opc-bajar">Descargar</span></button>`;
   const plegada = (k, ic, titulo, sub, dentro) => H`<details class="plegable opc-d" data-k="sal:${k}"><summary><span class="opc-ic">${icono(ic)}</span><span><b>${titulo}</b><small>${sub}</small></span></summary>${dentro}</details>`;
+  const faltaTel = hay && quien && !quien.telefono;
+  const faltaCor = hay && quien && !quien.correo;
   const principal = H`<div class="pagina compartir">
     <h2>Compartir ${nombreMes(mes)}</h2>
-    ${!hay ? H`<p class="aviso">Primero genera el mes en el <button type="button" class="enlace" data-accion="ir" data-vista="cuadrante">Cuadrante</button>.</p>` : ''}
+    ${!hay ? H`<div class="sin-cuadrante" role="status"><span class="opc-ic">${icono('alerta')}</span><div><b>Estas opciones se activan cuando el mes tiene cuadrante</b><p>Genéralo en Cuadrante y vuelve aquí.</p></div><button type="button" class="accion" data-accion="ir" data-vista="cuadrante">Ir al Cuadrante</button></div>` : ''}
     <section class="tarjeta"><h2>Enviar sus turnos</h2>
       ${persona('sal-persona', 'Persona', 'elegir-persona', personaElegida)}
       <textarea id="sal-texto" class="burbuja" readonly rows="8" aria-label="Texto de turnos">${texto}</textarea>
-      <div class="botones envio">${nativo ? H`<button type="button" class="accion" data-accion="compartir-persona" ${no}>${icono('chat')}Enviar a ${nombre1}</button>` : ''}<button type="button" class="accion ${nativo ? 'sec' : ''}" data-accion="copiar-persona" ${no}>${icono('copias')}Copiar</button></div>
-      <p class="peq gris" id="sal-copiado" aria-live="polite"></p>
+      <div class="botones envio">${envio
+        ? H`<a class="accion wa" data-accion="whatsapp-persona" href="${envio.whatsapp.url}" target="_blank" rel="noopener">${icono('chat')}WhatsApp a ${nombre1}</a><a class="accion sec" data-accion="correo-persona" href="${envio.correo.url}" data-recortado="${envio.correo.recortado ? '1' : ''}">${IC_CORREO}Correo a ${nombre1}</a>`
+        : H`<button type="button" class="accion wa" disabled>${icono('chat')}WhatsApp</button><button type="button" class="accion sec" disabled>${IC_CORREO}Correo</button>`}
+        <button type="button" class="accion sec" data-accion="copiar-persona" ${no}>${icono('copias')}Copiar</button>${nativo ? H`<button type="button" class="accion sec" data-accion="compartir-persona" ${no}>Otras apps…</button>` : ''}</div>
+      ${faltaTel || faltaCor ? H`<p class="peq gris falta-dato"><button type="button" class="enlace" data-accion="ficha-persona" data-id="${quien.id}">Añade ${faltaTel && faltaCor ? 'su teléfono y su correo' : faltaTel ? 'su teléfono' : 'su correo'} en Equipo</button> para que se abra directo ${faltaTel && faltaCor ? 'a su chat o su correo' : faltaTel ? 'a su chat' : 'a su correo'}. Sin eso, ${faltaTel ? 'WhatsApp te deja elegir el contacto' : 'se abre el correo en blanco'}.</p>` : ''}
+      <p class="peq gris" id="sal-copiado" aria-live="polite">${hay ? 'Si no se abre el correo, usa «Copiar» y pégalo en tu programa.' : ''}</p>
       <button type="button" class="enlace" data-accion="copiar-todos" ${no}>Ver el texto de todos (${plural(ps.length, 'persona')})</button></section>
-    <section class="tarjeta publicar"><p><b>${!hay ? 'Sin cuadrante' : !pub ? 'Borrador' : n ? `${plural(n, 'cambio')} sin publicar` : 'Publicado'}</b><br><span class="gris">Publicar guarda la versión que mandas.</span></p>
+    <section class="tarjeta publicar"><p><b>${!hay ? 'Sin cuadrante' : !pub ? 'Borrador' : n ? `${plural(n, 'cambio')} sin publicar` : 'Publicado'}</b><br><span class="gris">${hay ? 'Publicar guarda la versión que mandas.' : GENERA + '.'}</span></p>
       <button type="button" class="accion sec" data-accion="compartir-publicar" ${hay && !(pub && !n) ? '' : crudo('disabled')}>${pub ? (n ? 'Publicar cambios' : 'Publicado') : 'Publicar'}</button></section>
-    <div class="tarjeta opciones">
-      ${fila('imprimir', 'Imprimir o PDF', 'Una hoja A4', 'data-accion="imprimir"')}
-      ${fila('hoja', 'Excel', 'El mes y los totales', 'data-accion="xlsx"')}
-      ${plegada('ics', 'calendario', 'Al calendario del móvil', 'Archivo .ics', H`${persona('sal-ics-persona', 'Persona', 'elegir-persona-ics', personaIcs && ps.some((x) => x.id === personaIcs) ? personaIcs : personaElegida)}
-        <div class="botones"><button type="button" class="accion sec" data-accion="ics-persona" ${no}>De esta persona</button><button type="button" class="accion sec" data-accion="ics-equipo" ${no}>De todo el equipo</button></div>
-        <p class="peq gris">El del equipo lleva los nombres de todos.</p>`)}
-      ${plegada('formatos', 'necesidades', 'Para la gestoría', 'CSV y otros programas', H`
-        ${pub ? H`<div class="botones"><button type="button" class="accion sec" data-accion="xlsx-pub">Excel de lo publicado</button></div>` : ''}
-        <p class="rot">CSV (una fila por persona)</p><div class="botones"><button type="button" class="accion sec" data-accion="csv" ${no}>Descargar CSV</button><button type="button" class="enlace" data-accion="csv-texto" ${no}>Ver el texto</button></div>
-        <p class="rot">CSV largo (una fila por persona, día y tramo)</p><div class="botones"><button type="button" class="accion sec" data-accion="csv-largo" ${no}>Descargar CSV largo</button><button type="button" class="enlace" data-accion="csv-largo-texto" ${no}>Ver el texto</button></div>
-        <details class="mas"><summary>Columnas del CSV largo</summary><table class="esquema" aria-label="Columnas del CSV largo"><thead><tr><th>Columna</th><th>Qué lleva</th><th>Ejemplo</th></tr></thead><tbody>${COLUMNAS_CSV_LARGO.map(([c, d, e]) => H`<tr><td><code>${c}</code></td><td>${d}</td><td>${e}</td></tr>`)}</tbody></table></details>`)}
-      ${plegada('herr', 'mas', '¿Usas otro programa?', 'Dinos cuál', H`
-        ${herrOk ? H`<p class="nota-ok" role="status"><b>Apuntado.</b> ${herrOk} <button type="button" class="enlace" data-accion="feedback-abrir">Enviar comentarios</button></p>` : ''}
-        <div class="campo"><label for="sal-herr">Programa que usas</label><input type="text" id="sal-herr" maxlength="150" autocomplete="off" placeholder="El Excel de mi gestoría"></div>
-        <div class="ej-herr">${HERRAMIENTAS_EJEMPLO.map((x) => H`<button type="button" class="fchip" data-accion="herr-ejemplo" data-texto="${x}">${x}</button>`)}</div>
-        <p class="peq gris">Son ejemplos: no quiere decir que Partida ya funcione con ellos.</p>
-        <div class="campo"><label for="sal-herr-nota">Qué necesitas sacar (opcional)</label><textarea id="sal-herr-nota" rows="2" maxlength="400"></textarea></div>
-        <button type="button" class="accion sec" data-accion="herr-guardar">Apuntarlo</button>`)}
-    </div>
+    <section class="tarjeta opciones" aria-label="Imprimir y calendario">
+      ${fila('imprimir', 'Imprimir o PDF', 'Una hoja A4: en el diálogo de impresión elige «Guardar como PDF»', 'data-accion="imprimir"')}
+      ${hay ? plegada('ics', 'calendario', 'Al calendario del móvil', 'Archivo .ics', H`${persona('sal-ics-persona', 'Persona', 'elegir-persona-ics', personaIcs && ps.some((x) => x.id === personaIcs) ? personaIcs : personaElegida)}
+        <div class="botones"><button type="button" class="accion sec" data-accion="ics-persona">De esta persona</button><button type="button" class="accion sec" data-accion="ics-equipo">De todo el equipo</button></div>
+        <p class="peq gris">El del equipo lleva los nombres de todos.</p>`)
+        : H`<button type="button" class="opc" disabled><span class="opc-ic">${icono('calendario')}</span><span><b>Al calendario del móvil</b><small>${GENERA}</small></span>${icono('adelante')}</button>`}
+    </section>
+    <section class="tarjeta opciones gestoria" aria-labelledby="sal-ges-t">
+      <div class="tarjeta-cab"><h2 id="sal-ges-t">Exportar para la gestoría</h2><p>Ficheros para abrir en Excel o mandar a quien lleva tus nóminas.</p></div>
+      ${filaBajar('Excel del mes', 'Una hoja por el mes, con los totales de horas', 'data-accion="xlsx"')}
+      ${pub ? filaBajar('Excel de lo publicado', 'Igual, pero con la versión que ya mandaste', 'data-accion="xlsx-pub"') : ''}
+      ${filaBajar('CSV por persona', 'Una fila por persona y una columna por día', 'data-accion="csv"')}
+      ${filaBajar('CSV detallado', 'Una fila por persona, día y tramo de turno', 'data-accion="csv-largo"')}
+      ${plegada('detges', 'mas', 'Ver detalles', 'Columnas del CSV detallado y el texto para copiar', H`
+        <div class="botones"><button type="button" class="enlace" data-accion="csv-texto" ${no}>Ver el texto del CSV por persona</button><button type="button" class="enlace" data-accion="csv-largo-texto" ${no}>Ver el texto del CSV detallado</button></div>
+        <table class="esquema" aria-label="Columnas del CSV detallado"><thead><tr><th>Columna</th><th>Qué lleva</th><th>Ejemplo</th></tr></thead><tbody>${COLUMNAS_CSV_LARGO.map(([c, d, e]) => H`<tr><td><code>${c}</code></td><td>${d}</td><td>${e}</td></tr>`)}</tbody></table>`)}
+    </section>
+    <section class="tarjeta herramienta" aria-labelledby="sal-herr-t">
+      <h2 id="sal-herr-t">¿Usas otro programa?</h2>
+      <p>Dinos cuál y lo tendremos en cuenta para próximas versiones.</p>
+      ${herrOk ? H`<p class="nota-ok" role="status"><b>Apuntado.</b> ${herrOk} <button type="button" class="enlace" data-accion="feedback-abrir">Enviar comentarios</button></p>` : ''}
+      <div class="campo"><label for="sal-herr">Programa que usas</label><input type="text" id="sal-herr" maxlength="150" autocomplete="off" placeholder="El Excel de mi gestoría"></div>
+      <div class="herr-grupos">${GRUPOS_HERRAMIENTAS.map(([g, xs]) => H`<div class="herr-grupo"><span class="herr-g">${g}</span><div class="ej-herr">${xs.map((x) => H`<button type="button" class="chip-herr" data-accion="herr-ejemplo" data-texto="${x}">${x}</button>`)}</div></div>`)}</div>
+      <p class="peq gris">Son ejemplos: no quiere decir que Partida ya funcione con ellos.</p>
+      <div class="campo"><label for="sal-herr-nota">Qué necesitas sacar (opcional)</label><textarea id="sal-herr-nota" rows="2" maxlength="400"></textarea></div>
+      <button type="button" class="accion sec" data-accion="herr-guardar">Apuntarlo</button>
+    </section>
     <p class="peq gris motivos">${icono('ok')}Los motivos de las ausencias no se envían.</p>
   </div>`;
   return { principal, lado: '' };
@@ -11917,8 +12473,22 @@ const accionesSalidas = {
     if (!ta || !navigator.share) return;
     try { await navigator.share({ title: `Turnos de ${nombreMes(app.mes, false)}`, text: ta.value }); } catch { /* cancelado */ }
   },
+  'whatsapp-persona': () => { const e = document.getElementById('sal-copiado'); if (e) e.textContent = 'Se abre WhatsApp con el mensaje escrito: solo falta enviarlo.'; },
+  'correo-persona': async (el) => {
+    const e = document.getElementById('sal-copiado');
+    if (el.dataset.recortado) {
+      const ta = document.getElementById('sal-texto');
+      const ok = ta ? await copiar(ta.value, ta) : false;
+      if (e) e.textContent = ok ? 'El texto es largo y va recortado en el correo. El completo está copiado: pégalo debajo.' : 'El texto es largo y va recortado en el correo: usa «Copiar» y pégalo debajo.';
+    } else if (e) e.textContent = 'Se abre tu programa de correo con el mensaje escrito. Si no se abre, usa «Copiar».';
+  },
+  'ficha-persona': (el) => {
+    app.vista = 'equipo'; app.sel = null; app.mensaje = null; app.revisar = false;
+    accionesEquipo['editar-persona'](el);
+    window.scrollTo(0, 0);
+  },
   'imprimir': () => {
-    app.vista = 'cuadrante'; app.sel = null; app.verMesMovil = true; pintar();
+    app.vista = 'cuadrante'; app.sel = null; app.verMesMovil = true; app.verSemana = false; pintar();
     setTimeout(() => {
       try { window.print(); } catch { mensaje('Este navegador no deja imprimir desde aquí. Abre el fichero directamente (doble clic) e imprime con Ctrl+P.', true); pintar(); }
     }, 60);
@@ -12804,15 +13374,17 @@ Object.defineProperty(__exp, "icsCalendario", { enumerable: true, get: () => ics
 });
 
 __def("app/feedback.js", function (__exp) {
-// «Enviar comentarios»: formulario para decir qué falta o qué falla. Partida no tiene red: construye un texto y la persona
-// lo copia, lo descarga o lo manda con su programa de correo (mailto:) si hay dirección en FEEDBACK_EMAIL (util.js).
-// Nada se envía solo. Las solicitudes ya apuntadas (reglas, mejoras del asistente, herramientas) pueden ir en el mismo envío.
+// «Enviar comentarios» y «Solicitar auditoría gratuita»: dos formularios en la misma ventana. Se envían con un clic a un
+// servicio de formularios que lo reenvía por correo al titular (ver FEEDBACK_CLAVE en util.js). Si el envío no funciona
+// (sin conexión, o el fichero suelto, que no tiene red), se ofrece copiar el texto para mandarlo a mano.
+// Las solicitudes ya apuntadas (reglas, mejoras del asistente, herramientas) pueden ir en el mismo envío de comentarios.
 const { app, cambiar } = __req("app/nucleo.js");
-const { H, crudo, hoy, nuevoId, ahora, FEEDBACK_EMAIL, enfocarCampo } = __req("app/util.js");
-const { copiar, descargar } = __req("app/dialogo.js");
-const { textoFeedback, construirMailto, resumenSinNombres, correoValido, MAX_MAILTO } = __req("util/feedback.js");
+const { H, crudo, hoy, nuevoId, ahora, FEEDBACK_CLAVE, FEEDBACK_URL, TEXTO_CUOTA_A_MEDIDA, enfocarCampo } = __req("app/util.js");
+const { copiar } = __req("app/dialogo.js");
+const { textoFeedback, textoAuditoria, correoValido } = __req("util/feedback.js");
 
-const est = { abierto: false, previo: null, mensaje: '', correo: '', local: '', adjuntar: false, desmarcadas: new Set(), aviso: '', error: '' };
+const AUD0 = { local: '', nombre: '', correo: '', telefono: '', ciudad: '', empleados: '', locales: '1', hoy: '', servicio: 'estandar', problema: '', cuadrante: '', acepto: false };
+const est = { abierto: false, modo: 'comentarios', previo: null, mensaje: '', correo: '', local: '', desmarcadas: new Set(), aviso: '', error: '', enviando: false, enviado: false, falloEnvio: false, aud: { ...AUD0 } };
 
 /** Apunta una solicitud (mejora del asistente, herramienta que usa…) en el estado, para que salga en el envío. → id, o null si no hay estado. */
 function anadirSolicitud(tipo, que, { ejemplo = '', quien = '', porque = '' } = {}) {
@@ -12823,12 +13395,11 @@ function anadirSolicitud(tipo, que, { ejemplo = '', quien = '', porque = '' } = 
 }
 const solicitudesApuntadas = () => (app.estado && app.estado.solicitudesRegla) || [];
 
+const version = () => (typeof window !== 'undefined' && window.PARTIDA_VERSION) || '';
 const itemsMarcados = () => solicitudesApuntadas().filter((s) => !est.desmarcadas.has(s.id));
-const texto = () => textoFeedback({
-  mensaje: est.mensaje, correo: est.correo, local: est.local, items: itemsMarcados(),
-  adjunto: est.adjuntar && app.estado ? resumenSinNombres(app.estado, app.mes) : '',
-  version: (typeof window !== 'undefined' && window.PARTIDA_VERSION) || '', fecha: hoy(),
-});
+const textoComentarios = () => textoFeedback({ mensaje: est.mensaje, correo: est.correo, local: est.local, items: itemsMarcados(), adjunto: '', version: version(), fecha: hoy() });
+const textoSolicitud = () => textoAuditoria({ ...est.aud, version: version(), fecha: hoy() });
+const textoActual = () => (est.modo === 'auditoria' ? textoSolicitud() : textoComentarios());
 const hayAlgo = () => est.mensaje.trim() || itemsMarcados().length;
 
 function contenedor() {
@@ -12844,43 +13415,63 @@ function contenedor() {
   return el;
 }
 
-function html() {
-  const dir = FEEDBACK_EMAIL;
+const pie = () => H`<p class="error rom peq" id="fb-error" role="alert" ${est.error ? '' : crudo('hidden')}>${est.error}</p>
+  <p class="peq" id="fb-aviso" role="status" aria-live="polite">${est.aviso}</p>
+  <div class="botones">${est.enviado ? '' : H`<button type="button" class="accion" data-accion="feedback-enviar" ${est.enviando ? crudo('disabled') : ''}>${est.enviando ? 'Enviando…' : 'Enviar'}</button>`}${est.falloEnvio ? H`<button type="button" class="accion sec" data-accion="feedback-copiar">Copiar el texto</button>` : ''}<button type="button" class="accion sec" data-accion="feedback-cerrar">Cerrar</button></div>`;
+
+function htmlComentarios() {
   const items = solicitudesApuntadas();
   const rotulo = (s) => ({ mejora: 'Mejora', herramienta: 'Herramienta' }[s.tipo] || 'Regla');
   return H`<h3 id="fb-titulo">Enviar comentarios</h3>
     <p class="peq">Cuéntanos qué te falta o qué falla. Es lo que más nos ayuda a mejorar Partida.</p>
-    <div class="fb-que" role="note"><p class="peq" style="margin:0"><b>Qué sale de tu navegador y qué no.</b> Nada se envía solo: Partida no tiene conexión a internet. Lo que escribes aquí se queda en esta página hasta que tú pulses un botón.
-      ${dir ? H`Con «Enviar por correo» se abre tu programa de correo con el texto ya escrito; lo lees y pulsas enviar tú. Sale solo lo que ves en el cuadro de abajo.` : H`Todavía no hay una dirección a la que enviarlo con un clic: copia el texto o descárgalo y mándalo tú a quien te dio Partida. Cuando tengamos dirección esto se enviará con un clic (se abrirá tu correo con el texto puesto).`}
-      No sale: los nombres de tu equipo, los horarios, las ausencias ni el nombre de tu local, salvo que tú lo escribas o marques la casilla de adjuntar (esa casilla quita los nombres).</p></div>
     <div class="campo"><label for="fb-mensaje">¿Qué te falta o qué falla?</label><textarea id="fb-mensaje" rows="4" maxlength="2000" placeholder="Por ejemplo: no encuentro cómo cambiar el horario de un turno">${est.mensaje}</textarea></div>
     <div class="fila2"><div class="campo"><label for="fb-correo">Tu correo (opcional, para contestarte)</label><input type="text" id="fb-correo" maxlength="120" value="${est.correo}" autocomplete="off"></div>
     <div class="campo"><label for="fb-local">Nombre de tu local (opcional)</label><input type="text" id="fb-local" maxlength="80" value="${est.local}" autocomplete="off"></div></div>
     ${items.length ? H`<div class="campo"><span class="et">Solicitudes que ya tienes apuntadas (${items.length}) — marca las que quieres incluir</span>
       ${items.map((s) => H`<label class="fb-item"><input type="checkbox" data-fb-item="${s.id}" ${est.desmarcadas.has(s.id) ? '' : crudo('checked')}> <span class="fb-rot">${rotulo(s)}</span> ${s.que}</label>`)}</div>` : ''}
-    ${app.estado && !app.estado.asistente ? H`<label class="fb-item"><input type="checkbox" id="fb-adjuntar" ${est.adjuntar ? crudo('checked') : ''}> Adjuntar el estado de mi cuadrante <b>sin nombres</b> (personas como P1, P2…, sin ausencias ni notas). Por defecto no se adjunta.</label>` : ''}
-    <p class="error rom peq" id="fb-error" role="alert" ${est.error ? '' : crudo('hidden')}>${est.error}</p>
-    <label for="fb-vista" class="peq"><b>Esto es exactamente lo que se enviaría</b> (puedes leerlo antes):</label>
-    <textarea id="fb-vista" readonly rows="9" spellcheck="false" aria-label="Texto que se enviaría">${texto()}</textarea>
-    <p class="peq" id="fb-aviso" role="status" aria-live="polite">${est.aviso}</p>
-    <div class="botones">${dir ? H`<button type="button" class="accion" data-accion="feedback-enviar">Enviar por correo</button><button type="button" class="accion sec" data-accion="feedback-copiar">Copiar</button>` : H`<button type="button" class="accion" data-accion="feedback-copiar">Copiar</button>`}<button type="button" class="accion sec" data-accion="feedback-descargar">Descargar .txt</button><button type="button" class="accion sec" data-accion="feedback-cerrar">Cerrar</button></div>`;
+    ${pie()}`;
+}
+
+function htmlAuditoria() {
+  const a = est.aud;
+  const campo = (id, rotulo, extra = '') => H`<div class="campo"><label for="au-${id}">${rotulo}</label><input type="text" id="au-${id}" data-au="${id}" value="${a[id]}" autocomplete="off" ${crudo(extra)}></div>`;
+  const opcion = (id, valor, texto) => H`<option value="${valor}" ${a[id] === valor ? crudo('selected') : ''}>${texto}</option>`;
+  return H`<h3 id="fb-titulo">Solicitar una auditoría gratuita</h3>
+    <p class="peq">Revisamos cómo haces hoy el cuadrante y, si te interesa, te dejamos Partida configurada a tu medida. La auditoría no cuesta nada ni te compromete a nada.</p>
+    <div class="fila2">${campo('local', 'Nombre del restaurante', 'maxlength="80"')}${campo('nombre', 'Tu nombre', 'maxlength="80"')}</div>
+    <div class="fila2">${campo('correo', 'Tu correo (para contestarte)', 'maxlength="120" inputmode="email"')}${campo('telefono', 'Teléfono (opcional)', 'maxlength="30" inputmode="tel"')}</div>
+    <div class="fila2">${campo('ciudad', 'Ciudad', 'maxlength="60"')}${campo('empleados', 'Cuántas personas trabajan', 'maxlength="4" inputmode="numeric"')}</div>
+    <div class="fila2"><div class="campo"><label for="au-locales">Cuántos restaurantes</label><select id="au-locales" data-au="locales">${opcion('locales', '1', 'Uno')}${opcion('locales', '2', 'Dos')}${opcion('locales', '3 a 5', 'De tres a cinco')}${opcion('locales', '6 o más', 'Seis o más')}</select></div>
+    <div class="campo"><label for="au-hoy">Cómo haces hoy el cuadrante</label><select id="au-hoy" data-au="hoy">${opcion('hoy', '', 'Elige una opción')}${opcion('hoy', 'papel', 'En papel o pizarra')}${opcion('hoy', 'excel', 'En Excel u hoja de cálculo')}${opcion('hoy', 'whatsapp', 'Por WhatsApp')}${opcion('hoy', 'otra', 'Con otra aplicación')}</select></div></div>
+    <div class="campo"><label for="au-problema">Qué problema tienes con los turnos</label><textarea id="au-problema" data-au="problema" rows="4" maxlength="2000" placeholder="Por ejemplo: somos 25 personas, hay bajas cada semana y tardo una tarde entera en rehacerlo">${a.problema}</textarea></div>
+    <div class="campo"><label for="au-cuadrante">Tu cuadrante actual (opcional): pégalo aquí, por ejemplo desde Excel</label><textarea id="au-cuadrante" data-au="cuadrante" rows="4" maxlength="6000" spellcheck="false">${a.cuadrante}</textarea>
+      <span class="peq gris">Si prefieres mandarlo como archivo, te lo pediremos al contestarte.</span></div>
+    <fieldset class="campo"><legend class="et">Qué servicio te interesa</legend>
+      <label class="fb-item"><input type="radio" name="au-servicio" data-au="servicio" value="estandar" ${a.servicio === 'estandar' ? crudo('checked') : ''}> <span><b>La aplicación de siempre</b>, 4,99 € al mes: la configuras tú.</span></label>
+      <label class="fb-item"><input type="radio" name="au-servicio" data-au="servicio" value="medida" ${a.servicio === 'medida' ? crudo('checked') : ''}> <span><b>A medida</b>: la auditoría, la configuración y <b>todos los cambios que necesites después</b> (turnos nuevos, temporada, reglas…) los hacemos nosotros, para que no pierdas tiempo; con ${TEXTO_CUOTA_A_MEDIDA}.</span></label></fieldset>
+    <label class="fb-item"><input type="checkbox" data-au="acepto" ${a.acepto ? crudo('checked') : ''}> Acepto que me contactéis por correo o teléfono para esta auditoría. Solo usaremos estos datos para eso.</label>
+    ${pie()}`;
 }
 
 function render(foco) {
   const el = contenedor();
-  el.innerHTML = String(html());
+  el.innerHTML = String(est.modo === 'auditoria' ? htmlAuditoria() : htmlComentarios());
   el.hidden = false;
   document.getElementById('feedback-velo').hidden = false;
   const f = foco && el.querySelector(foco);
   if (f) enfocarCampo(f);
 }
 
-function abrirFeedback({ mensaje = null } = {}) {
+function abrir(modo, foco) {
   est.previo = document.activeElement;
-  est.abierto = true; est.aviso = ''; est.error = '';
-  if (mensaje != null) est.mensaje = mensaje;
-  render('#fb-mensaje');
+  est.abierto = true; est.modo = modo; est.aviso = ''; est.error = ''; est.enviando = false; est.enviado = false; est.falloEnvio = false;
+  render(foco);
 }
+function abrirFeedback({ mensaje = null } = {}) {
+  if (mensaje != null) est.mensaje = mensaje;
+  abrir('comentarios', '#fb-mensaje');
+}
+function abrirAuditoria() { abrir('auditoria', '#au-local'); }
 function cerrarFeedback() { cerrar(); }
 function cerrar() {
   est.abierto = false;
@@ -12891,43 +13482,78 @@ function cerrar() {
   if (dest && dest.focus) dest.focus();
 }
 
+/** → {campo, texto} del primer problema, o null si está bien. */
+function problema() {
+  if (est.modo === 'comentarios') {
+    if (est.correo.trim() && !correoValido(est.correo)) return { campo: 'fb-correo', texto: 'El correo no parece válido (algo como nombre@dominio.es). Si no quieres dejarlo, bórralo.' };
+    if (!hayAlgo()) return { campo: 'fb-mensaje', texto: 'Escribe qué te falta o qué falla, o marca alguna solicitud para incluirla.' };
+    return null;
+  }
+  const a = est.aud;
+  if (!a.local.trim()) return { campo: 'au-local', texto: 'Escribe el nombre del restaurante.' };
+  if (!correoValido(a.correo)) return { campo: 'au-correo', texto: 'Escribe un correo válido (algo como nombre@dominio.es) para poder contestarte.' };
+  if (!a.problema.trim()) return { campo: 'au-problema', texto: 'Cuéntanos en pocas palabras qué problema tienes con los turnos.' };
+  if (!a.acepto) return { campo: null, texto: 'Marca la casilla para que podamos contactarte.' };
+  return null;
+}
 function comprobar() {
-  est.error = '';
-  if (est.correo.trim() && !correoValido(est.correo)) est.error = 'El correo no parece válido (algo como nombre@dominio.es). Si no quieres dejarlo, bórralo.';
-  else if (!hayAlgo()) est.error = 'Escribe qué te falta o qué falla, o marca alguna solicitud para incluirla.';
+  const pr = problema();
+  est.error = pr ? pr.texto : '';
   const p = document.getElementById('fb-error');
   if (p) { p.textContent = est.error; p.hidden = !est.error; }
-  if (est.error) { enfocarCampo(document.getElementById(est.error.startsWith('El correo') ? 'fb-correo' : 'fb-mensaje')); }
-  return !est.error;
+  if (pr && pr.campo) enfocarCampo(document.getElementById(pr.campo));
+  return !pr;
 }
 const aviso = (t) => { est.aviso = t; const p = document.getElementById('fb-aviso'); if (p) p.textContent = t; };
 
-/** Abre el programa de correo. Se hace con un enlace, que es lo que el navegador entiende; no se puede saber si hay programa configurado. */
-function abrirCorreo(url) { const a = document.createElement('a'); a.href = url; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+/** Manda el texto al servicio de formularios. Lanza un Error con un texto para la persona si no sale. */
+async function enviarTexto(asunto, texto, correo, nombre) {
+  const clave = FEEDBACK_CLAVE || (typeof window !== 'undefined' && window.__partidaClavePrueba) || ''; // la segunda solo la pone una prueba
+  if (!clave) throw new Error('El envío todavía no está conectado.');
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const reloj = setTimeout(() => ctl && ctl.abort(), 15000);
+  try {
+    const cuerpo = { access_key: clave, subject: asunto, from_name: 'Partida', message: texto, botcheck: '' };
+    if (nombre) cuerpo.name = nombre;
+    if (correo && correoValido(correo)) cuerpo.email = correo.trim();
+    const r = await fetch(FEEDBACK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(cuerpo), signal: ctl ? ctl.signal : undefined });
+    let j = {}; try { j = await r.json(); } catch {}
+    if (!r.ok || !j.success) throw new Error('El servicio no ha aceptado el mensaje.');
+  } catch (e) {
+    if (e && /^El (servicio|envío)/.test(e.message)) throw e;
+    throw new Error('No se ha podido enviar (¿sin conexión?).');
+  } finally { clearTimeout(reloj); }
+}
 
 const acciones = {
   'feedback-abrir': () => abrirFeedback(),
+  'feedback-auditoria': () => abrirAuditoria(),
+  'feedback-convenio': () => abrirFeedback({ mensaje: 'Mi convenio no está en la lista. Mi convenio es (comunidad o provincia): ' }),
   'feedback-cerrar': () => cerrar(),
   'feedback-copiar': async () => {
-    if (!comprobar()) return;
-    const ta = document.getElementById('fb-vista');
-    aviso(await copiar(texto(), ta) ? 'Copiado. Pégalo en un mensaje y mándalo a quien te dio Partida.' : 'Este navegador no deja copiar desde aquí: el texto está seleccionado, pulsa Ctrl+C.');
-  },
-  'feedback-descargar': () => {
-    if (!comprobar()) return;
-    const ok = descargar(`comentarios-partida-${hoy()}.txt`, '﻿' + texto());
-    aviso(ok ? 'Descargado (comentarios-partida-' + hoy() + '.txt). Mándalo tú a quien te dio Partida.' : 'Este navegador no deja descargar aquí: usa «Copiar».');
+    const ta = document.createElement('textarea'); ta.value = textoActual(); ta.readOnly = true; ta.style.cssText = 'position:fixed;left:-9999px';
+    document.body.appendChild(ta);
+    const ok = await copiar(textoActual(), ta);
+    ta.remove();
+    aviso(ok ? 'Copiado. Pégalo en un mensaje y mándalo a quien te dio Partida.' : 'Este navegador no deja copiar desde aquí.');
   },
   'feedback-enviar': async () => {
-    if (!comprobar() || !FEEDBACK_EMAIL) return;
-    const m = construirMailto(FEEDBACK_EMAIL, 'Comentarios sobre Partida', texto());
-    let extra = '';
-    if (m.recortado) {
-      const ok = await copiar(m.completo);
-      extra = ok ? ` El texto era largo (más de ${MAX_MAILTO} caracteres): en el correo va recortado y el texto completo está copiado; pégalo en el cuerpo del mensaje.` : ` El texto era largo: en el correo va recortado. Pulsa «Copiar» y pega el texto completo en el mensaje.`;
+    if (est.enviando || est.enviado) return;
+    if (!comprobar()) return;
+    est.enviando = true; est.falloEnvio = false; aviso('');
+    render();
+    const aud = est.modo === 'auditoria';
+    try {
+      await enviarTexto(aud ? 'Solicitud de auditoría gratuita de Partida' : 'Comentarios sobre Partida', textoActual(), aud ? est.aud.correo : est.correo, aud ? est.aud.nombre : '');
+      est.enviado = true; est.enviando = false;
+      if (aud) est.aud = { ...AUD0 }; else { est.mensaje = ''; est.desmarcadas = new Set(); }
+      est.aviso = aud ? 'Enviado. Gracias: te contestaremos por correo lo antes posible.' : 'Enviado. Gracias por contárnoslo.';
+      render();
+    } catch (e) {
+      est.enviando = false; est.falloEnvio = true;
+      est.aviso = `${e.message} No se ha perdido lo que escribiste: puedes volver a intentarlo o copiar el texto.`;
+      render();
     }
-    abrirCorreo(m.url);
-    aviso(`Se ha abierto tu programa de correo con el texto. Revísalo y pulsa enviar tú: hasta entonces no ha salido nada.${extra} Si no se abre nada, usa «Copiar».`);
   },
 };
 
@@ -12944,16 +13570,13 @@ document.addEventListener('input', (ev) => {
   if (t.id === 'fb-mensaje') est.mensaje = t.value;
   else if (t.id === 'fb-correo') est.correo = t.value;
   else if (t.id === 'fb-local') est.local = t.value;
-  else return;
-  const v = document.getElementById('fb-vista'); if (v) v.value = texto();
+  else if (t.dataset && t.dataset.au && t.type !== 'checkbox' && t.type !== 'radio') est.aud[t.dataset.au] = t.value;
 });
 document.addEventListener('change', (ev) => {
   if (!est.abierto) return;
   const t = ev.target;
-  if (t.id === 'fb-adjuntar') est.adjuntar = t.checked;
-  else if (t.dataset && t.dataset.fbItem) { if (t.checked) est.desmarcadas.delete(t.dataset.fbItem); else est.desmarcadas.add(t.dataset.fbItem); }
-  else return;
-  const v = document.getElementById('fb-vista'); if (v) v.value = texto();
+  if (t.dataset && t.dataset.fbItem) { if (t.checked) est.desmarcadas.delete(t.dataset.fbItem); else est.desmarcadas.add(t.dataset.fbItem); }
+  else if (t.dataset && t.dataset.au) est.aud[t.dataset.au] = t.type === 'checkbox' ? t.checked : t.value;
 });
 document.addEventListener('keydown', (ev) => {
   if (!est.abierto) return;
@@ -12970,110 +13593,15 @@ document.addEventListener('keydown', (ev) => {
 }, true);
 
 function htmlBotonFeedback() {
-  return H`<button type="button" class="btn-feedback" data-accion="feedback-abrir" title="Dinos qué te falta o qué falla. Nada se envía solo: tú decides qué sale">Enviar comentarios</button>`;
+  return H`<button type="button" class="btn-feedback" data-accion="feedback-auditoria" title="Pide una auditoría gratuita de tus turnos">Auditoría gratuita</button><button type="button" class="btn-feedback" data-accion="feedback-abrir" title="Dinos qué te falta o qué falla">Enviar comentarios</button>`;
 }
 
 Object.defineProperty(__exp, "anadirSolicitud", { enumerable: true, get: () => anadirSolicitud });
 Object.defineProperty(__exp, "solicitudesApuntadas", { enumerable: true, get: () => solicitudesApuntadas });
 Object.defineProperty(__exp, "abrirFeedback", { enumerable: true, get: () => abrirFeedback });
+Object.defineProperty(__exp, "abrirAuditoria", { enumerable: true, get: () => abrirAuditoria });
 Object.defineProperty(__exp, "cerrarFeedback", { enumerable: true, get: () => cerrarFeedback });
 Object.defineProperty(__exp, "htmlBotonFeedback", { enumerable: true, get: () => htmlBotonFeedback });
-});
-
-__def("util/feedback.js", function (__exp) {
-// Comentarios para quien da Partida. La aplicación no tiene red: solo construye un texto que la persona copia, descarga o
-// manda con su programa de correo (mailto:). Aquí solo hay funciones puras, sin DOM, para poder probarlas.
-const { diasDelMes } = __req("motor/tiempo.js");
-
-/** Hasta cuántos caracteres (ya codificados para la dirección) lleva el cuerpo de un mailto: más largo, algunos programas lo cortan. */
-const MAX_MAILTO = 1800;
-
-const TIPOS_SOLICITUD = { regla: 'Regla que falta', mejora: 'Mejora pedida desde el asistente', herramienta: 'Herramienta que usa' };
-
-/** Texto de una solicitud guardada (regla, mejora o herramienta). */
-function textoItem(s, n) {
-  const t = s.tipo || 'regla';
-  const cab = `${n}. ${TIPOS_SOLICITUD[t] || TIPOS_SOLICITUD.regla}: ${s.que}`;
-  const extra = [s.quien && `   A quién afecta: ${s.quien}`, s.porque && `   Por qué: ${s.porque}`, s.ejemplo && `   ${t === 'mejora' ? 'Frase completa' : 'Ejemplo'}: ${s.ejemplo}`].filter(Boolean);
-  return [cab, ...extra].join('\n');
-}
-
-/**
- * Resumen del estado SIN nombres ni notas ni motivos de ausencia: personas como P1…Pn, ausencias solo contadas,
- * y la rejilla del mes con códigos de turno. Sirve para reproducir un fallo sin datos personales.
- */
-function resumenSinNombres(estado, mes) {
-  if (!estado || !estado.personas) return '';
-  const L = [];
-  const q = (id) => { const p = (estado.puestos || []).find((x) => x.id === id); return p ? p.abrev || p.nombre : id; };
-  L.push(`Convenio: ${(estado.local && estado.local.convenio) || '?'} · restaurantes: ${(estado.locales || []).length || 1} · mes: ${mes}`);
-  L.push(`Puestos: ${(estado.puestos || []).map((p) => p.nombre).join(', ') || '-'}`);
-  L.push(`Servicios: ${(estado.servicios || []).map((s) => `${s.nombre} ${s.inicio}-${s.fin}`).join(', ') || '-'}`);
-  L.push(`Turnos: ${(estado.turnos || []).map((t) => `${t.codigo}=${(t.tramos || []).map((x) => x.inicio + '-' + x.fin).join('+')}`).join(', ') || '-'}`);
-  L.push(`Reglas cambiadas: ${Object.keys(estado.reglas || {}).join(', ') || 'ninguna'}`);
-  L.push(`Ausencias apuntadas: ${(estado.ausencias || []).length} (sin motivo ni nombre)`);
-  L.push('Equipo:');
-  const idx = new Map();
-  estado.personas.forEach((p, i) => { idx.set(p.id, 'P' + (i + 1)); L.push(`  P${i + 1}: puesto ${(p.puestos || []).map(q).join('/') || '-'}, ${p.contrato || '?'}, ${p.horasSemana ?? '?'} h/semana`); });
-  const asig = (estado.meses && estado.meses[mes] && estado.meses[mes].asignaciones) || {};
-  if (Object.values(asig).some((x) => x && Object.keys(x).length)) {
-    const cod = new Map((estado.turnos || []).map((t) => [t.id, t.codigo]));
-    L.push(`Cuadrante de ${mes} (un código por día, «.» = sin turno):`);
-    for (const p of estado.personas) L.push(`  ${idx.get(p.id)}: ${diasDelMes(mes).map((f) => (asig[p.id] && asig[p.id][f] ? cod.get(asig[p.id][f].turnoId) || '?' : '.')).join(' ')}`);
-  } else L.push('Sin cuadrante este mes.');
-  return L.join('\n');
-}
-
-/**
- * El texto completo del envío. datos: { mensaje, correo, local, items: [solicitudes], adjunto: texto|'' , version }
- * Lo que no se rellena se dice («sin decir»): así el que lo lee sabe que no es un olvido suyo.
- */
-function textoFeedback({ mensaje = '', correo = '', local = '', items = [], adjunto = '', version = '', fecha = '' }) {
-  const L = [`Comentarios sobre Partida${version ? ' · versión ' + version : ''}${fecha ? ' · ' + fecha : ''}`, ''];
-  L.push('Qué me falta o qué falla:', mensaje.trim() || '(sin escribir)', '');
-  L.push(`Mi correo (para contestarme): ${correo.trim() || '(sin decir)'}`);
-  L.push(`Mi local: ${local.trim() || '(sin decir)'}`);
-  if (items.length) { L.push('', `Solicitudes apuntadas en la aplicación (${items.length}):`); items.forEach((s, i) => L.push(textoItem(s, i + 1))); }
-  if (adjunto) L.push('', 'Estado de mi cuadrante, sin nombres:', adjunto);
-  return L.join('\n') + '\n';
-}
-
-/**
- * Dirección mailto: con el texto. Si el cuerpo codificado pasa de `max`, se recorta por una línea entera y se añade una nota.
- * → { url, recortado: bool, enviado: texto que va en el correo, completo: texto entero }
- */
-function construirMailto(email, asunto, texto, max = MAX_MAILTO) {
-  const cod = (s) => encodeURIComponent(s);
-  const NOTA = '\n[… texto recortado: el resto está copiado en tu portapapeles; pégalo aquí debajo]';
-  let cuerpo = texto, recortado = false;
-  if (cod(cuerpo).length > max) {
-    recortado = true;
-    const lineas = texto.split('\n');
-    cuerpo = '';
-    for (const l of lineas) {
-      const sig = cuerpo + l + '\n';
-      if (cod(sig + NOTA).length > max) break;
-      cuerpo = sig;
-    }
-    if (!cuerpo) { // una sola línea enorme: se corta por caracteres
-      let n = Math.min(texto.length, max); cuerpo = texto.slice(0, n);
-      while (n > 0 && cod(cuerpo + NOTA).length > max) { n -= 20; cuerpo = texto.slice(0, Math.max(n, 0)); }
-    }
-    cuerpo = cuerpo.replace(/\n$/, '') + NOTA;
-  }
-  return { url: `mailto:${email}?subject=${cod(asunto)}&body=${cod(cuerpo)}`, recortado, enviado: cuerpo, completo: texto };
-}
-
-/** ¿Parece una dirección de correo? (comprobación mínima: algo@algo.algo, sin espacios). */
-const correoValido = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s || '').trim());
-
-Object.defineProperty(__exp, "MAX_MAILTO", { enumerable: true, get: () => MAX_MAILTO });
-Object.defineProperty(__exp, "TIPOS_SOLICITUD", { enumerable: true, get: () => TIPOS_SOLICITUD });
-Object.defineProperty(__exp, "textoItem", { enumerable: true, get: () => textoItem });
-Object.defineProperty(__exp, "resumenSinNombres", { enumerable: true, get: () => resumenSinNombres });
-Object.defineProperty(__exp, "textoFeedback", { enumerable: true, get: () => textoFeedback });
-Object.defineProperty(__exp, "construirMailto", { enumerable: true, get: () => construirMailto });
-Object.defineProperty(__exp, "correoValido", { enumerable: true, get: () => correoValido });
 });
 
 __def("app/copias.js", function (__exp) {
@@ -13205,10 +13733,12 @@ const accionesCopias = {
     } else borrarCopias();
     if (borrarEstadoGuardado() === false) { mensaje('No se ha borrado nada: hay datos anteriores que no se pudieron leer y no caben aparte. Descárgalos o descártalos primero.', true); pintar(); return; }
     const antes = app.estado;
-    if (antes) app.deshacer.push({ texto: 'borrar todos los datos', datos: JSON.stringify(antes) });
+    // CO-112: si se pidió borrar también las copias, no queda nada que recuperar (ni en deshacer)
+    if (r.copias) app.deshacer = [];
+    else if (antes) app.deshacer.push({ texto: 'borrar todos los datos', datos: JSON.stringify(antes) });
     app.estado = null; app.rehacer = []; app.sel = null; app.panel = null; app.vista = 'cuadrante';
     app.avisoCopia = null;
-    mensaje(r.copias ? 'Datos y copias borrados. Puedes empezar de nuevo (mientras no cierres la página, «Deshacer» los trae de vuelta).' : 'Datos borrados. Puedes empezar de nuevo (mientras no cierres la página, «Deshacer» los trae de vuelta).');
+    mensaje(r.copias ? 'Datos y copias borrados. No queda nada que recuperar: puedes empezar de nuevo.' : 'Datos borrados. Puedes empezar de nuevo (mientras no cierres la página, «Deshacer» los trae de vuelta).');
     pintar();
   },
 };
@@ -13232,7 +13762,7 @@ const { descargar, mostrarTexto, confirmar } = __req("app/dialogo.js");
 const { validarCantidad } = __req("app/validar.js");
 const { htmlRapida, leerRapida, validarRapida, filaVacia, htmlPegar } = __req("app/equipo.js");
 const { cubrePorSolape } = __req("app/local.js");
-const { H, crudo, DIA_CORTO, nombreMes, mesDeHoy, momentoES, plural, num, htmlAvisoSinConvenio, enfocarCampo, esMovil } = __req("app/util.js");
+const { H, crudo, opcionesConvenio, AYUDA_CONVENIO, DIA_CORTO, nombreMes, mesDeHoy, momentoES, plural, num, htmlAvisoSinConvenio, enfocarCampo, esMovil } = __req("app/util.js");
 const { mesSiguiente } = __req("motor/tiempo.js");
 
 const PUESTOS_DEF = [
@@ -13289,6 +13819,7 @@ function htmlBienvenida() {
       ${estadoEjemploDosLocales ? H`<button type="button" class="menor" data-accion="ejemplo-dos"><span class="que">Ejemplo con dos restaurantes</span><small>Camareros compartidos y temporada alta</small></button>` : ''}
     </div>
     <p class="peq gris" style="margin-top:16px">¿Tienes una copia? <button type="button" class="enlace" data-accion="ir" data-vista="copias">Importarla</button>${copias.length ? H` · <button type="button" class="enlace" data-accion="ir" data-vista="copias">Recuperar una copia automática (la última: ${momentoES(copias[copias.length - 1].en)})</button>` : ''}</p>
+    <p class="peq gris" style="margin-top:12px"><b>¿Un restaurante grande?</b> <button type="button" class="enlace" data-accion="feedback-auditoria">Solicita una auditoría gratuita</button> y te dejamos Partida configurada a tu medida.</p>
     ${esMovil() ? H`<p><button type="button" class="enlace" data-accion="feedback-abrir">Enviar comentarios</button></p>` : ''}
   </div>`;
 }
@@ -13310,7 +13841,7 @@ function paso1() {
       <div class="campo"><label for="a-nombre">Nombre del restaurante</label><input type="text" id="a-nombre" name="nombre" value="${d.nombre}" maxlength="60" class="${errores.nombre ? 'con-error' : ''}">${err('nombre')}</div>
       <div class="campo"><label for="a-segundo">Otro restaurante con el mismo personal (opcional)</label><input type="text" id="a-segundo" name="segundo" value="${d.segundo}" maxlength="60" class="${errores.segundo ? 'con-error' : ''}"><p class="ayuda">Si compartís camareros, escribe su nombre: el cuadrante dirá en cuál trabaja cada uno.</p>${err('segundo')}</div>
     </div>
-    <div class="campo" style="max-width:720px"><label for="a-conv">Convenio</label><select id="a-conv" name="convenio">${CONVENIOS_DISPONIBLES.map((c) => H`<option value="${c.id}" ${c.id === d.convenio ? crudo('selected') : ''}>${c.nombre}</option>`)}</select><p class="ayuda">Pone los descansos, horas y pausas. Se pueden afinar después en «Reglas». «Sin convenio» no aplica ninguno: solo lo que tú pongas.</p>${htmlAvisoSinConvenio(d.convenio === 'ninguno')}</div>
+    <div class="campo" style="max-width:720px"><label for="a-conv">Convenio</label><select id="a-conv" name="convenio">${opcionesConvenio(d.convenio)}</select><p class="ayuda">Pone los descansos, horas y pausas. Se pueden afinar después en «Reglas». «Sin convenio» no aplica ninguno: solo lo que tú pongas.</p>${AYUDA_CONVENIO}${htmlAvisoSinConvenio(d.convenio === 'ninguno')}</div>
     <fieldset class="campo" style="border:0;padding:0"><legend class="rot">Días que cierra cada semana</legend><div class="marcas">${[1, 2, 3, 4, 5, 6, 7].map((x) => H`<label><input type="checkbox" name="cierre" data-lista="1" value="${x}" ${d.cierre.includes(String(x)) ? crudo('checked') : ''}> ${DIA_CORTO[x]}</label>`)}</div></fieldset>
     <p class="rot">Servicios</p><p class="peq gris">Un servicio son las horas con clientes (comida, cena). Un turno son las horas que trabaja cada persona; cada turno cubre uno o dos servicios.</p>
     <table class="lista"><thead><tr><th>Usar</th><th>Servicio</th><th>Empieza</th><th>Acaba</th></tr></thead><tbody>
@@ -16319,7 +16850,7 @@ Object.defineProperty(__exp, "OTRA_FORMA", { enumerable: true, get: () => OTRA_F
 Object.defineProperty(__exp, "dictar", { enumerable: true, get: () => dictar });
 });
 
-window.PARTIDA_VERSION = "2026-12-21 14:45";
+window.PARTIDA_VERSION = "2026-12-21 21:20";
 __req("app/principal.js");
 </script>
 <script src="registro-sw.js"></script>
