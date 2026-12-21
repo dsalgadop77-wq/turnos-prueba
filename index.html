@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-ExLiIXoLf7xkpSqFyemeC6dtdQbhKeufKPDCA8sK1qY=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-4J7helU3+Vw5z2q9GuZ79Ju0QguGpTPvKqbdipSPcS0=' 'sha256-fG+Z2WiQ2kBU2JoKD6x+rvHlszWUPedqXylpmzAP3Ys=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -624,7 +624,7 @@ button.ed-b:hover{background:var(--azul-f);border-color:var(--azul)}
   .pagina{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
 }
 /* apaisado: poca altura; la barra inferior se hace baja y la hoja ocupa media pantalla a un lado de la rejilla */
-@media screen and (max-width:760px) and (orientation:landscape){
+@media screen and (min-width:500px) and (max-width:760px) and (orientation:landscape){
   .inferior button{min-height:44px;flex-direction:row;gap:6px;font-size:13px}
   .inferior .ic{font-size:15px}
   #raiz:has(nav.inferior){padding-bottom:calc(44px + env(safe-area-inset-bottom))}
@@ -663,7 +663,7 @@ button.ed-b:hover{background:var(--azul-f);border-color:var(--azul)}
   .rej tr.grupo .gl{position:sticky;left:10px;display:inline-block}
 }
 /* apaisado en móviles de ≤ 760 px de ancho: la hoja del editor pasa a la derecha, la rejilla queda a la izquierda */
-@media screen and (max-width:760px) and (orientation:landscape){
+@media screen and (min-width:500px) and (max-width:760px) and (orientation:landscape){
   .lado.hoja{left:auto;top:0;width:50%;max-height:none;height:calc(100dvh - 44px - env(safe-area-inset-bottom));bottom:calc(44px + env(safe-area-inset-bottom));border-top:0;border-left:2px solid var(--tinta)}
   .lado.hoja::before{display:none}
   .cuerpo.con-hoja .principal{width:50%}
@@ -16319,7 +16319,7 @@ Object.defineProperty(__exp, "OTRA_FORMA", { enumerable: true, get: () => OTRA_F
 Object.defineProperty(__exp, "dictar", { enumerable: true, get: () => dictar });
 });
 
-window.PARTIDA_VERSION = "2026-12-16 19:30";
+window.PARTIDA_VERSION = "2026-12-21 14:45";
 __req("app/principal.js");
 </script>
 <script src="registro-sw.js"></script>
