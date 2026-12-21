@@ -1,0 +1,38 @@
+{
+  "name": "Partida · versión comercial",
+  "short_name": "Partida comercial",
+  "description": "Cuadrante mensual de turnos para restaurantes. Los datos se quedan en este dispositivo.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./index.html?edicion=comercial",
+  "scope": "./",
+  "id": "./index.html?edicion=comercial",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#16181d",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icono-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

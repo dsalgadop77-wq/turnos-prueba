@@ -2,7 +2,7 @@
 // No se usa al abrir dist/partida.html con doble clic (file://), donde un service worker no existe.
 // Estrategia: precachear el HTML y los iconos al instalar; después, «caché primero» y, si no está, la red.
 // Nunca toca los datos del usuario (viven en el almacén local del navegador) ni hace peticiones a otros dominios.
-const VERSION = 'partida-pwa-v14'; // súbela a mano cada vez que se publique un partida.html nuevo
+const VERSION = 'partida-pwa-v15'; // súbela a mano cada vez que se publique un partida.html nuevo
 const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icono-192.png', './icons/icono-512.png', './icons/icono-maskable-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -14,6 +14,14 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== self.location.origin) return; // solo lo propio
+  // La página (HTML) va primero a la red: así una versión nueva llega en cuanto hay conexión; sin red, la copia guardada.
+  if (e.request.mode === 'navigate') {
+    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then((r) => {
+      if (r.ok) { const copia = r.clone(); caches.open(VERSION).then((c) => c.put('./index.html', copia)); }
+      return r;
+    }).catch(() => caches.match('./index.html')));
+    return;
+  }
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((r) => {
     if (r.ok) { const copia = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, copia)); }
     return r;
