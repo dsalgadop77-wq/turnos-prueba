@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-YWq4wn5UftBh9/uaumzTt5DcACS+S+dlWymYpMZd7Yc=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-fUZ3zQ98rFOpCjcadxUm4oi99HAsftzWHzS+daDeu7I=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -980,7 +980,7 @@ button.ed-b:hover{background:var(--azul-f);border-color:var(--azul)}
 @media screen{
 :root{--fondo:#f4f5f7;--sup:#fff;--sup2:#f1f3f6;--linea:#e3e6eb;--suave:#eceef2;--borde:#868e9c;
 --tinta:#171a21;--gris:#4b5363;--t3:#5f6877;--des:#8b93a1;--finde:#f4f5f8;
---azul:#0b6b60;--azul-f:#e2f2ef;--sobre-azul:#fff;--rojo:#b42318;--rojo-f:#fdecea;--ocre:#8a5000;--ocre-f:#fdf1da;--verde:#1b6e3c;--verde-f:#e5f4ea;--marca:#fdf1da;
+--azul:#0b6b60;--azul-f:#e2f2ef;--sobre-azul:#fff;--rojo:#b42318;--rojo-f:#fdecea;--ocre:#8a5000;--ocre-f:#fdf1da;--verde:#1b6e3c;--verde-f:#e5f4ea;--marca:#fdf1da;--acento2:#b45f06;--sobre-acento2:#fff;
 --sombra:0 1px 2px rgb(16 24 40/.07),0 1px 3px rgb(16 24 40/.06);--raya:#d9dde3;color-scheme:light}
 .p-sala{--c:#1d5bb8;--f:#dce9fc;--x:#143f80}
 .p-cocina{--c:#a34700;--f:#fde5d1;--x:#7a3500}
@@ -993,7 +993,7 @@ button.ed-b:hover{background:var(--azul-f);border-color:var(--azul)}
 .p-nada{--c:#4b5363;--f:#e9ebef;--x:#2c323d}
 :root[data-tema=oscuro]{--fondo:#0f1115;--sup:#181b22;--sup2:#242934;--linea:#2c313c;--suave:#262b35;--borde:#6c7586;
 --tinta:#eef0f4;--gris:#c3c9d4;--t3:#9aa3b2;--des:#6b7486;--finde:#1d212a;
---azul:#4fd1bd;--azul-f:#12332f;--sobre-azul:#04231f;--rojo:#ff9b91;--rojo-f:#3a1a18;--ocre:#f4bd5c;--ocre-f:#362812;--verde:#6fd393;--verde-f:#14301f;--marca:#362812;
+--azul:#4fd1bd;--azul-f:#12332f;--sobre-azul:#04231f;--rojo:#ff9b91;--rojo-f:#3a1a18;--ocre:#f4bd5c;--ocre-f:#362812;--verde:#6fd393;--verde-f:#14301f;--marca:#362812;--acento2:#f4bd5c;--sobre-acento2:#1d1500;
 --sombra:none;--raya:#333a47;color-scheme:dark}
 :root[data-tema=oscuro] .p-sala{--c:#3a72cc;--f:#1d2d49;--x:#b9d2fb}
 :root[data-tema=oscuro] .p-cocina{--c:#b75a12;--f:#3b2617;--x:#ffcca0}
@@ -1008,7 +1008,7 @@ button.ed-b:hover{background:var(--azul-f);border-color:var(--azul)}
 @media screen and (prefers-color-scheme:dark){
 :root:not([data-tema=claro]){--fondo:#0f1115;--sup:#181b22;--sup2:#242934;--linea:#2c313c;--suave:#262b35;--borde:#6c7586;
 --tinta:#eef0f4;--gris:#c3c9d4;--t3:#9aa3b2;--des:#6b7486;--finde:#1d212a;
---azul:#4fd1bd;--azul-f:#12332f;--sobre-azul:#04231f;--rojo:#ff9b91;--rojo-f:#3a1a18;--ocre:#f4bd5c;--ocre-f:#362812;--verde:#6fd393;--verde-f:#14301f;--marca:#362812;
+--azul:#4fd1bd;--azul-f:#12332f;--sobre-azul:#04231f;--rojo:#ff9b91;--rojo-f:#3a1a18;--ocre:#f4bd5c;--ocre-f:#362812;--verde:#6fd393;--verde-f:#14301f;--marca:#362812;--acento2:#f4bd5c;--sobre-acento2:#1d1500;
 --sombra:none;--raya:#333a47;color-scheme:dark}
 :root:not([data-tema=claro]) .p-sala{--c:#3a72cc;--f:#1d2d49;--x:#b9d2fb}
 :root:not([data-tema=claro]) .p-cocina{--c:#b75a12;--f:#3b2617;--x:#ffcca0}
@@ -1844,8 +1844,6 @@ span.cb-c.sobra{background:var(--sup);border:1px solid var(--linea);color:var(--
 .tip .tip-t{font-weight:700;margin-bottom:2px}
 @media print{.tip{display:none!important}}
 @media screen and (min-width:761px){
-.cab .solo-ancho{display:none}
-.cab .btn-ley{width:38px;padding:0;justify-content:center}
 .cab .vista-pc .vp-et{display:none}
 .cab .vista-pc button{padding:0 11px}
 .cab .btn-asistente{padding:0 10px}
@@ -1858,17 +1856,11 @@ span.cb-c.sobra{background:var(--sup);border:1px solid var(--linea);color:var(--
 .cab .vista-pc .vp-et{display:inline}
 }
 @media screen and (min-width:761px){
-.btn-asistente .ba-ic{display:none}
 .cab{gap:4px 6px}
 .cab .cab-izq,.cab .cab-der{gap:6px}
 .cab .estado{gap:3px}
 }
-@media screen and (min-width:761px) and (max-width:1559px){
-.cab .btn-asistente .ba-ic{display:inline-flex;width:18px;height:18px}
-.cab .btn-asistente .ba-ic .svg{width:18px;height:18px}
-.cab .btn-asistente .ba-t{display:none}
-.cab .btn-asistente{width:34px;padding:0;justify-content:center;display:inline-flex;align-items:center}
-}
+
 @media screen and (min-width:761px){
 .rej.sem td.c,.rej.sem td.c.prev{height:34px}
 .rej.sem thead th.dh{height:34px}
@@ -1879,6 +1871,111 @@ select.lista-motivos{height:auto!important;min-height:0!important;padding:4px;li
 select.lista-motivos option{padding:4px 8px;border-radius:6px}
 .pop-menu button:disabled{color:var(--des);cursor:default}
 .pop-menu button:disabled:hover{background:none}
+
+/* Ajustes 4 (22-12) */
+/* Cuéntame: el botón más visible de la barra (acento secundario, con texto e icono) */
+.btn-asistente .ba-ic{display:inline-flex;width:18px;height:18px}
+.btn-asistente .ba-ic .svg{width:18px;height:18px}
+.btn-asistente .ba-t{display:inline}
+.cab .btn-asistente,.cab .estado .btn-asistente{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;background:var(--acento2);border-color:var(--acento2);color:var(--sobre-acento2);font-weight:700;font-size:14px}
+.cab .btn-asistente:hover{background:var(--acento2);filter:brightness(1.1)}
+.cab .btn-asistente:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.inferior button.central .ic{color:var(--acento2)}
+.inferior button.central{color:var(--acento2);font-weight:700}
+/* Leyenda: botón con texto siempre */
+.cab .btn-ley{width:auto;padding:0 12px;gap:6px}
+.cab .btn-ley .solo-ancho{display:inline}
+/* dictado en el móvil: «i» que despliega el aviso de privacidad */
+.info-voz{width:28px;height:28px;margin-left:8px;border:1px solid var(--borde);border-radius:50%;background:var(--sup);color:var(--gris);font:italic 700 14px/1 var(--sans);padding:0;flex:0 0 auto}
+.info-voz[aria-expanded=true]{background:var(--azul-f);border-color:var(--azul);color:var(--tinta)}
+/* Preparar el mes: dos pestañas y el listado de ausencias */
+.pagina h3.sub{margin:16px 0 6px;font-size:14px;line-height:20px}
+.pagina h3.sub small{font-weight:400;color:var(--gris)}
+.pagina .subpanel > .botones{margin:12px 0 4px;align-items:center}
+.otros-meses{margin:12px 0}
+.otros-meses > summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center;gap:6px}
+.otros-meses > summary small{font-weight:400;color:var(--gris)}
+/* celda vacía: quién más podría trabajar ese día */
+.otros-dia{margin:6px 0 10px}
+.od-lista{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.od-lista li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--linea);border-radius:8px;background:var(--sup)}
+.od-lista li small{display:block;color:var(--gris);font-size:12px;line-height:16px}
+.od-lista.no li{background:var(--sup2);color:var(--gris)}
+.od-no{margin-top:8px}
+.od-no > summary{cursor:pointer;color:var(--gris);min-height:28px}
+.cab .estado-mes .pill .solo-ancho{display:none}
+@media screen and (min-width:1560px){.cab .estado-mes .pill .solo-ancho{display:inline}}
+@media screen and (min-width:761px){
+.cab .vista-pc button{padding:0 9px}
+.cab .btn-ley{padding:0 10px}
+.cab .btn-asistente,.cab .estado .btn-asistente{padding:0 10px;gap:5px}
+.cab .estado-mes .pill.ejemplo{padding:0 6px}
+.cab-izq,.cab-der{gap:4px}
+}
+@media screen and (min-width:761px){
+.cab{padding-left:12px;padding-right:12px}
+.cab .estado .accion{padding:0 9px}
+.cab .marca{display:none}
+}
+.cab .btn-filtrar .n-filtros{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--azul);color:var(--sobre-azul);font-size:12px;font-weight:700;line-height:18px;text-align:center}
+@media screen and (min-width:761px) and (max-width:1559px){
+.cab .btn-filtrar .txt-filtros{display:none}
+.cab .btn-filtrar:not(.btn-ley):not(:has(.n-filtros)){width:38px;padding:0;justify-content:center}
+.cab .estado-mes .pill{padding:0 7px}
+.cab-izq .mesnav{gap:2px}
+}
+/* Local: tarjetas en dos columnas, tablas densas y formularios de fecha en una línea */
+.pagina-local{max-width:1000px}
+.pagina-local > h2:first-child{margin-bottom:6px}
+.fila-local{display:grid;grid-template-columns:minmax(200px,1fr) minmax(240px,1fr) auto;gap:4px 12px;align-items:start;margin:0 0 10px}
+.fila-local .campo{margin:0}
+.fila-local .botones{margin:21px 0 0}
+.fila-local .ayuda{font-size:12px;line-height:16px;margin:2px 0 0}
+.local-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-items:start}
+.local-grid .ancha{grid-column:1 / -1}
+.card-l{border:1px solid var(--linea);border-radius:12px;background:var(--sup);padding:8px 14px 10px;min-width:0}
+.card-l > h2{font-size:15px;line-height:20px;margin:0 0 4px!important}
+.card-l .intro{margin:0 0 6px}
+.card-l p.mas{margin:6px 0 0}
+.card-l .una-linea{margin:0;font-size:13px;line-height:19px}
+.card-l table.lista{width:100%}
+.card-l .lista th,.card-l .lista td{padding:3px 10px 3px 0}
+.card-l .marcas{gap:2px 12px;margin:2px 0}
+.local-grid .como-encaja{margin:0}
+.fechas-l{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:2px 14px}
+.card-l form[data-form=fecha]{margin:0;gap:6px;align-items:center}
+.card-l form[data-form=fecha] input{width:130px;height:30px}
+.card-l form[data-form=fecha] .accion{height:30px}
+@media(max-width:760px){
+  .fila-local{grid-template-columns:1fr}
+  .fila-local .botones{margin-top:4px}
+  .local-grid{display:block}
+  .card-l{border:0;border-radius:0;background:none;padding:0}
+  .card-l > h2{margin:0}
+}
+.fechas-bloque{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:4px}
+.fechas-bloque .fechas-l{margin:0}
+.fechas-bloque form[data-form=fecha]{margin-left:auto}
+.card-l.ancha:has(.una-linea){padding-top:6px;padding-bottom:6px}
+.card-l.ancha:has(.una-linea){display:flex;gap:4px 14px;align-items:baseline}
+.card-l.ancha:has(.una-linea) > h2{flex:0 0 auto;margin:0!important}
+.card-l .lista th,.card-l .lista td{padding:2px 10px 2px 0}
+.card-l .lista td.peq{font-size:12px}
+.local-grid{gap:8px 12px}
+@media(max-width:760px){
+  .card-l.ancha:has(.una-linea){display:block}
+  .fechas-bloque{display:block}
+}
+.card-l > h2 small,.pagina h2 small{margin-left:6px}
+.subpest{overflow-y:hidden}
+@media screen and (min-width:761px) and (max-width:1559px){
+.cab .estado-mes .pill.resumen > svg,.cab .estado-mes .pill.resumen > .ic{display:none}
+.cab .estado .accion{padding:0 8px}
+.cab .vista-pc button{padding:0 7px}
+}
+@media(max-width:760px){
+  .otros-meses > summary,.od-no > summary{min-height:44px;display:flex;align-items:center}
+}
 
 </style>
 </head>
@@ -5408,12 +5505,12 @@ const { htmlEquipo, accionesEquipo, enviarPersona, enviarRapida, teclaRapida } =
 const { htmlLocal, accionesLocal, enviarRestaurante, enviarLocal, enviarFecha, enviarPuesto, enviarServicio, enviarTurno } = __req("app/local.js");
 const { htmlNecesidades, accionesNecesidades, cambioNecesidad, enviarFechaNec, enviarTemporada } = __req("app/necesidades.js");
 const { htmlReglas, accionesReglas, cambioRegla, enviarReglaNueva, enviarSolicitudRegla, teclaPestanasReglas } = __req("app/reglasui.js");
-const { htmlAusencias, accionesAusencias, enviarAusencia } = __req("app/ausencias.js");
+const { accionesAusencias, enviarAusencia } = __req("app/ausencias.js");
 const { htmlReparto } = __req("app/reparto.js");
 const { htmlSalidas, accionesSalidas } = __req("app/salidas.js");
 const { htmlCopias, accionesCopias, enviarImportar } = __req("app/copias.js");
 const { htmlBienvenida, htmlAsistente, accionesInicio, enviarAsistente, alSalirAsistente } = __req("app/inicio.js");
-const { htmlPreparar, accionesPreparar } = __req("app/preparar.js");
+const { htmlPreparar, accionesPreparar, destinoVista, teclaPestanasPrep } = __req("app/preparar.js");
 const { htmlBotonAsistente, accionesAsistente } = __req("app/asistente.js");
 const { htmlBotonFeedback } = __req("app/feedback.js");
 //COM-INICIO
@@ -5425,14 +5522,14 @@ const { localesDe } = __req("app/locales.js");
 window.__partidaErrores = [];
 
 const SECCIONES = [
-  ['cuadrante', 'Cuadrante'], ['preparar', 'Preparar el mes'], ['equipo', 'Equipo'], ['ausencias', 'Ausencias'], ['necesidades', 'Necesidades'],
+  ['cuadrante', 'Cuadrante'], ['preparar', 'Preparar el mes'], ['equipo', 'Equipo'], ['necesidades', 'Necesidades'],
   ['local', 'Local'], ['reglas', 'Reglas'], ['reparto', 'Reparto'], ['salidas', 'Compartir'], ['copias', 'Copias'],
 ];
 // en escritorio: cuatro destinos y, debajo, lo que es ajustar el local
-const DESTINOS = ['cuadrante', 'reparto', 'equipo', 'ausencias', 'salidas'];
-const AJUSTES = ['preparar', 'necesidades', 'local', 'reglas', 'copias'];
-const ICONO_SECCION = { cuadrante: 'cuadrante', equipo: 'equipo', ausencias: 'sol', salidas: 'salidas' };
-const PAGINAS = { equipo: htmlEquipo, local: htmlLocal, necesidades: htmlNecesidades, reglas: htmlReglas, ausencias: htmlAusencias, reparto: htmlReparto, salidas: htmlSalidas, copias: htmlCopias, preparar: htmlPreparar };
+const DESTINOS = ['cuadrante', 'reparto', 'equipo', 'preparar', 'salidas'];
+const AJUSTES = ['necesidades', 'local', 'reglas', 'copias'];
+const ICONO_SECCION = { cuadrante: 'cuadrante', equipo: 'equipo', preparar: 'sol', salidas: 'salidas' };
+const PAGINAS = { equipo: htmlEquipo, local: htmlLocal, necesidades: htmlNecesidades, reglas: htmlReglas, reparto: htmlReparto, salidas: htmlSalidas, copias: htmlCopias, preparar: htmlPreparar };
 
 // ---------------------------------------------------------------- generar
 
@@ -5551,8 +5648,9 @@ function htmlEstadoMes() {
     const pl = A.faltas.filter((a) => a.regla === 'cobertura').reduce((s, a) => s + (a.faltan || 1), 0);
     const pref = A.preferencias.filter((a) => a.regla !== 'sinMesAnterior').length;
     const mal = obl || pl;
-    const txt = [obl ? `${plural(obl, 'obligatoria')} sin cumplir` : '', pl ? `${pl === 1 ? 'Falta' : 'Faltan'} ${num(pl)}` : '', !mal ? 'Completo' : '', pref ? plural(pref, 'preferencia') : ''].filter(Boolean).join(' · ');
-    partes.push(H`<button type="button" class="pill resumen ${mal ? 'mal' : pref ? 'aviso' : 'ok'}" data-accion="panel-mes" aria-expanded="${app.panelMes ? 'true' : 'false'}" title="Abrir o cerrar el resumen del mes">${icono(mal ? 'alerta' : 'ok')}${txt}</button>`);
+    // «Todo cubierto» se ve entero en pantallas anchas; en las estrechas queda la cifra (el icono verde y el resumen ya lo dicen)
+    const txt = H`${[obl ? plural(obl, 'obligatoria') + ' sin cumplir' : '', pl ? `${pl === 1 ? 'Falta' : 'Faltan'} ${num(pl)}` : ''].filter(Boolean).join(' · ')}${!mal ? H`<span class="${pref ? 'solo-ancho' : ''}">Todo cubierto${pref ? ' · ' : ''}</span>` : ''}${pref ? H`${mal ? ' · ' : ''}${plural(pref, 'preferencia sin cumplir', 'preferencias sin cumplir')}` : ''}`;
+    partes.push(H`<button type="button" class="pill resumen ${mal ? 'mal' : pref ? 'aviso' : 'ok'}" data-accion="panel-mes" aria-expanded="${app.panelMes ? 'true' : 'false'}" title="${mal ? '' : 'Todo cubierto y sin obligatorias pendientes. '}Abrir o cerrar el resumen del mes: lo que falta o no se cumple y lo que ya has decidido">${icono(mal ? 'alerta' : 'ok')}${txt}</button>`);
   }
   return partes;
 }
@@ -5718,7 +5816,7 @@ const generales = {
   'tema-elegir': (el) => { elegirTema(el.dataset.tema); app.menuTema = false; app.menuAcc = false; pintar(); const b = document.querySelector('.tema-wrap button[data-accion=tema]'); if (b) b.focus(); },
   'quitar-aviso-ejemplo': () => { marcarVisto('avisoEjemplo'); pintar(); },
   'ir': (el) => {
-    const v = el.dataset.vista;
+    const v = destinoVista(el.dataset.vista);
     if (v === 'inicio') { app.vista = 'cuadrante'; pintar(); return; }
     if (app.panel && app.panel.sucio && v !== app.vista) app.borrador = { vista: app.vista, panel: app.panel };
     app.vista = v; app.panel = null; app.sel = null; app.mensaje = null;
@@ -5756,13 +5854,13 @@ const generales = {
   },
 };
 const acciones = { ...generales, ...accionesCuadrante, ...accionesEquipo, ...accionesLocal, ...accionesNecesidades, ...accionesReglas, ...accionesAusencias, ...accionesSalidas, ...accionesCopias, ...accionesInicio, ...accionesPreparar, ...accionesAsistente };
-const SEGURAS = new Set(['tema', 'tema-elegir', 'reglas-tab','panel-mes', 'ver-prev', 'ir', 'mes-ant', 'mes-sig', 'cerrar-mensaje', 'volver', 'ver-prefs', 'ver-decididas']);
+const SEGURAS = new Set(['tema', 'tema-elegir', 'reglas-tab','panel-mes', 'ver-prev', 'ir', 'mes-ant', 'mes-sig', 'cerrar-mensaje', 'volver', 'ver-prefs', 'ver-decididas', 'prep-tab', 'otros-dia']);
 
 alSalirAsistente(() => { borrarEstadoGuardado(); app.estado = null; app.deshacer = []; app.rehacer = []; app.panel = null; app.sel = null; });
 void ponerEstado;
 
 // R4K-01: mirando una versión antigua del historial solo se puede mirar; salir de la vista la cierra
-const SOLO_MIRAR = new Set(['tema', 'tema-elegir', 'reglas-tab','panel-mes', 'ver-prev', 'mes-modo', 'ver-pub', 'ver-vigente', 'volver', 'abrir-historial', 'imprimir', 'cerrar-mensaje', 'nota', 'mis-turnos', 'filtro-dia', 'filtro-dia-quitar', 'filtros-pc', 'ley-pc', 'menu-acc', 'filtros-abrir', 'filtros-cerrar', 'ley-marcas', 'ver-dia-pc', 'ver-puesto-pc', 'ver-cobertura-pc', 'ver-mes-pc', 'ver-semana-pc', 'vista-puesto', 'vista-cobertura', 'vista-dia', 'vista-semana', 'vista-mes', 'puesto-vista', 'puesto-escala', 'abrir-dia', 'dia-movil', 'semana-ant', 'semana-sig', 'filtro-local', 'copiar-aviso', 'copiar-turnos', 'compartir-turnos', 'siguiente-problema', 'dia-mini', 'mini-mes', 'ver-grupo', 'ver-faltas', 'ver-mas', 'ver-todas-decididas']);
+const SOLO_MIRAR = new Set(['tema', 'tema-elegir', 'reglas-tab','panel-mes', 'ver-prev', 'mes-modo', 'ver-pub', 'ver-vigente', 'volver', 'abrir-historial', 'imprimir', 'cerrar-mensaje', 'nota', 'mis-turnos', 'filtro-dia', 'filtro-dia-quitar', 'filtros-pc', 'ley-pc', 'menu-acc', 'filtros-abrir', 'filtros-cerrar', 'ley-marcas', 'ver-dia-pc', 'ver-puesto-pc', 'ver-cobertura-pc', 'ver-mes-pc', 'ver-semana-pc', 'vista-puesto', 'vista-cobertura', 'vista-dia', 'vista-semana', 'vista-mes', 'puesto-vista', 'puesto-escala', 'abrir-dia', 'dia-movil', 'semana-ant', 'semana-sig', 'filtro-local', 'copiar-aviso', 'copiar-turnos', 'compartir-turnos', 'siguiente-problema', 'dia-mini', 'mini-mes', 'ver-grupo', 'ver-faltas', 'ver-mas', 'ver-todas-decididas', 'prep-tab', 'otros-dia']);
 const SALEN = new Set(['ir', 'mes-ant', 'mes-sig', 'ir-mes', 'ir-persona']);
 function avisoSoloLectura() { mensaje('Estás viendo una versión antigua del historial (solo lectura). Pulsa «Volver a la vigente» para cambiar algo.', true); pintar(); }
 function ejecutar(nombre, el, ev) {
@@ -5908,7 +6006,7 @@ document.addEventListener('keydown', (ev) => {
   if (!document.getElementById('dialogo').hidden) return; // el diálogo gestiona sus teclas
   const t = ev.target;
   const escribiendo = t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT';
-  if (teclaPestanasReglas(ev)) return;
+  if (teclaPestanasReglas(ev) || teclaPestanasPrep(ev)) return;
   if (ev.key === 'Escape' && (app.panelFiltros || app.panelLey || app.menuAcc)) { app.panelFiltros = false; app.panelLey = false; app.menuAcc = false; pintar(); return; }
   if (app.menuTema && t.closest && t.closest('.tema-wrap')) { // menú de tema: flechas, Escape y Tab
     const items = [...document.querySelectorAll('.tema-wrap [role=menuitemradio]')];
@@ -5963,7 +6061,8 @@ function arrancar() {
   app.estado = estado;
   const meses = estado ? Object.keys(estado.meses || {}).sort() : [];
   app.mes = (ui.mes && /^\d{4}-\d{2}$/.test(ui.mes) ? ui.mes : null) || meses[meses.length - 1] || mesSiguiente(mesDeHoy());
-  app.vista = ui.vista && (ui.vista === 'cuadrante' || PAGINAS[ui.vista]) ? ui.vista : 'cuadrante';
+  const vUI = destinoVista(ui.vista);
+  app.vista = vUI && (vUI === 'cuadrante' || PAGINAS[vUI]) ? vUI : 'cuadrante';
   aplicarTema();
   if (error) mensaje(`No se pudieron leer los datos guardados (${error}). Si tienes una copia exportada, impórtala en «Copias»; también puedes recuperar una copia automática.`, true);
   void infoMotor;
@@ -7180,7 +7279,7 @@ const { diasDelMes } = __req("motor/tiempo.js");
 /** Hasta cuántos caracteres (ya codificados para la dirección) lleva el cuerpo de un mailto: más largo, algunos programas lo cortan. */
 const MAX_MAILTO = 1800;
 
-const TIPOS_SOLICITUD = { regla: 'Regla que falta', mejora: 'Mejora pedida desde el asistente', herramienta: 'Herramienta que usa' };
+const TIPOS_SOLICITUD = { regla: 'Regla que falta', mejora: 'Mejora pedida desde el asistente', herramienta: 'Pide exportar a este programa' };
 
 /** Texto de una solicitud guardada (regla, mejora o herramienta). */
 function textoItem(s, n) {
@@ -7530,7 +7629,6 @@ const { H, crudo, cap, nombreMes, plural, num } = __req("app/util.js");
 
 const TRAZOS = {
   cuadrante: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4M9 10v11M15 10v11"/>',
-  ausencias: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
   asistente: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M12 8v5M9.5 10.5h5"/>',
   salidas: '<path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/>',
   mas: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
@@ -7564,8 +7662,8 @@ const TRAZOS = {
 };
 const icono = (n) => crudo(`<svg class="svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TRAZOS[n]}</svg>`);
 
-const TITULOS = { preparar: 'Preparar el mes', equipo: 'Equipo', ausencias: 'Ausencias', necesidades: 'Necesidades', local: 'Local', reglas: 'Reglas', reparto: 'Reparto', salidas: 'Compartir', copias: 'Copias' };
-const EN_MAS = ['preparar', 'equipo', 'necesidades', 'local', 'reglas', 'reparto', 'copias'];
+const TITULOS = { preparar: 'Preparar el mes', equipo: 'Equipo', necesidades: 'Necesidades', local: 'Local', reglas: 'Reglas', reparto: 'Reparto', salidas: 'Compartir', copias: 'Copias' };
+const EN_MAS = ['equipo', 'necesidades', 'local', 'reglas', 'reparto', 'copias'];
 
 const btnHistoria = () => {
   const d = app.deshacer[app.deshacer.length - 1];
@@ -7608,7 +7706,7 @@ function htmlInferiorMovil() {
   if (!estado || estado.asistente) return '';
   const pestaña = (id, texto, attrs, activa) => H`<button type="button" ${crudo(attrs)} class="${id === 'asistente' ? 'central' : ''}" ${activa ? crudo('aria-current="page"') : ''}><span class="ic">${icono(id)}</span>${texto}</button>`;
   const enMas = EN_MAS.includes(vista);
-  const nav = H`${pestaña('cuadrante', 'Cuadrante', 'data-accion="ir" data-vista="cuadrante"', vista === 'cuadrante' && !app.menuMas)}${pestaña('ausencias', 'Ausencias', 'data-accion="ir" data-vista="ausencias"', vista === 'ausencias' && !app.menuMas)}${pestaña('asistente', 'Cuéntame', 'data-accion="asistente-abrir"', false)}${pestaña('salidas', 'Compartir', 'data-accion="ir" data-vista="salidas"', vista === 'salidas' && !app.menuMas)}<button type="button" data-accion="menu-mas" aria-expanded="${app.menuMas ? 'true' : 'false'}" ${enMas || app.menuMas ? crudo('aria-current="true"') : ''}><span class="ic">${icono('mas')}</span>Más</button>`;
+  const nav = H`${pestaña('cuadrante', 'Cuadrante', 'data-accion="ir" data-vista="cuadrante"', vista === 'cuadrante' && !app.menuMas)}${pestaña('preparar', 'Preparar', 'data-accion="ir" data-vista="preparar"', vista === 'preparar' && !app.menuMas)}${pestaña('asistente', 'Cuéntame', 'data-accion="asistente-abrir"', false)}${pestaña('salidas', 'Compartir', 'data-accion="ir" data-vista="salidas"', vista === 'salidas' && !app.menuMas)}<button type="button" data-accion="menu-mas" aria-expanded="${app.menuMas ? 'true' : 'false'}" ${enMas || app.menuMas ? crudo('aria-current="true"') : ''}><span class="ic">${icono('mas')}</span>Más</button>`;
   if (!app.menuMas) return H`<nav class="inferior" aria-label="Navegación principal">${nav}</nav>`;
   const fila = (texto, attrs, dato = '', actual = false) => H`<button type="button" role="menuitem" ${crudo(attrs)} ${actual ? crudo('aria-current="page"') : ''}><span>${texto}</span><span class="dato">${dato}</span>${icono('adelante')}</button>`;
   const ir = (v, texto, dato) => fila(texto, `data-accion="ir" data-vista="${v}"`, dato, vista === v);
@@ -7616,7 +7714,7 @@ function htmlInferiorMovil() {
   const menu = H`<div class="velo-mas" data-accion="menu-mas"></div><div class="menu-mas" role="menu" aria-label="Más secciones">
     <div class="menu-cab"><b>Más</b><span class="cab-der">${htmlBotonTema('ib')}<button type="button" class="ib" data-accion="menu-mas" aria-label="Cerrar">${icono('cerrar')}</button></span></div>
     ${grupo('Mi local', [ir('equipo', 'Equipo', plural(estado.personas.length, 'persona')), ir('local', 'Local y turnos'), ir('necesidades', 'Necesidades por día'), ir('reglas', 'Reglas')])}
-    ${grupo('Este mes', [ir('preparar', 'Preparar el mes'), ir('reparto', 'Reparto de horas'), fila('Imprevistos', 'data-accion="algo"')])}
+    ${grupo('Este mes', [ir('reparto', 'Reparto de horas'), fila('Imprevistos', 'data-accion="algo"')])}
     ${grupo('Datos', [ir('copias', 'Copias y datos')])}
     ${grupo('Ayuda', [/*COM*/fila('Elige tu cuenta', 'data-accion="planes-abrir"'), fila('Solicitar auditoría gratuita', 'data-accion="feedback-auditoria"'), /*FINCOM*/fila('Enviar comentarios', 'data-accion="feedback-abrir"'), estado.ejemplo ? fila('Volver a la portada', 'data-accion="portada"') : '', estado.ejemplo ? fila('Borrar el ejemplo y empezar el mío', 'data-accion="borrar-ejemplo"') : ''])}
   </div>`;
@@ -7676,7 +7774,7 @@ function plegar(cuerpo, vista) {
   if (!['reglas', 'local', 'necesidades', 'copias', 'preparar'].includes(vista)) return;
   const pagina = cuerpo.querySelector('.pagina');
   if (!pagina) return;
-  const titulos = [...pagina.querySelectorAll(':scope > h2')].slice(1);
+  const titulos = [...pagina.querySelectorAll(':scope > h2, :scope > .local-grid > .card-l > h2')].slice(1);
   if (titulos.length < 2) return;
   for (const h of titulos) {
     const d = document.createElement('details');
@@ -7738,7 +7836,7 @@ const AUS_LETRA = { vacaciones: 'v', baja: 'b', permiso: 'p', pedido: 'd' };
 const AUS_NOMBRE = { vacaciones: 'vacaciones', baja: 'baja', permiso: 'permiso', pedido: 'día pedido', otro: 'ausencia' };
 
 
-let ult = { ops: [], arreglos: {}, cands: [], celda: null }; // lo último pintado en el panel (para aplicar al pulsar)
+let ult = { ops: [], arreglos: {}, cands: [], celda: null, otros: [] }; // lo último pintado en el panel (para aplicar al pulsar)
 let verTodasFaltas = false, verTodasPrefs = false, verTodasDecididas = false, verSinPuesto = false;
 
 // ---------------------------------------------------------------- utilidades
@@ -8273,7 +8371,7 @@ function htmlFiltrosBarra() {
   const tipos = TIPOS_TURNO.filter(([k]) => k === 'libre' || estado.turnos.some((t) => tipoTurno(t) === k));
   const ls = localesDe(estado);
   const lSel = app.filtroLocal && ls.some((l) => l.id === app.filtroLocal) ? app.filtroLocal : '';
-  return H`<div class="pop-wrap no-imp"><button type="button" class="btn-filtrar ${n ? 'on' : ''}" data-accion="filtros-pc" aria-haspopup="dialog" aria-expanded="${app.panelFiltros ? 'true' : 'false'}" title="Filtrar el cuadrante por tipo de turno, persona o marcas">${icono('filtro')}<span>Filtros${n ? ` (${n})` : ''}</span></button>${app.panelFiltros ? H`<div class="pop pop-filtros" role="dialog" aria-label="Filtros del cuadrante">
+  return H`<div class="pop-wrap no-imp"><button type="button" class="btn-filtrar ${n ? 'on' : ''}" data-accion="filtros-pc" aria-haspopup="dialog" aria-expanded="${app.panelFiltros ? 'true' : 'false'}" aria-label="Filtros${n ? `, ${n} activos` : ''}" title="Filtrar el cuadrante por tipo de turno, persona o marcas">${icono('filtro')}<span class="txt-filtros">Filtros</span>${n ? H`<span class="n-filtros">${n}</span>` : ''}</button>${app.panelFiltros ? H`<div class="pop pop-filtros" role="dialog" aria-label="Filtros del cuadrante">
     ${V.grid ? H`<label for="f-turno">Tipo de turno</label><select id="f-turno" data-accion="filtro-dia" data-k="turno">${opciones(tipos, FL.turno, 'Todos los turnos')}</select>
     <label for="f-persona">Persona</label><select id="f-persona" data-accion="filtro-dia" data-k="persona">${opciones(personas.map((p) => [p.id, p.nombre]), FL.persona, 'Todas las personas')}</select>` : ''}
     ${V.serv ? H`<label for="f-serv">Servicio</label><select id="f-serv" data-accion="filtro-dia" data-k="serv">${opciones((estado.servicios || []).map((x) => [x.id, x.nombre]), FL.serv, 'Todos los servicios')}</select>` : ''}
@@ -8705,6 +8803,7 @@ function htmlResumen(A) {
   for (const a of A.preferencias) { if (a.regla === 'sinMesAnterior') continue; if (!grupos.has(a.regla)) grupos.set(a.regla, []); grupos.get(a.regla).push(a); }
   const nPrefs = [...grupos.values()].reduce((s, l) => s + l.length, 0);
   return H`${generando}${revisar}
+    <p class="peq gris">Resumen del mes: lo que falta o no se cumple, y lo que ya has decidido. Toca un aviso para ver cómo arreglarlo.</p>
     <p>Cobertura: ${cob.cubiertos} de ${cob.necesarios} plazas (${num(cob.porcentaje)} %)${nPlazas ? H`; <b>${faltan(nPlazas)}</b>` : ''}${sinResp.length ? H` · ${plural(sinResp.length, 'servicio')} sin responsable` : ''}${sinArea.length ? H` · ${plural(sinArea.length, 'aviso')} de área sin responsable` : ''}.
       <br><span class="peq"><button type="button" class="enlace peq" data-accion="generar" ${app.generando ? crudo('disabled') : ''}>Rehacer el mes</button> · <button type="button" class="enlace peq" data-accion="otra-version">Probar otra combinación</button></span></p>
     ${sinAnterior && !m.sinHistorial ? H`<div class="nota-gris">${sinDatosPrev && sinDatosPrev < estado.personas.length ? `Faltan los días de la semana anterior de ${plural(sinDatosPrev, 'persona')}` : 'Falta la semana anterior'}: sin ella no se comprueba la primera semana. ${esMovil() ? 'Ponla en «Mes», tocando a cada persona, o:' : 'Ábrela con «‹» junto a «Persona», o:'}<br><button type="button" class="enlace peq" data-accion="semana-patron">copiar en ellos la primera semana de ${nombreMes(mes, false)}</button> · <button type="button" class="enlace peq" data-accion="sin-historial">empezar sin historial</button></div>` : ''}
@@ -8757,7 +8856,7 @@ function htmlCelda(A, pid, f) {
   const avisos = esPrev ? [] : (A.porCelda.get(`${pid}|${f}`) || []);
   const deNombre = esPrev ? [] : (A.porNombre.get(pid) || []).filter((x) => x.fecha && x.fecha <= f && f <= (x.hasta || x.fecha));
   const ops = opcionesCelda(estado, mes, pid, f);
-  ult = { ops, arreglos: {}, cands: [], celda: { pid, f } };
+  ult = { ops, arreglos: {}, cands: [], celda: { pid, f }, otros: [] };
   // R3K-05: un día del mes anterior ya publicado
   const pubAnt = esPrev ? publicacionVigente(estado, mesAnterior(mes)) : null;
   const vPub = pubAnt && pubAnt.copia && pubAnt.copia.asignaciones && pubAnt.copia.asignaciones[pid] ? pubAnt.copia.asignaciones[pid][f] : null;
@@ -8821,12 +8920,50 @@ function htmlCelda(A, pid, f) {
     <p class="rot">¿Qué turno le pones a ${nombre1}?</p>
     <div class="ed-lista ${app.verPorque ? '' : 'corto'}">${principales.map(botonOp)}${libreOp ? botonOp(libreOp) : ''}</div>
     <p class="ed-efecto" aria-hidden="true" hidden></p>
+    ${!a && !esPrev && !au && !fuera(p, f) && !cerradoDia(estado, f) && p.puestos[0] ? (app.otrosDia === `${pid}|${f}` ? htmlOtrosDia(estado, mes, pid, f, p.puestos[0]) : H`<p class="ed-pie"><button type="button" class="enlace" data-accion="otros-dia">¿Otra persona ese día? Ver quién podría</button></p>`) : ''}
     <p class="ed-pie"><button type="button" class="enlace ver-porque" data-accion="ver-porque" aria-expanded="${app.verPorque ? 'true' : 'false'}">${app.verPorque ? 'Ver menos' : 'Ver por qué'}</button></p>
     ${bloqueAvisos.length ? H`<p class="rot">Qué falla en esta celda ahora (y cómo arreglarlo)</p>${bloqueAvisos}` : ''}
     ${otros.length ? H`<details class="ed-otros" ${otrosAbierto ? crudo('open') : ''}><summary>Cambiar de puesto${varios ? ' o de restaurante' : ''} (${otros.length})</summary><div class="ed-lista ${app.verPorque ? '' : 'corto'}">${otros.map(botonOp)}</div></details>` : ''}
     <label class="chk ed-fijar"><input type="checkbox" data-accion="fijar" ${a && a.fijado ? crudo('checked') : ''} ${a ? '' : crudo('disabled')}> Fijar este turno (al rehacer el mes no se toca)</label>
     ${a && t && !esPrev ? H`<div class="botones"><button type="button" class="accion sec" data-accion="liberar-cubrir">No puede venir: ver quién lo cubre</button></div>` : ''}
     <p class="peq"><button type="button" class="enlace" data-accion="mis-turnos" data-pid="${pid}">Sus turnos de ${nombreMes(mes, false)}</button> · <button type="button" class="enlace" data-accion="ir-persona" data-pid="${pid}">Ver la ficha de ${p.nombre}</button> · <button type="button" class="enlace" data-accion="ver-dia" data-f="${f}">Ver el ${fechaCorta(f)} por servicios</button></p></div>`;
+}
+
+const AUS_MOTIVO = { vacaciones: 'está de vacaciones', baja: 'está de baja', permiso: 'tiene un permiso', pedido: 'pidió librar ese día', otro: 'está ausente' };
+/**
+ * Quién más podría trabajar ese día en ese puesto (una celda vacía no dice nada de los demás).
+ * → { si: [{p, op}], no: [{p, motivo}] }: «si» de más a menos conveniente; «no» con el motivo corto.
+ */
+function quienMasPodria(estado, mes, f, puestoId, excluirPid) {
+  const T = turnoPorId(estado);
+  const si = [], no = [];
+  for (const x of estado.personas || []) {
+    if (x.id === excluirPid || !(x.puestos || []).includes(puestoId)) continue;
+    if (x.fin && x.fin < f) continue;
+    if (x.alta && x.alta > f) { no.push({ p: x, motivo: 'todavía no ha empezado' }); continue; }
+    const au = ausenciaDe(estado, x.id, f);
+    if (au) { no.push({ p: x, motivo: AUS_MOTIVO[au.tipo] || 'está ausente' }); continue; }
+    const a = asigEn(estado, x.id, f);
+    if (a) { const t = T.get(a.turnoId); no.push({ p: x, motivo: `ya trabaja ese día${t ? ` (${t.codigo})` : ''}` }); continue; }
+    const ops = opcionesCelda(estado, mes, x.id, f, { soloPuesto: puestoId, sinLibre: true }).filter((o) => o.turno);
+    if (!ops.length) { no.push({ p: x, motivo: 'no tiene turnos para ese puesto' }); continue; }
+    const buenas = ops.filter((o) => !o.ev.nObl);
+    if (buenas.length) si.push({ p: x, op: buenas[0] });
+    else no.push({ p: x, motivo: (ops[0].ev.rompe[0] || 'rompería una regla').replace(/^[^:]+:\s*/, '').replace(/\.$/, '') });
+  }
+  const m = (o) => o.ev.faltasNuevas.length * 100 + o.ev.prefs.length * 10 - o.ev.arregla.length;
+  si.sort((a, b) => m(a.op) - m(b.op) || a.p.nombre.localeCompare(b.p.nombre, 'es'));
+  no.sort((a, b) => a.p.nombre.localeCompare(b.p.nombre, 'es'));
+  return { si, no };
+}
+function htmlOtrosDia(estado, mes, pid, f, puestoId) {
+  const q = (estado.puestos || []).find((x) => x.id === puestoId);
+  const { si, no } = quienMasPodria(estado, mes, f, puestoId, pid);
+  ult.otros = si.map((x) => x.op).map((o, i) => ({ ...o, pid: si[i].p.id, nombre: si[i].p.nombre }));
+  const nota = (o) => (o.ev.arregla.length ? `Arregla: ${o.ev.arregla.join('; ')}` : o.ev.faltasNuevas.length ? `Deja sin cubrir: ${o.ev.faltasNuevas.map((x) => x.texto).join('; ')}` : o.ev.prefs.length ? `Preferencia: ${o.ev.prefs.join('; ')}` : 'No rompe nada');
+  return H`<div class="otros-dia"><p class="rot">Quién más podría trabajar el ${fechaCorta(f)}${q ? ' en ' + q.nombre.toLowerCase() : ''}</p>
+    ${si.length ? H`<ul class="od-lista">${si.map(({ p: x, op }, i) => H`<li><div><b>${x.nombre}</b> <span class="gris">${op.turno.codigo} · ${horario(op.turno)}</span><small>${nota(op)}</small></div><button type="button" class="mini ${op.ev.faltasNuevas.length || op.ev.prefs.length ? '' : 'si'}" data-accion="poner-otro" data-i="${i}">Poner ${op.turno.codigo}</button></li>`)}</ul>` : H`<p class="gris">Nadie más puede ese día sin romper una regla obligatoria.</p>`}
+    ${no.length ? H`<details class="od-no"><summary>No pueden (${no.length})</summary><ul class="od-lista no">${no.map(({ p: x, motivo }) => H`<li><div><b>${x.nombre}</b><small>${motivo}</small></div></li>`)}</ul></details>` : ''}</div>`;
 }
 
 /** Los turnos de una persona en el mes, en una lista y en texto para mandárselos. */
@@ -9275,6 +9412,18 @@ const accionesCuadrante = {
   'ver-prev': () => { app.verPrev = !app.verPrev; pintar(); },
   'panel-mes': () => { app.panelMes = app.sel ? true : !app.panelMes; app.sel = null; pintar(); },
   'mes-modo': (el) => { app.mesModo = el.dataset.modo; pintar(); },
+  'otros-dia': () => { const c = ult.celda; if (!c) return; app.otrosDia = app.otrosDia === `${c.pid}|${c.f}` ? null : `${c.pid}|${c.f}`; const l = document.getElementById('lado'); const top = l ? l.scrollTop : 0; pintar(); const l2 = document.getElementById('lado'); if (l2) l2.scrollTop = top; },
+  'poner-otro': (el) => {
+    if (!puedeActuar()) return;
+    const o = ult.otros[Number(el.dataset.i)], c = ult.celda;
+    if (!o || !c) return;
+    const cambio = { pid: o.pid, f: c.f, valor: o.valor };
+    const texto = textoCambio(app.estado, cambio, asigEn(app.estado, o.pid, c.f));
+    aplicar([cambio], `poner a ${o.nombre}`, `Puesto: ${texto}.`);
+    app.sel = null; app.otrosDia = null;
+    mensaje(`Hecho: ${texto}.`);
+    pintar();
+  },
   'ver-porque': () => { app.verPorque = !app.verPorque; const l = document.getElementById('lado'); const top = l ? l.scrollTop : 0; pintar(); const l2 = document.getElementById('lado'); if (l2) l2.scrollTop = top; },
   'dia-movil': (el) => {
     const f = el.dataset.f;
@@ -9322,7 +9471,15 @@ const accionesCuadrante = {
     pintar();
   },
   'mis-turnos': (el) => seleccionar({ tipo: 'persona', pid: el.dataset.pid }),
-  'reparto-persona': (el) => { app.vista = 'cuadrante'; app.revisar = false; app.verSemana = false; app.vistaExtra = ''; if (esMovil()) { app.verMesMovil = true; app.mesPersona = el.dataset.pid; app.sel = null; pintar(); window.scrollTo(0, 0); } else { seleccionar({ tipo: 'persona', pid: el.dataset.pid }); } },
+  // «Ver sus turnos» desde Reparto: el Cuadrante del mismo mes, filtrado por esa persona (móvil: su mes en calendario)
+  'reparto-persona': (el) => {
+    app.vista = 'cuadrante'; app.revisar = false; app.sel = null; app.panel = null; app.mensaje = null;
+    if (esMovil()) { app.verSemana = false; app.vistaExtra = ''; app.verMesMovil = true; app.mesPersona = el.dataset.pid; pintar(); window.scrollTo(0, 0); return; }
+    if (app.vistaExtra === 'cobertura') app.vistaExtra = '';
+    const FL = filtroDia(); FL.persona = el.dataset.pid;
+    app.panelFiltros = false; app.panelLey = false;
+    pintar(); window.scrollTo(0, 0);
+  },
   'copiar-turnos': async (el) => {
     const A = app.ultimoAnalisis;
     if (!A) return;
@@ -9585,6 +9742,7 @@ Object.defineProperty(__exp, "htmlDia", { enumerable: true, get: () => htmlDia }
 Object.defineProperty(__exp, "htmlDiaMovil", { enumerable: true, get: () => htmlDiaMovil });
 Object.defineProperty(__exp, "htmlFiltrosBarra", { enumerable: true, get: () => htmlFiltrosBarra });
 Object.defineProperty(__exp, "htmlLeyendaBarra", { enumerable: true, get: () => htmlLeyendaBarra });
+Object.defineProperty(__exp, "quienMasPodria", { enumerable: true, get: () => quienMasPodria });
 Object.defineProperty(__exp, "pintarCuadrante", { enumerable: true, get: () => pintarCuadrante });
 Object.defineProperty(__exp, "accionesCuadrante", { enumerable: true, get: () => accionesCuadrante });
 Object.defineProperty(__exp, "teclaRejilla", { enumerable: true, get: () => teclaRejilla });
@@ -9820,13 +9978,13 @@ function evaluar(estado, mes, cambios) {
 }
 
 /** Opciones de una celda: cada turno×puesto que sabe la persona, y libre. */
-function opcionesCelda(estado, mes, pid, f) {
+function opcionesCelda(estado, mes, pid, f, { soloPuesto = null, sinLibre = false } = {}) {
   const p = (estado.personas || []).find((x) => x.id === pid);
   if (!p) return [];
   const asig = asigDe(estado, f.slice(0, 7));
   const actual = asig[pid] && asig[pid][f];
   const ops = [];
-  const puestos = (p.puestos || []).filter((q) => (estado.puestos || []).some((x) => x.id === q));
+  const puestos = (p.puestos || []).filter((q) => (estado.puestos || []).some((x) => x.id === q) && (!soloPuesto || q === soloPuesto));
   const varios = hayVarios(estado);
   const locales = varios ? localesPersona(estado, p) : [null];
   const lActual = actual ? localDe(estado, p, actual) : null;
@@ -9835,7 +9993,7 @@ function opcionesCelda(estado, mes, pid, f) {
     const es = actual && actual.turnoId === t.id && actual.puestoId === q && (!l || lActual === l.id);
     ops.push({ valor, turno: t, puestoId: q, localId: l ? l.id : null, actual: !!es, ev: es ? null : evaluar(estado, mes, [{ pid, f, valor }]) });
   }
-  ops.push({ valor: null, actual: !actual, ev: actual ? evaluar(estado, mes, [{ pid, f, valor: null }]) : null });
+  if (!sinLibre) ops.push({ valor: null, actual: !actual, ev: actual ? evaluar(estado, mes, [{ pid, f, valor: null }]) : null });
   // primero lo que no rompe nada; dentro, lo que arregla más
   const orden = (o) => (o.actual ? -1 : (o.ev.nObl ? 1000 * o.ev.nObl : 0) + o.ev.prefs.length * 10 - o.ev.arregla.length);
   return ops.sort((a, b) => orden(a) - orden(b));
@@ -10838,7 +10996,7 @@ async function calcularReparacion(prop) {
     // PC-12: si la ausencia sigue en meses que ya tienen cuadrante, se dice cuáles y cuántos turnos pisa
     if (prop.personaId && (prop.hasta || '') > ultimo) {
       const otros = Object.entries(e2.meses || {}).filter(([mm]) => mm > mes).map(([mm, x]) => [mm, Object.keys((x.asignaciones && x.asignaciones[prop.personaId]) || {}).filter((f) => f <= prop.hasta).length]).filter(([, n]) => n);
-      if (otros.length) propuesta.notaExtra = `${propuesta.notaExtra ? propuesta.notaExtra + ' ' : ''}Ojo: también pisa ${otros.map(([mm, n]) => `${plural(n, 'turno')} de ${nombreMes(mm)}`).join(' y ')}, que ya tiene${otros.length > 1 ? 'n' : ''} cuadrante: allí saldrán como obligatorias hasta que lo repares (cambia de mes y usa «Reparar» en la obligatoria o en «Ausencias»).`;
+      if (otros.length) propuesta.notaExtra = `${propuesta.notaExtra ? propuesta.notaExtra + ' ' : ''}Ojo: también pisa ${otros.map(([mm, n]) => `${plural(n, 'turno')} de ${nombreMes(mm)}`).join(' y ')}, que ya tiene${otros.length > 1 ? 'n' : ''} cuadrante: allí saldrán como obligatorias hasta que lo repares (cambia de mes y usa «Reparar» en la obligatoria o en «Preparar el mes»).`;
     }
     if (desfijadas) propuesta.notaExtra = `${propuesta.notaExtra ? propuesta.notaExtra + ' ' : ''}Se quitó el fijado de ${plural(desfijadas, 'celda')} afectada${desfijadas === 1 ? '' : 's'}.`;
     paso = 'resultado';
@@ -10989,7 +11147,7 @@ function leerVuelta(d, estado, mes, anio) {
   if (!aus) { errores.ausId = 'Elige la ausencia.'; return null; }
   const h = leerFecha(d.hasta, anio);
   if (!h) errores.hasta = h === '' ? 'Escribe el nuevo último día.' : errorFecha(d.hasta);
-  else if (h < aus.desde) errores.hasta = `No puede ser antes del primer día de la ausencia (${fechaES(aus.desde)}). Si no va a faltar ningún día, bórrala en «Ausencias».`;
+  else if (h < aus.desde) errores.hasta = `No puede ser antes del primer día de la ausencia (${fechaES(aus.desde)}). Si no va a faltar ningún día, bórrala en «Preparar el mes».`;
   else if (h === aus.hasta && !aus.abierta) errores.hasta = 'Es el mismo último día que ya tiene.';
   else if (Math.round((Date.parse(h) - Date.parse(aus.desde)) / 86400000) + 1 > 366) errores.hasta = 'Como mucho un año seguido por ausencia.';
   if (hayErrores()) return null;
@@ -12205,46 +12363,59 @@ function htmlLocal() {
   const varios = hayVarios(estado);
   const fechasCierre = L.diasCierre.filter((c) => typeof c === 'string').sort();
   const { turnoCeldas } = usos(estado);
-  const principal = H`<div class="pagina">
+  const principal = H`<div class="pagina pagina-local">
     <h2>El local</h2>
-    <form id="form-local" novalidate class="fila2" style="max-width:720px;align-items:start">
+    <form id="form-local" novalidate class="fila-local">
       ${campo({ nombre: 'nombre', etiqueta: 'Nombre del restaurante', valor: P && P.tipo === 'local' ? P.datos.nombre : L.nombre, error: P && P.tipo === 'local' ? P.errores.nombre : '', extra: 'maxlength="80"' })}
       <div class="campo"><label for="conv">Convenio</label><select id="conv" name="convenio">${opcionesConvenio(L.convenio, (n) => n.replace(/\b[IVXL]+ Convenio (de )?/, '').replace(/Convenio (de )?/, ''))}</select>${AYUDA_CONVENIO}${htmlAvisoSinConvenio(L.convenio === 'ninguno')}</div>
-      <div class="botones" style="margin:0 0 12px"><button type="submit" class="accion sec">Guardar nombre y convenio</button></div>
+      <div class="botones"><button type="submit" class="accion sec">Guardar nombre y convenio</button></div>
     </form>
-    <h2>Restaurantes <small>${varios ? estado.locales.length : 1}</small></h2>
-    ${varios ? H`<p class="intro">Comparten la plantilla. Cada celda del cuadrante dice en cuál trabaja la persona; en la ficha de cada persona se elige dónde está normalmente y a cuáles puede ir.</p>
-      <table class="lista"><thead><tr><th>Restaurante</th><th>Letra</th><th>Cierra</th><th class="num">Personas (principal)</th></tr></thead><tbody>
-      ${estado.locales.map((l) => H`<tr class="fila ${P && P.tipo === 'restaurante' && P.id === l.id ? 'sel' : ''}" data-accion="editar-restaurante" data-id="${l.id}" tabindex="0"><td><b>${l.nombre}</b></td><td>${letraLocal(estado, l.id)}</td><td>${(l.diasCierre || []).filter((c) => typeof c === 'number').sort().map((c) => DIA_CORTO[c]).join(', ') || 'nunca'}</td><td class="num">${estado.personas.filter((p) => p.localPrincipal === l.id).length}</td></tr>`)}
-      </tbody></table>` : H`<p class="intro">Un solo restaurante. Si compartes personal con otro (los camareros van de uno a otro), añádelo: el cuadrante dirá en cuál trabaja cada uno.</p>`}
-    <p><button type="button" class="enlace" data-accion="nuevo-restaurante">+ Añadir ${varios ? 'otro' : 'un segundo'} restaurante</button></p>
-    <h2>Días de cierre</h2>
-    ${varios ? H`<p class="peq gris">Cada restaurante tiene sus días de cierre (tócalo en la lista de arriba). Aquí, las fechas sueltas en que cierran todos:</p>` : H`<div class="marcas" role="group" aria-label="Días de la semana en que cierra">${DIAS.map(([v, t]) => H`<label><input type="checkbox" data-accion="cierre-dia" value="${v}" ${L.diasCierre.includes(Number(v)) ? crudo('checked') : ''}> ${t}</label>`)}</div>
-    <p class="peq gris">Cierra cada semana esos días. Para un día suelto, añade la fecha:</p>`}
-    ${htmlListaFechas('cierre', fechasCierre, 'Cierra el')}
-    <h2>Festivos</h2>
-    <p class="peq gris">Se cuentan aparte en el reparto justo (quién trabaja festivos) y se marcan con F en la rejilla.</p>
-    ${htmlListaFechas('festivo', [...L.festivos].sort(), 'Festivo el')}
-    ${COMO_ENCAJA}
-    <h2>Puestos <small>${estado.puestos.length}</small></h2>
-    <p class="peq gris">La columna «Personas del equipo» cuenta a quién tienes en ese puesto, no cuánta gente hace falta: eso se escribe en <button type="button" class="enlace" data-accion="ir" data-vista="necesidades">Necesidades</button>.</p>
-    <table class="lista"><thead><tr><th>Puesto</th><th>Letra</th><th class="num">Personas del equipo</th><th>Formación</th></tr></thead><tbody>
-      ${estado.puestos.map((q) => {
-        const quien = estado.personas.filter((p) => p.puestos.includes(q.id) && !(p.fin && p.fin < hoy()));
-        return H`<tr class="fila ${P && P.tipo === 'puesto' && P.id === q.id ? 'sel' : ''}" data-accion="editar-puesto" data-id="${q.id}" tabindex="0"><td><b>${q.nombre}</b></td><td>${q.abrev}</td><td class="num">${quien.length}</td><td class="peq">${q.formacion ? H`exige formación · formados: ${quien.map((p) => p.nombre).join(', ') || H`<span class="rom">nadie</span>`}` : ''}</td></tr>`;
-      })}
-    </tbody></table>
-    <p><button type="button" class="enlace" data-accion="nuevo-puesto">+ Añadir puesto</button></p>
-    <h2>Servicios <small>${estado.servicios.length}</small></h2>
-    <table class="lista"><thead><tr><th>Servicio</th><th>Horas</th><th>Lo cubren</th></tr></thead><tbody>
-      ${estado.servicios.map((s) => H`<tr class="fila ${P && P.tipo === 'servicio' && P.id === s.id ? 'sel' : ''}" data-accion="editar-servicio" data-id="${s.id}" tabindex="0"><td><b>${s.nombre}</b></td><td>${s.inicio}–${s.fin}</td><td>${estado.turnos.filter((t) => t.cubre.includes(s.id)).map((t) => t.codigo).join(', ') || H`<span class="rom">ningún turno</span>`}</td></tr>`)}
-    </tbody></table>
-    <p><button type="button" class="enlace" data-accion="nuevo-servicio">+ Añadir servicio</button></p>
-    <h2>Tipos de turno <small>${estado.turnos.length}</small></h2>
-    <table class="lista"><thead><tr><th>Código</th><th>Nombre</th><th>Horario</th><th>Cubre</th><th>Horas</th><th class="num">Celdas</th></tr></thead><tbody>
-      ${estado.turnos.map((t) => H`<tr class="fila ${P && P.tipo === 'turno' && P.id === t.id ? 'sel' : ''}" data-accion="editar-turno" data-id="${t.id}" tabindex="0"><td><b>${t.codigo}</b></td><td>${t.nombre}</td><td>${horario(t)}</td><td>${t.cubre.map((c) => (estado.servicios.find((s) => s.id === c) || { nombre: '?' }).nombre).join(', ')}</td><td class="peq">${resumenTurno(estado, t)}</td><td class="num">${turnoCeldas.get(t.id) || 0}</td></tr>`)}
-    </tbody></table>
-    <p><button type="button" class="enlace" data-accion="nuevo-turno">+ Añadir tipo de turno</button></p>
+    <div class="local-grid">
+    <section class="card-l ancha" aria-label="Restaurantes">
+      <h2>Restaurantes <small>${varios ? estado.locales.length : 1}</small></h2>
+      ${varios ? H`<p class="intro">Comparten la plantilla. Cada celda del cuadrante dice en cuál trabaja la persona; en la ficha de cada persona se elige dónde está normalmente y a cuáles puede ir.</p>
+        <table class="lista"><thead><tr><th>Restaurante</th><th>Letra</th><th>Cierra</th><th class="num">Personas (principal)</th></tr></thead><tbody>
+        ${estado.locales.map((l) => H`<tr class="fila ${P && P.tipo === 'restaurante' && P.id === l.id ? 'sel' : ''}" data-accion="editar-restaurante" data-id="${l.id}" tabindex="0"><td><b>${l.nombre}</b></td><td>${letraLocal(estado, l.id)}</td><td>${(l.diasCierre || []).filter((c) => typeof c === 'number').sort().map((c) => DIA_CORTO[c]).join(', ') || 'nunca'}</td><td class="num">${estado.personas.filter((p) => p.localPrincipal === l.id).length}</td></tr>`)}
+        </tbody></table>
+        <p class="mas"><button type="button" class="enlace" data-accion="nuevo-restaurante">+ Añadir otro restaurante</button></p>` : H`<p class="una-linea">Un solo restaurante. Si compartes personal con otro (los camareros van de uno a otro), añádelo: el cuadrante dirá en cuál trabaja cada uno. <button type="button" class="enlace" data-accion="nuevo-restaurante">+ Añadir un segundo restaurante</button></p>`}
+    </section>
+    <section class="card-l" aria-label="Días de cierre">
+      <h2>Días de cierre</h2>
+      ${varios ? H`<p class="peq gris">Cada restaurante tiene sus días de cierre (tócalo en la lista de arriba). Aquí, las fechas sueltas en que cierran todos:</p>` : H`<div class="marcas" role="group" aria-label="Días de la semana en que cierra">${DIAS.map(([v, t]) => H`<label><input type="checkbox" data-accion="cierre-dia" value="${v}" ${L.diasCierre.includes(Number(v)) ? crudo('checked') : ''}> ${t}</label>`)}</div>
+      <p class="peq gris">Cierra cada semana esos días. Para un día suelto, añade la fecha:</p>`}
+      ${htmlListaFechas('cierre', fechasCierre, 'Cierra el')}
+    </section>
+    <section class="card-l" aria-label="Festivos">
+      <h2>Festivos</h2>
+      <p class="peq gris">Se cuentan aparte en el reparto (quién trabaja festivos) y se marcan con F.</p>
+      ${htmlListaFechas('festivo', [...L.festivos].sort(), 'Festivo el')}
+    </section>
+    <div class="ancha">${COMO_ENCAJA}</div>
+    <section class="card-l" aria-label="Puestos">
+      <h2>Puestos <small>${estado.puestos.length}</small></h2>
+      <table class="lista"><thead><tr><th>Puesto</th><th>Letra</th><th class="num" title="A quién tienes en ese puesto, no cuánta gente hace falta (eso va en Necesidades)">Personas</th><th>Formación</th></tr></thead><tbody>
+        ${estado.puestos.map((q) => {
+          const quien = estado.personas.filter((p) => p.puestos.includes(q.id) && !(p.fin && p.fin < hoy()));
+          return H`<tr class="fila ${P && P.tipo === 'puesto' && P.id === q.id ? 'sel' : ''}" data-accion="editar-puesto" data-id="${q.id}" tabindex="0"><td><b>${q.nombre}</b></td><td>${q.abrev}</td><td class="num">${quien.length}</td><td class="peq">${q.formacion ? H`exige formación · formados: ${quien.map((p) => p.nombre).join(', ') || H`<span class="rom">nadie</span>`}` : ''}</td></tr>`;
+        })}
+      </tbody></table>
+      <p class="mas"><button type="button" class="enlace" data-accion="nuevo-puesto">+ Añadir puesto</button> · <button type="button" class="enlace" data-accion="ir" data-vista="necesidades" title="Aquí solo se ve a quién tienes en cada puesto; cuánta gente hace falta se escribe en Necesidades">Cuánta gente hace falta: Necesidades</button></p>
+    </section>
+    <section class="card-l" aria-label="Servicios">
+      <h2>Servicios <small>${estado.servicios.length}</small></h2>
+      <table class="lista"><thead><tr><th>Servicio</th><th>Horas</th><th>Lo cubren</th></tr></thead><tbody>
+        ${estado.servicios.map((s) => H`<tr class="fila ${P && P.tipo === 'servicio' && P.id === s.id ? 'sel' : ''}" data-accion="editar-servicio" data-id="${s.id}" tabindex="0"><td><b>${s.nombre}</b></td><td>${s.inicio}–${s.fin}</td><td>${estado.turnos.filter((t) => t.cubre.includes(s.id)).map((t) => t.codigo).join(', ') || H`<span class="rom">ningún turno</span>`}</td></tr>`)}
+      </tbody></table>
+      <p class="mas"><button type="button" class="enlace" data-accion="nuevo-servicio">+ Añadir servicio</button></p>
+    </section>
+    <section class="card-l ancha" aria-label="Tipos de turno">
+      <h2>Tipos de turno <small>${estado.turnos.length}</small></h2>
+      <table class="lista"><thead><tr><th>Código</th><th>Nombre</th><th>Horario</th><th>Cubre</th><th>Horas</th><th class="num">Celdas</th></tr></thead><tbody>
+        ${estado.turnos.map((t) => H`<tr class="fila ${P && P.tipo === 'turno' && P.id === t.id ? 'sel' : ''}" data-accion="editar-turno" data-id="${t.id}" tabindex="0"><td><b>${t.codigo}</b></td><td>${t.nombre}</td><td>${horario(t)}</td><td>${t.cubre.map((c) => (estado.servicios.find((s) => s.id === c) || { nombre: '?' }).nombre).join(', ')}</td><td class="peq">${resumenTurno(estado, t)}</td><td class="num">${turnoCeldas.get(t.id) || 0}</td></tr>`)}
+      </tbody></table>
+      <p class="mas"><button type="button" class="enlace" data-accion="nuevo-turno">+ Añadir tipo de turno</button></p>
+    </section>
+    </div>
   </div>`;
   const lado = P && ['puesto', 'servicio', 'turno', 'restaurante'].includes(P.tipo) ? htmlForm() : H`<h2>Cómo se usa</h2><p class="gris">Toca un puesto, un servicio o un turno para cambiarlo. Lo que está en uso no se puede borrar: primero hay que quitarlo de donde se usa (te dice dónde).</p>`;
   return { principal, lado };
@@ -12253,8 +12424,8 @@ function htmlLocal() {
 function htmlListaFechas(tipo, fechas, prefijo) {
   const P = app.panel;
   const err = P && P.tipo === 'fecha-' + tipo ? P.error : '';
-  return H`<ul class="peq" style="list-style:none;padding:0;margin:0 0 8px">${fechas.length ? fechas.map((f) => H`<li>${prefijo} ${fechaES(f)} · <button type="button" class="enlace" data-accion="quitar-fecha" data-tipo="${tipo}" data-f="${f}">quitar</button></li>`) : H`<li class="gris">Ninguna fecha.</li>`}</ul>
-    <form class="botones" data-form="fecha" data-tipo="${tipo}" novalidate style="margin-top:0"><input type="text" name="fecha" placeholder="dd/mm/aaaa" aria-label="${prefijo}: fecha" style="width:140px" class="${err ? 'con-error' : ''}"><button type="submit" class="accion sec">Añadir</button>${err ? H`<span class="peq rom">${err}</span>` : ''}</form>`;
+  return H`<div class="fechas-bloque"><ul class="peq fechas-l">${fechas.length ? fechas.map((f) => H`<li>${prefijo} ${fechaES(f)} · <button type="button" class="enlace" data-accion="quitar-fecha" data-tipo="${tipo}" data-f="${f}">quitar</button></li>`) : H`<li class="gris">Ninguna fecha.</li>`}</ul>
+    <form class="botones" data-form="fecha" data-tipo="${tipo}" novalidate><input type="text" name="fecha" placeholder="dd/mm/aaaa" aria-label="${prefijo}: fecha" class="${err ? 'con-error' : ''}"><button type="submit" class="accion sec">Añadir</button>${err ? H`<span class="peq rom">${err}</span>` : ''}</form></div>`;
 }
 
 // ---------------------------------------------------------------- envíos
@@ -12563,7 +12734,7 @@ function htmlEfectiva(estado, lid) {
   const nec = semana.map((f) => necesidadesDelDia(estado, f, varios ? lid : undefined) || {});
   const abierto = (n) => Object.values(n).some((q) => q && Object.values(q).some((x) => Number(x) > 0));
   return H`<h2>Resultado de la semana del ${fechaES(lunes)}${varios ? ' en ' + nombreLocal(estado, lid) : ''} <small>solo lectura</small></h2>
-    <p class="intro">Semana normal, temporadas y fechas concretas combinadas: es lo que usa el generador. Debajo de cada día, qué capa manda. <button type="button" class="enlace" data-accion="sem-efectiva" data-d="-1">‹ semana anterior</button> · <button type="button" class="enlace" data-accion="sem-efectiva" data-d="1">semana siguiente ›</button></p>
+    <p class="intro">Es lo que sale de juntar la semana normal, las temporadas y las fechas concretas de más arriba, y lo que usa el generador. Debajo de cada día se ve qué manda. <button type="button" class="enlace" data-accion="sem-efectiva" data-d="-1">‹ semana anterior</button> · <button type="button" class="enlace" data-accion="sem-efectiva" data-d="1">semana siguiente ›</button></p>
     <div style="overflow-x:auto"><table class="nec efectiva"><thead><tr><th class="pu"></th>${semana.map((f) => H`<th>${DIA_CORTO[diaSemana(f) || 7]} ${Number(f.slice(8))}<br><span class="peq gris" style="font-weight:400">${abierto(nec[semana.indexOf(f)]) ? capaDelDia(estado, f, lid) : 'cerrado'}</span></th>`)}</tr></thead><tbody>
     ${estado.servicios.map((s) => estado.puestos.map((q) => H`<tr><th class="pu" scope="row">${s.nombre} · ${q.nombre.toLowerCase()}</th>${nec.map((n) => { const v = n[s.id] && n[s.id][q.id]; return H`<td class="${abierto(n) ? '' : 'cerr'}">${v || (abierto(n) ? '0' : '')}</td>`; })}</tr>`))}
     </tbody></table></div>`;
@@ -12587,7 +12758,6 @@ function htmlNecesidades() {
       ${!propia ? H`<p class="aviso p">${nombreLocal(estado, lid)} usa la tabla común (la misma para todos los restaurantes sin tabla propia). Si cambias una casilla, pasa a tener la suya, copiada de la común.</p>` : ''}` : ''}
     <div aria-live="polite">${listaErr.length ? H`<div class="aviso">${listaErr.map((e) => H`<div>${e.frase}</div>`)}<div class="peq">Esas casillas no se han guardado.</div></div>` : ''}</div>
     ${estado.servicios.length && estado.puestos.length ? estado.servicios.map((s) => H`<div style="margin:12px 0;overflow-x:auto">${tablaSemana(estado, s, semana, lid, { cierre: (d) => cierraSemana(estado, lid, d) })}</div>`) : H`<p class="gris">Primero crea los puestos y los servicios en «Local».</p>`}
-    ${htmlEfectiva(estado, lid)}
     <h2>Temporadas <small>${temporadas.length}</small></h2>
     <p class="intro">Entre dos fechas se usa otra semana (por ejemplo, en temporada alta abre los lunes o hace falta más gente). Puede valer para un restaurante o para todos. Un día que la temporada no defina sigue la semana normal.</p>
     ${temporadas.length ? H`<table class="lista"><thead><tr><th>Temporada</th><th>Desde</th><th>Hasta</th>${varios ? H`<th>Restaurante</th>` : ''}<th>Días que define</th></tr></thead><tbody>
@@ -12602,6 +12772,7 @@ function htmlNecesidades() {
         return H`<tr class="fila ${P && P.tipo === 'fecha-nec' && P.f === f && (P.lid || '') === l ? 'sel' : ''}" data-accion="editar-fecha-nec" data-f="${f}" data-lid="${l}" tabindex="0"><td><b>${fechaLarga(f)}</b> <span class="gris">${f.slice(0, 4)}</span></td>${varios ? H`<td>${l ? nombreLocal(estado, l) : 'todos'}</td>` : ''}<td>${v.nota || ''}</td><td class="peq">${partes.join(' · ')}</td></tr>`;
       })}</tbody></table>` : H`<p class="gris">Ninguna.</p>`}
     <p><button type="button" class="enlace" data-accion="nueva-fecha-nec">+ Añadir una fecha</button> <span class="peq gris">(también desde el <button type="button" class="enlace" data-accion="ir" data-vista="cuadrante">Cuadrante</button>: «Imprevistos» → evento)</span></p>
+    ${htmlEfectiva(estado, lid)}
   </div>`;
   const lado = P && P.tipo === 'fecha-nec' ? htmlFormFecha() : H`<h2>Consejo</h2><p class="gris">Si un día pides más gente de la que hay, el cuadrante lo marcará como falta y te dirá por qué nadie puede cubrirla.</p>`;
   return { principal, lado };
@@ -13032,7 +13203,7 @@ function htmlReglasAMedida(estado) {
     <p class="rot">Para todo el equipo</p><div class="ej-lista">${tiposVisibles.filter((t) => t.ambito === 'equipo').map(boton)}</div>
     ${formularioRegla(estado)}
     ${aplicadas.length ? H`<p class="rot">Reglas ya aplicadas a personas (${aplicadas.length})</p><ul class="peq" style="list-style:none;padding:0;margin:0 0 12px">${aplicadas.map((x) => H`<li style="min-height:26px"><span class="gris">${x.dura ? 'obligatoria' : 'preferencia'}</span> · ${x.html}</li>`)}</ul>` : ''}
-    <p class="peq gris">Los valores generales (descanso, días seguidos, partidos…) se ven y se cambian también en «Reglas del convenio» y «Preferencias de reparto». Las ausencias y los días pedidos están en «Ausencias».</p>
+    <p class="peq gris">Los valores generales (descanso, días seguidos, partidos…) se ven y se cambian también en «Reglas del convenio» y «Preferencias de reparto». Las ausencias y los días pedidos están en «Preparar el mes».</p>
     <h3>Qué puedes pedir y qué no</h3>
     <div class="que-pedir">
       <div class="si"><p class="rot" style="margin-top:0">Se aplica ya (elígelo arriba)</p><ul class="peq">
@@ -13378,7 +13549,6 @@ const { abrirAlgo, calcularReparacion } = __req("app/algo.js");
 const { avatar } = __req("app/pintura.js");
 const { icono } = __req("app/movil.js");
 const { MESES } = __req("app/util.js");
-const { diasDelMes } = __req("motor/tiempo.js");
 
 const TIPOS = [['vacaciones', 'Vacaciones'], ['baja', 'Baja médica'], ['permiso', 'Permiso o falta'], ['pedido', 'Día pedido libre'], ['otro', 'Otros']];
 /** ¿Cuenta como obligatoria? (vacaciones, baja, permiso y el día pedido concedido) */
@@ -13435,25 +13605,6 @@ function filasAusencias(lista, estado) {
     })}</tbody></table>`;
 }
 
-function htmlAusencias() {
-  const { estado, mes } = app;
-  const P = app.panel;
-  const lista = [...estado.ausencias].sort((a, b) => (a.desde < b.desde ? -1 : 1));
-  const ini = mes + '-01', fin = diasDelMes(mes).slice(-1)[0];
-  const delMes = lista.filter((a) => a.desde <= fin && a.hasta >= ini);
-  const otras = lista.filter((a) => !delMes.includes(a));
-  const principal = H`<div class="pagina">
-    <h2>Ausencias y peticiones</h2>
-    <div class="botones"><button type="button" class="accion" data-accion="nueva-ausencia" ${estado.personas.length ? '' : 'disabled'}>Añadir ausencia</button></div>
-    <h2>En ${nombreMes(mes)} <small>${delMes.length}</small></h2>
-    ${delMes.length ? filasAusencias(delMes, estado) : H`<p class="gris">Ninguna.</p>`}
-    <h2>Otros meses <small>${otras.length}</small></h2>
-    ${otras.length ? filasAusencias(otras, estado) : H`<p class="gris">Ninguna.</p>`}
-  </div>`;
-  const lado = P && P.tipo === 'ausencia' ? htmlFormAusencia() : H`<h2>Privacidad</h2><p class="gris">El tipo y la nota solo se ven aquí. En la impresión, el CSV y los mensajes por persona, toda ausencia sale como «ausente», sin el motivo (una baja es un dato de salud).</p>`;
-  return { principal, lado };
-}
-
 async function enviarAusencia(form) {
   if (!puedeActuar()) return;
   const { estado, mes } = app;
@@ -13506,7 +13657,7 @@ function repararAusencia(a) {
   const otros = [...new Set(enc.map((x) => x.slice(0, 7)))].filter((m) => m !== mesA);
   app.mes = mesA;
   abrirAlgo({ paso: 'resultado' });
-  if (otros.length) mensaje(`Se repara primero ${nombreMes(mesA)}. También tiene turnos en ${otros.map((m) => nombreMes(m)).join(' y ')}: cuando acabes, cambia de mes y repáralo desde «Ausencias».`, true);
+  if (otros.length) mensaje(`Se repara primero ${nombreMes(mesA)}. También tiene turnos en ${otros.map((m) => nombreMes(m)).join(' y ')}: cuando acabes, cambia de mes y repáralo desde «Preparar el mes».`, true);
   calcularReparacion({ titulo: `${p ? p.nombre : 'Ausencia'}: ${nombreTipo(a.tipo).toLowerCase()} ${a.desde === a.hasta ? `el ${fechaES(a.desde)}` : `del ${fechaES(a.desde)} al ${a.abierta ? 'sin fecha de fin' : fechaES(a.hasta)}`}`, desde: enc[0], personaId: a.personaId, hasta: a.hasta, modificar: null, decision: `Ausencia de ${p ? p.nombre : ''} reparada.` });
 }
 const accionesAusencias = {
@@ -13533,7 +13684,6 @@ Object.defineProperty(__exp, "obligatoria", { enumerable: true, get: () => oblig
 Object.defineProperty(__exp, "turnosEnAusencia", { enumerable: true, get: () => turnosEnAusencia });
 Object.defineProperty(__exp, "htmlFormAusencia", { enumerable: true, get: () => htmlFormAusencia });
 Object.defineProperty(__exp, "filasAusencias", { enumerable: true, get: () => filasAusencias });
-Object.defineProperty(__exp, "htmlAusencias", { enumerable: true, get: () => htmlAusencias });
 Object.defineProperty(__exp, "enviarAusencia", { enumerable: true, get: () => enviarAusencia });
 Object.defineProperty(__exp, "repararAusencia", { enumerable: true, get: () => repararAusencia });
 Object.defineProperty(__exp, "accionesAusencias", { enumerable: true, get: () => accionesAusencias });
@@ -13631,7 +13781,7 @@ const { publicacionVigente, diferencias } = __req("motor/resumen.js");
 const { verificarMes } = __req("motor/verificar.js");
 const { normalizarEstado } = __req("app/almacen.js");
 const { csvLargo, icsCalendario, COLUMNAS_CSV_LARGO, tramosDelMes, campoCSV } = __req("util/exportar.js");
-const { anadirSolicitud } = __req("app/feedback.js");
+const { anadirSolicitud, abrirFeedback } = __req("app/feedback.js");
 const { icono } = __req("app/movil.js");
 const { enviosDe } = __req("util/contacto.js");
 const { accionesEquipo } = __req("app/equipo.js");
@@ -13729,8 +13879,7 @@ function textoPersona(estado, mes, pid) {
 let personaElegida = null;
 let personaIcs = null;
 let herrOk = '';
-/** Ejemplos habituales, SOLO como ayuda para escribir: no se afirma que Partida sea compatible con ninguna. */
-const GRUPOS_HERRAMIENTAS = [['Gestoría y nóminas', ['Excel de la gestoría', 'A3', 'Sage', 'Holded']], ['Turnos y fichaje', ['Sesame', 'Factorial', 'Skello', 'Kenjo', 'Bizneo', 'Turnozo']], ['Calendario', ['Google Calendar', 'Outlook']]];
+let herrErr = '';
 const slug = (t) => clave(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function htmlSalidas() {
@@ -13797,13 +13946,12 @@ function htmlCompartir({ estado, mes, hay, ps, texto }) {
     </section>
     <section class="tarjeta herramienta" aria-labelledby="sal-herr-t">
       <h2 id="sal-herr-t">¿Usas otro programa?</h2>
-      <p>Dinos cuál y lo tendremos en cuenta para próximas versiones.</p>
-      ${herrOk ? H`<p class="nota-ok" role="status"><b>Apuntado.</b> ${herrOk} <button type="button" class="enlace" data-accion="feedback-abrir">Enviar comentarios</button></p>` : ''}
-      <div class="campo"><label for="sal-herr">Programa que usas</label><input type="text" id="sal-herr" maxlength="150" autocomplete="off" placeholder="El Excel de mi gestoría"></div>
-      <div class="herr-grupos">${GRUPOS_HERRAMIENTAS.map(([g, xs]) => H`<div class="herr-grupo"><span class="herr-g">${g}</span><div class="ej-herr">${xs.map((x) => H`<button type="button" class="chip-herr" data-accion="herr-ejemplo" data-texto="${x}">${x}</button>`)}</div></div>`)}</div>
-      <p class="peq gris">Son ejemplos: no quiere decir que Partida ya funcione con ellos.</p>
+      <p>Si quieres sacar los turnos hacia otro programa, dinos cuál. Cuantas más personas pidan el mismo, antes lo prepararemos.</p>
+      ${herrErr ? H`<p class="error" role="alert">${herrErr}</p>` : ''}
+      ${herrOk ? H`<p class="nota-ok" role="status"><b>Pedido anotado.</b> ${herrOk}</p>` : ''}
+      <div class="campo"><label for="sal-herr">Programa(s) que usas</label><input type="text" id="sal-herr" maxlength="150" autocomplete="off" placeholder="Por ejemplo, el Excel de mi gestoría"></div>
       <div class="campo"><label for="sal-herr-nota">Qué necesitas sacar (opcional)</label><textarea id="sal-herr-nota" rows="2" maxlength="400"></textarea></div>
-      <button type="button" class="accion sec" data-accion="herr-guardar">Apuntarlo</button>
+      <button type="button" class="accion sec" data-accion="herr-guardar">Pedid que Partida exporte a este programa</button>
     </section>
     <p class="peq gris motivos">${icono('ok')}Los motivos de las ausencias no se envían.</p>
   </div>`;
@@ -13871,19 +14019,15 @@ const accionesSalidas = {
     mensaje(ok ? 'Calendario de todo el equipo descargado (.ics). Lleva los nombres de todos.' : 'Este navegador no deja descargar aquí.', !ok);
     pintar();
   },
-  'herr-ejemplo': (el) => {
-    const i = document.getElementById('sal-herr'); if (!i) return;
-    const t = el.dataset.texto;
-    if (!i.value.toLowerCase().includes(t.toLowerCase())) i.value = (i.value.trim() ? i.value.trim().replace(/[,;]$/, '') + ', ' : '') + t;
-    if (!esMovil()) i.focus();
-  },
   'herr-guardar': () => {
     const i = document.getElementById('sal-herr'), n = document.getElementById('sal-herr-nota');
     const que = i ? i.value.trim() : '';
-    if (!que) { mensaje('Escribe primero qué herramienta usas (o toca uno de los ejemplos).', true); pintar(); const x = document.getElementById('sal-herr'); if (x) x.focus(); return; }
-    const id = anadirSolicitud('herramienta', 'Uso: ' + que, { ejemplo: n ? n.value.trim() : '' });
-    herrOk = id ? `«${que}» queda en tus comentarios. Cuando quieras mandarlo, abre «Enviar comentarios».` : '';
+    if (!que) { herrErr = 'Escribe primero el nombre del programa que usas.'; herrOk = ''; pintar(); const x = document.getElementById('sal-herr'); if (x) x.focus(); return; }
+    const id = anadirSolicitud('herramienta', que, { ejemplo: n ? n.value.trim() : '' });
+    herrErr = '';
+    herrOk = id ? `Para que nos llegue, pulsa «Enviar» en la ventana de comentarios. Cuantas más personas pidan el mismo programa, antes lo prepararemos.` : '';
     pintar();
+    if (id) abrirFeedback();
   },
   'elegir-persona': (el) => { personaElegida = el.value; pintar(); },
   'copiar-persona': async () => {
@@ -14772,7 +14916,7 @@ const pie = () => H`<p class="error rom peq" id="fb-error" role="alert" ${est.er
 
 function htmlComentarios() {
   const items = solicitudesApuntadas();
-  const rotulo = (s) => ({ mejora: 'Mejora', herramienta: 'Herramienta' }[s.tipo] || 'Regla');
+  const rotulo = (s) => ({ mejora: 'Mejora', herramienta: 'Programa que pide' }[s.tipo] || 'Regla');
   return H`<h3 id="fb-titulo">Enviar comentarios</h3>
     <p class="peq">Cuéntanos qué te falta o qué falla. Es lo que más nos ayuda a mejorar Partida.</p>
     <div class="campo"><label for="fb-mensaje">¿Qué te falta o qué falla?</label><textarea id="fb-mensaje" rows="4" maxlength="2000" placeholder="Por ejemplo: no encuentro cómo cambiar el horario de un turno">${est.mensaje}</textarea></div>
@@ -15745,11 +15889,20 @@ const { diasDelMes } = __req("motor/tiempo.js");
 const { htmlFormAusencia, filasAusencias } = __req("app/ausencias.js");
 const { H, crudo, nombreMes, fechaES, fechaLarga, plural, num, cap, esMovil } = __req("app/util.js");
 
+const PESTANAS_PREP = [['ausencias', 'Ausencias'], ['resto', 'Resto del mes']];
+let pestanaPrep = 'ausencias'; // se recuerda mientras dure la sesión
+/** «Ausencias» ya no es una pantalla aparte: vive en «Preparar el mes». Devuelve la pantalla a la que ir. */
+function destinoVista(v) {
+  if (v === 'ausencias') { pestanaPrep = 'ausencias'; return 'preparar'; }
+  return v;
+}
 function htmlPreparar() {
   const { estado, mes } = app;
   const P = app.panel;
   const ini = mes + '-01', fin = diasDelMes(mes).slice(-1)[0];
-  const aus = estado.ausencias.filter((a) => a.desde <= fin && a.hasta >= ini).sort((a, b) => (a.desde < b.desde ? -1 : 1));
+  const todas = [...estado.ausencias].sort((a, b) => (a.desde < b.desde ? -1 : 1));
+  const aus = todas.filter((a) => a.desde <= fin && a.hasta >= ini);
+  const otras = todas.filter((a) => !aus.includes(a));
   const vac = aus.filter((a) => a.tipo !== 'pedido'), ped = aus.filter((a) => a.tipo === 'pedido');
   const extras = estado.personas.filter((p) => p.contrato === 'extra' && !(p.fin && p.fin < ini));
   const eventos = Object.keys(estado.necesidades.fechas).filter((f) => f >= ini && f <= fin).sort();
@@ -15759,21 +15912,20 @@ function htmlPreparar() {
   const altas = estado.personas.filter((p) => (p.alta && p.alta >= ini && p.alta <= fin) || (p.fin && p.fin >= ini && p.fin <= fin));
   const m = estado.meses[mes];
   const hay = !!(m && Object.values(m.asignaciones || {}).some((x) => Object.keys(x).length));
-  const principal = H`<div class="pagina">
-    <h2>Preparar ${nombreMes(mes)}</h2>
-    <p class="intro">Aquí va solo lo que cambia este mes. El equipo, el local y las reglas se quedan como estaban. Cuando esté, genera.</p>
-    <h2>Vacaciones, bajas y permisos <small>${vac.length}</small></h2>
-    ${esMovil() ? H`<p>${plural(vac.length, 'ausencia')} este mes. <button type="button" class="enlace" data-accion="ir" data-vista="ausencias">Ver y cambiar en Ausencias</button></p>` : vac.length ? filasAusencias(vac, estado) : H`<p class="gris">Nadie este mes.</p>`}
-    <p><button type="button" class="enlace" data-accion="nueva-ausencia" data-tipo="vacaciones">+ Añadir vacaciones, baja o permiso</button></p>
-    <h2>Días pedidos libres <small>${ped.length}</small></h2>
-    ${esMovil() ? H`<p>${plural(ped.length, 'día pedido', 'días pedidos')} este mes (están en «Ausencias»).</p>` : ped.length ? filasAusencias(ped, estado) : H`<p class="gris">Ninguno.</p>`}
-    <p><button type="button" class="enlace" data-accion="nueva-ausencia" data-tipo="pedido">+ Añadir un día pedido</button> <span class="peq gris">Si está concedido, no se le pone turno ese día (como unas vacaciones de un día). Lo mismo que en «Ausencias» y en «Imprevistos».</span></p>
-    <h2>Extras <small>${extras.length}</small></h2>
+  const activa = PESTANAS_PREP.some(([k]) => k === pestanaPrep) ? pestanaPrep : 'ausencias';
+  const pestanas = H`<div class="subpest" role="tablist" aria-label="Apartados de Preparar el mes" data-subpest>${PESTANAS_PREP.map(([id, nombre]) => H`<button type="button" role="tab" id="ptab-${id}" aria-controls="ppanel" aria-selected="${id === activa ? 'true' : 'false'}" tabindex="${id === activa ? '0' : '-1'}" data-accion="prep-tab" data-tab="${id}">${nombre}${id === 'ausencias' ? H` <small>${aus.length}</small>` : ''}</button>`)}</div>`;
+  const panelAus = H`<div class="botones"><button type="button" class="accion" data-accion="nueva-ausencia" ${estado.personas.length ? '' : crudo('disabled')}>Añadir ausencia</button><span class="peq gris">Vacaciones, bajas, permisos y días pedidos libres.</span></div>
+    <h3 class="sub">En ${nombreMes(mes)} <small>${aus.length}</small></h3>
+    ${aus.length ? filasAusencias(aus, estado) : H`<p class="gris">Nadie este mes.</p>`}
+    <details class="otros-meses" ${otras.length && !aus.length ? crudo('open') : ''}><summary>Otros meses <small>${otras.length}</small></summary>
+      ${otras.length ? filasAusencias(otras, estado) : H`<p class="gris">Ninguna.</p>`}</details>
+    <p class="peq gris">Quien esté de vacaciones, de baja o de permiso no tendrá turno; un día pedido concedido, tampoco (si no está concedido, solo se intenta respetar).</p>`;
+  const panelResto = H`<h3 class="sub">Extras <small>${extras.length}</small></h3>
     ${extras.length ? H`<table class="lista bloques"><thead><tr><th>Persona</th><th class="num">h/semana como mucho</th><th>Ausencias este mes</th></tr></thead><tbody>${extras.map((p) => H`<tr class="fila" data-accion="ir-persona" data-pid="${p.id}" tabindex="0"><td><b>${p.nombre}</b></td><td class="num">${num(p.horasSemana)}</td><td>${aus.filter((a) => a.personaId === p.id).map((a) => `${fechaES(a.desde)}–${fechaES(a.hasta)}`).join(', ') || '—'}</td></tr>`)}</tbody></table>
-      <p class="peq gris">Si un extra no puede venir algún día, ponle un permiso o un día pedido. Si este mes puede hacer más o menos horas, cámbialas en su ficha.</p>` : H`<p class="gris">No hay personas con contrato extra. <button type="button" class="enlace" data-accion="ir" data-vista="equipo" data-nuevo="1">Añadir un extra</button></p>`}
-    <h2>Altas y bajas en el mes <small>${altas.length}</small></h2>
+      <p class="peq gris">Si un extra no puede venir algún día, ponle una ausencia o un día pedido. Si este mes puede hacer más o menos horas, cámbialas en su ficha.</p>` : H`<p class="gris">No hay personas con contrato extra. <button type="button" class="enlace" data-accion="ir" data-vista="equipo" data-nuevo="1">Añadir un extra</button></p>`}
+    <h3 class="sub">Altas y bajas en el mes <small>${altas.length}</small></h3>
     ${altas.length ? H`<ul class="peq">${altas.map((p) => H`<li>${p.nombre}: ${p.alta && p.alta >= ini && p.alta <= fin ? `empieza el ${fechaES(p.alta)}` : ''}${p.fin && p.fin >= ini && p.fin <= fin ? ` último día el ${fechaES(p.fin)}` : ''}</li>`)}</ul>` : H`<p class="gris">Ninguna.</p>`}
-    <h2>Lo que hace falta: cambios este mes</h2>
+    <h3 class="sub">Cambios de este mes en las necesidades</h3>
     <ul class="peq" style="padding-left:18px">
       ${temporadas.map((t) => H`<li>Temporada «${t.nombre}» del ${fechaES(t.desde)} al ${fechaES(t.hasta)}.</li>`)}
       ${eventos.map((f) => H`<li>${cap(fechaLarga(f))}: ${estado.necesidades.fechas[f].nota || 'necesidades distintas'}.</li>`)}
@@ -15781,22 +15933,46 @@ function htmlPreparar() {
       ${cierres.map((f) => H`<li>Cierra el ${fechaLarga(f)}.</li>`)}
       ${!temporadas.length && !eventos.length && !festivos.length && !cierres.length ? H`<li class="gris">Ninguno: se usa la semana normal.</li>` : ''}
     </ul>
-    <p><button type="button" class="enlace" data-accion="ir" data-vista="necesidades">Añadir un evento, una temporada o cambiar la semana</button> · <button type="button" class="enlace" data-accion="ir" data-vista="local">Festivos y cierres</button></p>
+    <p><button type="button" class="enlace" data-accion="ir" data-vista="necesidades">Añadir un evento, una temporada o cambiar la semana</button> · <button type="button" class="enlace" data-accion="ir" data-vista="local">Festivos y cierres</button></p>`;
+  const principal = H`<div class="pagina">
+    <h2>Preparar ${nombreMes(mes)}</h2>
+    <p class="intro">Aquí va solo lo que cambia este mes: quién falta (vacaciones, bajas, permisos, días pedidos) y las novedades. El equipo, el local y las reglas se quedan como estaban. Cuando esté, genera.</p>
+    ${pestanas}
+    <div class="subpanel" id="ppanel" role="tabpanel" aria-labelledby="ptab-${activa}" tabindex="-1">${activa === 'ausencias' ? panelAus : panelResto}</div>
     <div class="botones fijo-abajo" style="margin-top:20px"><button type="button" class="accion" data-accion="preparar-generar">${hay ? `Rehacer ${nombreMes(mes, false)} con esto` : `Generar ${nombreMes(mes, false)}`}</button>
       ${hay ? H`<span class="peq gris">Ya hay cuadrante: se recalcula todo menos lo fijado (antes se guarda una copia). Para un cambio pequeño es mejor «Imprevistos».</span>` : ''}</div>
   </div>`;
   const lado = P && P.tipo === 'ausencia' ? htmlFormAusencia() : H`<h2>Resumen</h2>
     <p>${plural(vac.length, 'ausencia')}, ${plural(ped.length, 'día pedido', 'días pedidos')}, ${plural(eventos.length, 'evento')}${temporadas.length ? `, temporada ${temporadas.map((t) => t.nombre).join(' y ')}` : ''}.</p>
-    <p class="gris">Al generar, nadie de vacaciones, baja o permiso tendrá turno, y los días pedidos concedidos tampoco.</p>`;
+    <p class="gris">Al generar, nadie de vacaciones, baja o permiso tendrá turno, y los días pedidos concedidos tampoco.</p>
+    <h2>Privacidad</h2><p class="gris">El tipo y la nota de una ausencia solo se ven aquí. En la impresión, el CSV y los mensajes por persona, toda ausencia sale como «ausente», sin el motivo (una baja es un dato de salud).</p>`;
   return { principal, lado };
 }
 
+/** Flechas, Inicio y Fin entre las dos pestañas. */
+function teclaPestanasPrep(ev) {
+  const t = ev.target;
+  if (!t || !t.closest || !t.closest('[data-subpest]') || t.getAttribute('role') !== 'tab' || !t.id.startsWith('ptab-')) return false;
+  if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(ev.key)) return false;
+  const j = ev.key === 'Home' ? 0 : ev.key === 'End' ? 1 : (PESTANAS_PREP.findIndex(([k]) => k === t.dataset.tab) + (ev.key === 'ArrowRight' ? 1 : 1)) % 2;
+  ev.preventDefault(); irPestana(PESTANAS_PREP[j][0], { foco: true });
+  return true;
+}
+function irPestana(id, { foco = false } = {}) {
+  pestanaPrep = id; pintar();
+  const t = document.getElementById('ptab-' + id);
+  if (t && foco) t.focus({ preventScroll: true });
+}
+
 const accionesPreparar = {
+  'prep-tab': (el) => irPestana(el.dataset.tab, { foco: el.getAttribute('role') === 'tab' }),
   'preparar-generar': () => { app.vista = 'cuadrante'; app.sel = null; app.generarAlEntrar = true; pintar(); },
 };
 
 
+Object.defineProperty(__exp, "destinoVista", { enumerable: true, get: () => destinoVista });
 Object.defineProperty(__exp, "htmlPreparar", { enumerable: true, get: () => htmlPreparar });
+Object.defineProperty(__exp, "teclaPestanasPrep", { enumerable: true, get: () => teclaPestanasPrep });
 Object.defineProperty(__exp, "accionesPreparar", { enumerable: true, get: () => accionesPreparar });
 Object.defineProperty(__exp, "crudo", { enumerable: true, get: () => crudo });
 });
@@ -15816,20 +15992,15 @@ const { construirConsulta, accionesDesdeIA, hayQuePreguntar, mejoraLocal } = __r
 const { iaDisponible, prefsIA, guardarPrefsIA, consultarIA } = __req("app/iacliente.js");
 const { motorVoz, dictar, OTRA_FORMA } = __req("app/voz.js");
 const { repararAusencia } = __req("app/ausencias.js");
+const { destinoVista } = __req("app/preparar.js");
+const { ejemplosReales } = __req("motor/ejemplosfrases.js");
 const { anadirSolicitud, abrirFeedback, solicitudesApuntadas } = __req("app/feedback.js");
 
-const EJEMPLOS_VISTA = {
-  cuadrante: ['Ana trabaja de partido el sábado', 'Luis cambia su turno con Pedro el domingo', 'quita a Pau del viernes', 'Marta libra el viernes'],
-  ausencias: ['Marta está de baja del 10 al 15', 'Pau se va de vacaciones del 22 al 31 de diciembre', 'Rosa tiene médico el jueves', 'Marta vuelve el lunes 20'],
-  equipo: ['sube a Carmen a 40 horas', 'llega Ismael, camarero, 30 horas', 'Pedro se va el 31', 'Joan no puede los sábados'],
-  local: ['el 24 cerramos', 'el 6 de enero es festivo', 'el 31 cerramos por la noche', 'cerramos los lunes'],
-  necesidades: ['el sábado 20 hay una boda de 80 personas', 'el 24 cerramos por la tarde', 'el 31 cerramos'],
-};
-const EJEMPLOS_GENERAL = ['Marta libra el viernes', 'Joan está de baja del 10 al 15', 'Ana no puede los sábados', 'el 24 cerramos por la tarde', 'Luis cambia su turno con Pedro el domingo', 'sube a Carmen a 40 horas', 'llega Ismael, camarero, 30 horas'];
-const ejemplosDe = (vista) => { const v = EJEMPLOS_VISTA[vista] || []; return [...v, ...EJEMPLOS_GENERAL.filter((x) => !v.includes(x))].slice(0, 7); };
+/** Ejemplos con las personas, turnos y días que hay de verdad (así siempre se entienden). */
+const ejemplosDe = (vista) => ejemplosReales(app.estado, vista === 'preparar' ? 'ausencias' : vista);
 const NOMBRE_VISTA = { cuadrante: 'el cuadrante', ausencias: 'Ausencias', equipo: 'Equipo', local: 'Local', necesidades: 'Necesidades', reglas: 'Reglas', preparar: 'Preparar el mes', reparto: 'Reparto', salidas: 'Compartir', copias: 'Copias' };
 
-const est = { abierto: false, paso: 'escribir', texto: '', res: null, acciones: [], marcadas: [], hecho: null, previo: null, errorTexto: '', pedidas: {}, consulta: 0, corte: null, avisoIA: false, deIA: false, notaIA: '', cupo: null, voz: null, vozFase: '', vozError: '' };
+const est = { abierto: false, paso: 'escribir', texto: '', res: null, acciones: [], marcadas: [], hecho: null, previo: null, errorTexto: '', pedidas: {}, consulta: 0, corte: null, avisoIA: false, deIA: false, notaIA: '', cupo: null, voz: null, vozFase: '', vozError: '', vozInfo: false };
 
 const CSS = `
 #asistente{position:fixed;left:50%;top:5vh;transform:translateX(-50%);z-index:60;background:var(--fondo);border:2px solid var(--tinta);padding:16px;width:min(680px,calc(100vw - 24px));max-height:90vh;overflow:auto}
@@ -15855,7 +16026,7 @@ function htmlBotonAsistente() {
 
 function ctxActual() {
   const e = app.estado;
-  return { hoy: hoy(), mes: app.mes, vista: app.vista, personas: e.personas, turnos: e.turnos, servicios: e.servicios, puestos: e.puestos, ausencias: e.ausencias, jornada: (e.reglas && e.reglas.jornadaCompleta) || 40 };
+  return { hoy: hoy(), mes: app.mes, vista: app.vista === 'preparar' ? 'ausencias' : app.vista, personas: e.personas, turnos: e.turnos, servicios: e.servicios, puestos: e.puestos, ausencias: e.ausencias, jornada: (e.reglas && e.reglas.jornadaCompleta) || 40 };
 }
 const ctxAplicar = () => ({ hoy: hoy(), mes: app.mes });
 
@@ -15890,15 +16061,14 @@ function htmlEscribirMovil() {
     ${iaDisponible() ? htmlIA() : ''}
     <details class="plegable" data-k="asist:ejemplos"><summary>Ver ejemplos</summary>
       <div class="ejs">${ejemplosDe(vista).map((x, i) => H`<button type="button" class="enlace" data-accion="asistente-ejemplo" data-i="${i}" data-texto="${x}">${x}</button>`)}</div>
-      <p class="peq gris">Entiendo ausencias, bajas y vacaciones, «no puede los sábados», cierres y festivos, cambios de turno, horas por semana y altas y bajas.</p></details>
-    <p class="peq gris">${iaDisponible() ? 'Primero se entiende en este móvil; lo que escribes no se guarda.' : 'Se entiende en este móvil: no se envía ni se guarda.'}</p>`;
+      <p class="peq gris">Entiendo ausencias, bajas y vacaciones, «no puede los sábados», cierres y festivos, cambios de turno, horas por semana y altas y bajas.</p></details>`;
 }
 
 function htmlEscribir() {
   if (esMovil()) return htmlEscribirMovil();
   const vista = app.vista;
   return H`<h3 id="asist-titulo">Cuéntame qué ha pasado</h3>
-    <p class="peq gris">Escribe una o varias frases, como se lo dirías a un compañero. Partida las traduce a cambios, te los enseña y solo los hace si lo confirmas (y se pueden deshacer). ${iaDisponible() ? 'Primero se entiende en este ordenador; lo que escribes no se guarda.' : 'Lo que escribes se entiende en este ordenador: no se envía a ningún sitio ni se guarda.'} Ahora estás en ${NOMBRE_VISTA[vista] || 'Partida'}${app.mes ? ' (' + nombreMes(app.mes) + ')' : ''}.</p>
+    <p class="peq gris">Escribe en una o varias frases; Partida las traduce, te las enseña y tú confirmas. Todo se puede deshacer.</p>
     <label for="asist-texto" class="peq"><b>¿Qué ha pasado?</b></label>
     <textarea id="asist-texto" rows="3" maxlength="600" placeholder="Por ejemplo: Marta libra el viernes" ${est.voz ? crudo('readonly') : ''}>${est.texto}</textarea>
     ${htmlVoz()}
@@ -15916,8 +16086,10 @@ function htmlVoz() {
   if (!motor && !est.voz) return H`<p class="peq gris" id="asist-sin-voz">Este navegador no tiene dictado propio. ${OTRA_FORMA}</p>`;
   const rotulo = !est.voz ? 'Dictar con el micrófono' : est.vozFase === 'transcribiendo' ? 'Transcribiendo…' : 'Parar el dictado';
   const donde = motor === 'servidor' ? 'se envía a Groq para transcribirlo' : `puede salir de ${aqui()}: el navegador lo manda a su fabricante (Google en Chrome) para transcribirlo`;
-  return H`<div class="botones" style="margin:6px 0 0"><button type="button" class="accion sec" id="asist-voz" data-accion="asistente-voz" aria-pressed="${est.voz ? 'true' : 'false'}" ${est.vozFase === 'transcribiendo' ? crudo('disabled') : ''}>${rotulo}</button>${est.voz && est.vozFase !== 'transcribiendo' ? H` <span class="peq" role="status"><b>Escuchando…</b></span>` : ''}</div>
-    <p class="peq gris" id="asist-aviso-voz">Al dictar, el audio ${donde}, con los nombres tal como los digas: en la voz no se pueden cambiar. Revisa el texto antes de ${esMovil() ? 'tocar' : 'pulsar'} «Ver qué haría».</p>
+  const movil = esMovil();
+  const verAviso = !movil || est.vozInfo || !!est.voz; // en el móvil el aviso va plegado tras la «i»; al dictar se ve siempre
+  return H`<div class="botones" style="margin:6px 0 0"><button type="button" class="accion sec" id="asist-voz" data-accion="asistente-voz" aria-pressed="${est.voz ? 'true' : 'false'}" ${est.vozFase === 'transcribiendo' ? crudo('disabled') : ''}>${rotulo}</button>${movil ? H`<button type="button" class="info-voz" data-accion="asistente-voz-info" aria-expanded="${verAviso ? 'true' : 'false'}" aria-controls="asist-aviso-voz" aria-label="Más información sobre el dictado y tu privacidad" title="Más información sobre el dictado">i</button>` : ''}${est.voz && est.vozFase !== 'transcribiendo' ? H` <span class="peq" role="status"><b>Escuchando…</b></span>` : ''}</div>
+    ${verAviso ? H`<p class="peq gris" id="asist-aviso-voz">Al dictar, el audio ${donde}, con los nombres tal como los digas: en la voz no se pueden cambiar. Revisa el texto antes de ${esMovil() ? 'tocar' : 'pulsar'} «Ver qué haría».</p>` : ''}
     ${est.vozError ? H`<p class="er" role="alert" id="asist-error-voz">${est.vozError}</p>` : ''}`;
 }
 
@@ -15952,10 +16124,27 @@ function htmlAccion(a, i) {
   return H`<li class="${malo ? 'mala' : ''}"><input type="checkbox" id="asist-m-${i}" data-accion="asistente-marca" data-i="${i}" ${est.marcadas[i] ? crudo('checked') : ''} ${v.error ? crudo('disabled') : ''} aria-label="Hacer esto">
     <div><label for="asist-m-${i}"><b>${describir(a, e)}</b></label>${bajo && !malo ? H`<span class="rev" title="No estoy del todo seguro: revisa que sea lo que querías">revisa</span>` : ''}
     ${a.error ? H`<p class="er">${a.error}</p>` : ''}
-    ${pend.length ? H`<div class="pre">${pend.map(control)}</div>` : ''}
+    ${pend.length ? (a.colectiva && est.acciones.findIndex((x) => x.colectiva && x.fuente === a.fuente) !== i ? H`<p class="peq gris">Se elige en la primera línea: vale para todas.</p>` : H`<div class="pre">${pend.map(control)}</div>`) : ''}
     ${v.error && !pend.length ? H`<p class="er" role="note">No se puede: ${v.error}</p>` : ''}
     ${(a.avisos || []).concat(v.avisos || []).filter((x, k, l) => l.indexOf(x) === k).map((x) => H`<p class="av">${x}</p>`)}
     <p class="peq gris" style="margin:2px 0 0">de «${a.fuente}»</p></div></li>`;
+}
+
+/** «No conozco a Ana»: se pregunta quién era, con las personas más parecidas y, si no, todo el equipo. */
+function htmlDesconocido(x, i) {
+  const personas = app.estado.personas.filter((p) => !(p.fin && p.fin < hoy()));
+  const cerca = (x.candidatos || []).filter((c) => personas.some((p) => p.id === c.id));
+  return H`<div class="ne" role="note" data-ne="${i}"><b>No conozco a «${x.desconocido}».</b> ¿Quién querías decir?
+    ${cerca.length ? H`<div class="ejs">${cerca.map((c) => H`<button type="button" class="accion sec" data-accion="asistente-persona" data-i="${i}" data-pid="${c.id}">${c.nombre}</button>`)}</div>` : ''}
+    <div class="pre"><label class="peq" for="asist-quien-${i}">${cerca.length ? 'O elige a otra persona' : 'Elige a alguien del equipo'}</label><select id="asist-quien-${i}" data-accion="asistente-persona" data-i="${i}"><option value="">Elige…</option>${personas.map((p) => H`<option value="${p.id}">${p.nombre}</option>`)}</select></div>
+    <p class="peq gris" style="margin:6px 0 0">Si es una persona nueva, escribe «llega ${x.desconocido}, camarero, 30 horas».</p></div>`;
+}
+/** Cuando no se entiende una frase: qué tipos de frase sí se entienden, con ejemplos que valen para este equipo. */
+function htmlAyudaFrases() {
+  const ej = ejemplosDe(app.vista).slice(0, 3);
+  return H`<div class="ne ayuda-frases" role="note"><b>Qué sí entiendo</b>
+    <p class="peq" style="margin:2px 0 4px">Ausencias, bajas y vacaciones · quién no puede un día de la semana · poner o quitar un turno · cambiar el turno entre dos personas · las horas de alguien · cierres y festivos · altas y bajas del equipo. También con «todos» o «el equipo de sala» para poner un turno, quitarlo, que libren o vacaciones.</p>
+    ${ej.length ? H`<p class="peq" style="margin:0">Prueba, por ejemplo:</p><div class="ejs">${ej.map((x, k) => H`<button type="button" class="enlace" data-accion="asistente-ejemplo" data-i="${k}" data-texto="${x}">${x}</button>`)}</div>` : ''}</div>`;
 }
 
 function htmlPrevia() {
@@ -15963,20 +16152,23 @@ function htmlPrevia() {
   const n = est.marcadas.filter(Boolean).length;
   const aunNo = r.noEntendido.length > 0;
   const pedida = (i) => { const id = est.pedidas[i]; return !!id && solicitudesApuntadas().some((s) => s.id === id); };
-  const sug = (x, i) => H`<div class="ne" role="note" data-ne="${i}"><b>No he entendido:</b> «${x.texto}»<br>${x.motivo} ${x.sugerencia}
+  const sug = (x, i) => x.desconocido ? htmlDesconocido(x, i) : H`<div class="ne" role="note" data-ne="${i}"><b>No he entendido:</b> «${x.texto}»<br>${x.motivo} ${x.sugerencia}
     ${x.pantalla ? H`<br><button type="button" class="enlace" data-accion="asistente-ir" data-vista="${x.pantalla}">Abrir ${NOMBRE_VISTA[x.pantalla]}</button>` : ''}
     <div class="botones" style="margin:6px 0 0">${pedida(i) ? H`<span class="peq" role="status"><b>✓ Apuntado como mejora.</b> Saldrá en «Enviar comentarios», cuando tú decidas mandarlo.</span> <button type="button" class="enlace peq" data-accion="asistente-feedback">Ver y enviar mis comentarios</button>` : H`<button type="button" class="accion sec" data-accion="asistente-mejora" data-i="${i}">Pedirlo como mejora</button><span class="peq gris">Lo apunta con tu frase; no se envía nada hasta que tú lo mandes.</span>`}</div></div>`;
-  const titulo = !est.acciones.length ? 'Esto aún no lo sé hacer' : aunNo ? 'Esto lo puedo hacer ahora' : 'Voy a hacer esto:';
+  const soloQuien = !est.acciones.length && r.noEntendido.length > 0 && r.noEntendido.every((x) => x.desconocido);
+  const titulo = soloQuien ? 'Falta saber a quién te refieres' : !est.acciones.length ? 'Esto aún no lo sé hacer' : aunNo ? 'Esto lo puedo hacer ahora' : 'Voy a hacer esto:';
   return H`<h3 id="asist-titulo">${titulo}</h3>
     <p class="peq gris">Has escrito: «${est.texto}»</p>
     ${est.deIA ? H`<p class="peq" role="status" id="asist-de-ia"><b>Propuesta de la IA:</b> revisa cada línea antes de aceptarla.${est.cupo ? ` Consultas de este mes: ${est.cupo.usado} de ${est.cupo.limite}.` : ''}</p>` : ''}
     ${est.notaIA ? H`<p class="av" role="status" id="asist-nota-ia">${est.notaIA}</p>` : ''}
     ${est.acciones.length ? H`<ul class="previa">${est.acciones.map(htmlAccion)}</ul>` : ''}
     ${est.acciones.length ? H`<div class="botones">${H`<button type="button" class="accion" data-accion="asistente-hacer" ${n ? '' : crudo('disabled')}>${n === 1 ? 'Hacer este cambio' : `Hacer ${n} cambios`}</button>`}</div>${H`<p class="peq gris">No se cambia nada hasta que ${esMovil() ? 'toques' : 'pulses'} el botón. Después podrás deshacerlo${esMovil() ? ' con la flecha de arriba' : ' (también con Ctrl+Z)'}.</p>`}` : ''}
-    ${aunNo ? H`${est.acciones.length ? H`<h3 style="margin-top:14px">Esto aún no lo sé hacer</h3>` : ''}<p class="peq gris">Partida no entiende todo lo que se le cuenta. Lo que sigue puedes pedirlo como mejora: queda apuntado con tu frase y, si quieres, lo mandas en «Enviar comentarios».</p>` : ''}
+    ${aunNo && !soloQuien ? H`${est.acciones.length ? H`<h3 style="margin-top:14px">Esto aún no lo sé hacer</h3>` : ''}<p class="peq gris">Partida no entiende todo lo que se le cuenta. Lo que sigue puedes pedirlo como mejora: queda apuntado con tu frase y, si quieres, lo mandas en «Enviar comentarios».</p>` : ''}
+    ${r.colectivo && est.acciones.length ? H`<p class="av" role="note">Esto se aplica a ${plural(r.colectivo.n, 'persona')}${r.colectivo.puesto ? ' de ' + r.colectivo.puesto.toLowerCase() : ' del equipo'} («${r.colectivo.texto}»). Desmarca a quien no.</p>` : ''}
     ${r.noEntendido.map(sug)}
+    ${r.noEntendido.length && !r.noEntendido.every((x) => x.desconocido) ? htmlAyudaFrases() : ''}
     ${r.sinUsar.length ? H`<p class="peq gris">No he usado: ${r.sinUsar.join(', ')}.</p>` : ''}
-    ${!est.acciones.length ? H`<p class="peq">Si prefieres hacerlo a mano: <button type="button" class="enlace" data-accion="asistente-ir" data-vista="ausencias">Ausencias</button> · <button type="button" class="enlace" data-accion="asistente-ir" data-vista="equipo">Equipo</button> · <button type="button" class="enlace" data-accion="asistente-algo">«Imprevistos»</button> · <button type="button" class="enlace" data-accion="asistente-ir" data-vista="cuadrante">Cuadrante</button></p>` : ''}
+    ${!est.acciones.length && !soloQuien ? H`<p class="peq">Si prefieres hacerlo a mano: <button type="button" class="enlace" data-accion="asistente-ir" data-vista="preparar">Ausencias</button> · <button type="button" class="enlace" data-accion="asistente-ir" data-vista="equipo">Equipo</button> · <button type="button" class="enlace" data-accion="asistente-algo">«Imprevistos»</button> · <button type="button" class="enlace" data-accion="asistente-ir" data-vista="cuadrante">Cuadrante</button></p>` : ''}
     <div class="botones"><button type="button" class="accion sec" data-accion="asistente-volver">Cambiar lo que he escrito</button><button type="button" class="accion sec" data-accion="asistente-cerrar">Cancelar</button></div>`;
 }
 
@@ -16160,10 +16352,14 @@ function respuesta(el) {
   if (!a) return;
   const v = el.value;
   if (v === '' ) return;
-  const nueva = resolverPendiente(a, el.dataset.campo, v, ctxActual());
-  est.acciones[i] = nueva;
-  if (!nueva.error && !incompleta(nueva) && !comprobar(nueva, app.estado, ctxAplicar()).error) est.marcadas[i] = true;
-  render(nueva.error ? `#asist-p-${i}-${el.dataset.campo}` : null);
+  // con un sujeto colectivo («todos»), la respuesta vale para todas las líneas de ese grupo
+  const grupo = a.colectiva ? est.acciones.map((x, k) => (x.colectiva && x.fuente === a.fuente && (x.pendientes || []).some((q) => q.campo === el.dataset.campo) ? k : -1)).filter((k) => k >= 0) : [i];
+  for (const k of grupo) {
+    const nueva = resolverPendiente(est.acciones[k], el.dataset.campo, v, ctxActual());
+    est.acciones[k] = nueva;
+    if (!nueva.error && !incompleta(nueva) && !comprobar(nueva, app.estado, ctxAplicar()).error) est.marcadas[k] = true;
+  }
+  render(est.acciones[i].error ? `#asist-p-${i}-${el.dataset.campo}` : null);
 }
 
 const accionesAsistente = {
@@ -16186,10 +16382,19 @@ const accionesAsistente = {
   'asistente-volver': () => { est.paso = 'escribir'; est.errorTexto = ''; render('textarea'); },
   'asistente-marca': (el) => { est.marcadas[Number(el.dataset.i)] = el.checked; render('[data-accion="asistente-hacer"]'); },
   'asistente-resp': (el) => respuesta(el),
+  'asistente-voz-info': () => { est.vozInfo = !est.vozInfo; render('[data-accion="asistente-voz-info"]'); },
+  'asistente-persona': (el) => {
+    const x = est.res && est.res.noEntendido[Number(el.dataset.i)];
+    const p = app.estado.personas.find((q) => q.id === (el.dataset.pid || (el.value || '')));
+    if (!x || !x.desconocido || !p) return;
+    const dup = app.estado.personas.filter((q) => q.nombre.split(' ')[0].toLowerCase() === p.nombre.split(' ')[0].toLowerCase()).length > 1;
+    const nuevo = est.texto.replace(new RegExp('(?<![\\p{L}])' + x.desconocido.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}])', 'iu'), dup ? p.nombre : p.nombre.split(' ')[0]);
+    est.texto = nuevo; entender(nuevo);
+  },
   'asistente-hacer': () => hacer(),
   'asistente-otra': () => { est.texto = ''; est.paso = 'escribir'; render('textarea'); },
   'asistente-deshacer': () => { deshacer(); est.paso = 'escribir'; est.texto = ''; render('textarea'); },
-  'asistente-ir': (el) => { const v = el.dataset.vista; cerrar(); app.vista = v; app.panel = null; app.sel = null; app.mensaje = null; pintar(); window.scrollTo(0, 0); },
+  'asistente-ir': (el) => { const v = destinoVista(el.dataset.vista); cerrar(); app.vista = v; app.panel = null; app.sel = null; app.mensaje = null; pintar(); window.scrollTo(0, 0); },
   'asistente-algo': () => { cerrar(); abrirAlgo(); pintar(); },
   'asistente-reparar': (el) => { const a = app.estado.ausencias.find((x) => x.id === el.dataset.id); cerrar(); if (a) repararAusencia(a); },
   'asistente-evento': () => {
@@ -16531,7 +16736,7 @@ function fechaLegible(f) { const [, m, d] = partes(f); return `${nombreDia(diaSe
 
 // ---------------------------------------------------------------- personas
 
-const STOP_NOMBRE = new Set(['el', 'la', 'los', 'las', 'un', 'una', 'de', 'del', 'al', 'a', 'y', 'e', 'o', 'u', 'en', 'con', 'por', 'para', 'que', 'se', 'no', 'si', 'ya', 'hoy', 'manana', 'ayer', 'hola', 'buenas', 'oye', 'mira', 'vale', 'ok', 'bueno', 'pues', 'gracias', 'resulta', 'apunta', 'anota', 'necesito', 'quiero', 'quisiera', 'dile', 'avisa', 'pon', 'ponle', 'este', 'esta', 'ese', 'esa', 'todos', 'todas', 'ah', 'ey', 'sobre', 'tambien', 'ademas', 'luego', 'despues', 'entonces', 'ayer', 'mi', 'su', 'tu', 'lo', 'le', 'les', 'me', 'te', 'nos', 'es', 'son', 'esta', 'estan', 'hay', 'han', 'ha', 'he', 'hemos', 'tenemos', 'tiene', 'tienen', 'nuestro', 'nuestra', 'ni', 'pero', 'como', 'cuando', 'donde', 'quien', 'tengo', 'tengas', 'hazme', 'haz', 'cambia', 'cambiar', 'sube', 'baja', 'llega', 'quita', 'saca', 'cerramos', 'abrimos', 'dame', 'dale', 'oiga', 'perdona', 'perdon', 'urgente', 'ojo', 'importante', 'nota', 'recuerda', 'recordatorio', 'aviso', 'avisar', 'atencion', 'hacer', 'esto', 'eso', 'dia', 'semana', 'mes', 'turno', 'turnos', 'fin', 'finde', 'camarero', 'camarera', 'cocinero', 'cocinera', 'sala', 'cocina', 'barra', 'friegue', 'puerta', 'nuevo', 'nueva', 'extra', 'jefe', 'jefa', 'encargado', 'encargada', 'maitre', 'mediodia', 'tarde', 'noche', 'cena', 'comida', 'partido', 'baja', 'ayuda', 'puedes', 'podrias', 'podeis', 'queremos', 'quiere', 'sin', 'sobre', 'segun', 'tras', 'hasta', 'desde', 'entre', 'durante', 'cada', 'cuanto', 'cuantos']);
+const STOP_NOMBRE = new Set(['el', 'la', 'los', 'las', 'un', 'una', 'de', 'del', 'al', 'a', 'y', 'e', 'o', 'u', 'en', 'con', 'por', 'para', 'que', 'se', 'no', 'si', 'ya', 'hoy', 'manana', 'ayer', 'hola', 'buenas', 'oye', 'mira', 'vale', 'ok', 'bueno', 'pues', 'gracias', 'resulta', 'apunta', 'anota', 'necesito', 'quiero', 'quisiera', 'dile', 'avisa', 'pon', 'ponle', 'este', 'esta', 'ese', 'esa', 'todos', 'todas', 'ah', 'ey', 'sobre', 'tambien', 'ademas', 'luego', 'despues', 'entonces', 'ayer', 'mi', 'su', 'tu', 'lo', 'le', 'les', 'me', 'te', 'nos', 'es', 'son', 'esta', 'estan', 'hay', 'han', 'ha', 'he', 'hemos', 'tenemos', 'tiene', 'tienen', 'nuestro', 'nuestra', 'ni', 'pero', 'como', 'cuando', 'donde', 'quien', 'tengo', 'tengas', 'hazme', 'haz', 'cambia', 'cambiar', 'sube', 'baja', 'llega', 'quita', 'saca', 'cerramos', 'abrimos', 'dame', 'dale', 'oiga', 'perdona', 'perdon', 'urgente', 'ojo', 'importante', 'nota', 'recuerda', 'recordatorio', 'aviso', 'avisar', 'atencion', 'hacer', 'esto', 'eso', 'dia', 'semana', 'mes', 'turno', 'turnos', 'fin', 'finde', 'camarero', 'camarera', 'cocinero', 'cocinera', 'sala', 'cocina', 'barra', 'friegue', 'puerta', 'nuevo', 'nueva', 'extra', 'jefe', 'jefa', 'encargado', 'encargada', 'maitre', 'mediodia', 'tarde', 'noche', 'cena', 'comida', 'partido', 'baja', 'ayuda', 'puedes', 'podrias', 'podeis', 'queremos', 'quiere', 'sin', 'sobre', 'segun', 'tras', 'hasta', 'desde', 'entre', 'durante', 'cada', 'cuanto', 'cuantos', 'todo', 'toda', 'mundo', 'equipo', 'plantilla', 'gente', 'personal', 'nadie', 'alguien', 'cada']);
 
 function buscarPersonas(tokens, usadoTok, c) {
   const res = [];
@@ -16803,6 +17008,7 @@ function interpretar(texto, ctxEntrada) {
     else if (r.noEntendido) previo = previo;
     salida.acciones.push(...r.acciones);
     if (r.noEntendido) salida.noEntendido.push(r.noEntendido);
+    if (r.colectivo) { salida.colectivo = r.colectivo; for (const a of r.acciones) a.colectiva = true; }
     for (const d of r.sinUsar || []) if (!salida.sinUsar.includes(d)) salida.sinUsar.push(d);
   }
   salida.confianza = salida.acciones.length ? +Math.min(...salida.acciones.map((a) => a.confianza)).toFixed(2) : 0;
@@ -16845,14 +17051,37 @@ function dividirTrozos(tokens, c) {
   return out;
 }
 
+/** «Todos», «todo el mundo», «el equipo de sala», «todos los camareros»… → las personas a las que se refiere (o null si no hay sujeto colectivo). */
+const COLECTIVO = /\b(?:todo\s+el\s+mundo|todos\s+los\s+(?!dias\b|meses\b|fines\b|lunes\b|martes\b|miercoles\b|jueves\b|viernes\b|sabados\b|domingos\b|años\b)\w+|todas\s+las\s+(?!semanas\b|noches\b|tardes\b|mananas\b)\w+|todos|todas|toda\s+la\s+plantilla|todo\s+el\s+(?:equipo|personal)|el\s+equipo(?:\s+de\s+\w+)?|la\s+plantilla|la\s+gente|el\s+personal)\b/;
+function colectivoDe(t, c) {
+  const m = COLECTIVO.exec(t);
+  if (!m) return null;
+  const q = puestoDe(t, c);
+  const universo = c.personas.filter((p) => p.activa);
+  const lista = q ? universo.filter((p) => (p.puestos || [])[0] === q.id) : universo;
+  return { texto: m[0], puesto: q, personas: lista, menciones: lista.map((p) => ({ i: -1, cands: [p], texto: p.nombre, exacto: true, apellidoNuevo: null, colectivo: true })) };
+}
+// con un sujeto colectivo solo se hace lo que se entiende sin ambigüedad
+const INTENTS_COLECTIVOS = new Set(['celda', 'celda-quitar', 'libra', 'vacaciones']);
+
 function mismoIntent(a) { return a && a.intent; }
 
 function construir(an, previo, c, textoTrozo, frase) {
-  const { t, personas, desconocidos, fechas, abierta, turnos, servicios, supuestos } = an;
+  const { t, desconocidos, fechas, abierta, turnos, servicios, supuestos } = an;
+  const personas = an.personas;
+  const colectivo = personas.length ? null : colectivoDe(t, c);
   const hay = (re) => re.test(t);
   const res = { acciones: [], noEntendido: null, intent: null, sinUsar: [] };
   const fuente = textoTrozo;
   const noEnt = (motivo, sugerencia, pantalla) => { res.noEntendido = { texto: textoTrozo, motivo, sugerencia: sugerencia || '', pantalla: pantalla || null }; return res; };
+  // alguien que no está en el equipo: se pregunta quién era, con las personas más parecidas
+  const noConozco = () => {
+    const nom = desconocidos[0];
+    const x = sinTildes(nom);
+    const cerca = c.personas.filter((p) => p.activa).map((p) => ({ p, d: Math.min(...[p.first, ...p.apodos].map((n) => distancia(x, n))) })).filter((o) => o.d <= (x.length >= 6 ? 2 : 1)).sort((a, b) => a.d - b.d).slice(0, 4).map((o) => ({ id: o.p.id, nombre: o.p.nombre }));
+    res.noEntendido = { texto: textoTrozo, motivo: `No conozco a «${nom}».`, sugerencia: '¿Quién querías decir? Si es una persona nueva, di «llega ' + nom + ', camarero, 30 horas».', pantalla: null, desconocido: nom, candidatos: cerca };
+    return res;
+  };
   const heredaPersonas = !personas.length && previo && previo.an.personas.length && !desconocidos.length;
   let pers = personas.length ? personas : heredaPersonas ? previo.an.personas : [];
   const f0 = fechas;
@@ -16861,7 +17090,8 @@ function construir(an, previo, c, textoTrozo, frase) {
   const pasaTexto = () => Object.assign(res, {});
   void pasaTexto;
 
-  // ---------- intención
+  // ---------- intención (se elige con las personas nombradas; si no hay y el sujeto es colectivo, con todas las que abarca)
+  const elegirIntent = (personas, heredaPersonas) => {
   let intent = null;
   if (hay(RE.negacion) && !hay(RE.noPuede)) return noEnt('Las frases en negativo («no libra», «no cierra»…) no las traduzco: dime lo que sí pasa.', 'Por ejemplo: «Marta trabaja el viernes de tarde» o «Marta está de baja del 10 al 15».');
   const verbosAlta = /\b(?:llega|llegan|llegara|llegaran|incorporamos|incorporo|incorpora|se incorpora|contratamos|contrato a|hemos contratado|he contratado|ficha a|fichamos|fichado a|hemos fichado|damos de alta|dar de alta|nueva?\s+incorporacion|nuevo fichaje|viene (?:un|una) nuev[oa]|empieza|empiezan|empezara|arranca|se une|tenemos (?:a )?(?:un|una) (?:\w+ )?nuev[oa]|apunta a nuev[oa]|alta de)\b/.test(t);
@@ -16893,7 +17123,23 @@ function construir(an, previo, c, textoTrozo, frase) {
   else if ((turnos.length || hay(/\b(?:libre|libres)\b/)) && personas.length && conFechas && (hay(RE.celdaPoner) || vista(an) === 'cuadrante' || turnos.length)) intent = 'celda';
   else if (personas.length && conFechas && vista(an) === 'ausencias') intent = 'ausencia-sin-tipo';
   else if (previo && previo.intent && (personas.length || conFechas) && !hay(/\b(?:no|nunca)\b/) ) intent = previo.intent; // «… y Joan el sábado»: hereda el verbo
+  return intent;
+  };
+  let intent = elegirIntent(personas, heredaPersonas);
+  if (intent && typeof intent === 'object') return intent;
+  let colectiva = false;
+  if (!intent && colectivo && colectivo.personas.length) {
+    const i2 = elegirIntent(colectivo.menciones, false);
+    if (i2 && typeof i2 === 'object') return i2;
+    if (i2) {
+      if (!INTENTS_COLECTIVOS.has(i2)) return noEnt(`Con «${colectivo.texto}» solo sé hacer cuatro cosas: ponerles un turno un día, quitárselo, que libren o que se vayan de vacaciones.`, 'Para cualquier otra cosa dime a quién, por ejemplo: «Marta libra el viernes».');
+      if (!conFechas) return noEnt(`Con «${colectivo.texto}» necesito un día concreto.`, 'Por ejemplo: «todos libran el domingo 14» o «todos trabajan de partido el sábado 20».');
+      intent = i2; colectiva = true; pers = colectivo.menciones;
+    }
+  }
+  if (!intent && colectivo && !colectivo.personas.length) return noEnt(`No hay nadie en el equipo a quien se refiera «${colectivo.texto}».`, 'Dime los nombres.');
   res.intent = intent;
+  if (colectiva) res.colectivo = { texto: colectivo.texto, n: colectivo.personas.length, puesto: colectivo.puesto ? colectivo.puesto.nombre : null };
   if (!intent) {
     const sug = [];
     let pantalla = null;
@@ -16902,7 +17148,7 @@ function construir(an, previo, c, textoTrozo, frase) {
     else if (personas.length && !conFechas) sug.push(`Dime también cuándo, por ejemplo: «${personas[0].cands[0].nombre.split(' ')[0]} libra el viernes».`);
     else if (conFechas && !personas.length) sug.push('Dime también quién, por ejemplo: «Marta libra el viernes».');
     else sug.push('Prueba con una frase como «Marta libra el viernes», «Joan no puede los sábados» o «el 24 cerramos».');
-    if (desconocidos.length) sug.unshift(`No encuentro a «${desconocidos.join(' ')}» en el equipo (si es nuevo, di «llega ${desconocidos[0]}, camarero, 30 horas»).`);
+    if (desconocidos.length && !pantalla) return noConozco();
     return noEnt('No he entendido qué quieres que haga.', sug.join(' '), pantalla);
   }
 
@@ -16911,6 +17157,7 @@ function construir(an, previo, c, textoTrozo, frase) {
   const mk = (tipo, datos) => accionBase(tipo, fuente, datos);
   const falta = (msg) => noEnt(msg, 'Por ejemplo: «Marta libra el viernes 12».');
   const faltaPersona = () => {
+    if (desconocidos.length) return noConozco();
     const extra = desconocidos.length ? ` No encuentro a «${desconocidos.join(' ')}» en el equipo.` : '';
     return noEnt('No sé de quién hablas.' + extra, extra ? 'Si es una persona nueva, di «llega Nombre, puesto, horas».' : 'Escribe el nombre de alguien del equipo.');
   };
@@ -17100,7 +17347,8 @@ function construir(an, previo, c, textoTrozo, frase) {
   if (intent === 'celda-quitar' || intent === 'celda') {
     const quitar = intent === 'celda-quitar' || (!turnos.length && hay(/\blibres?\b/));
     const dias = fechasComoDias(fechas.filter((x) => x.k === 'dia' || x.k === 'rango'));
-    if (!dias.length) return noEnt('Falta decir qué día.', 'Por ejemplo: «Ana hace partido el sábado 14».');
+    if (!dias.length) return noEnt('Falta decir qué día.', 'Por ejemplo: «Marta hace partido el sábado 14».');
+    if (colectiva && dias.some((r) => r.desde !== r.hasta)) return noEnt(`Ponerle el mismo turno a ${colectivo.texto} varios días seguidos no lo hago desde aquí: sería rehacer el cuadrante.`, 'Dime un día concreto («todos de partido el sábado 20»), o cambia lo que hace falta cada día en «Necesidades» y rehaz el mes.');
     for (const m of pers) for (const r of dias) {
       const a = mk('celda', { personaId: null, fecha: r.desde, turnoId: null });
       sujeto(a, 'personaId', m, c);
@@ -17109,7 +17357,11 @@ function construir(an, previo, c, textoTrozo, frase) {
       else {
         const ts = turnos.flatMap((x) => x.ts);
         const unicos = [...new Map(ts.map((x) => [x.id, x])).values()];
-        if (unicos.length === 1) a.turnoId = unicos[0].id;
+        const soloDoble = turnos.length > 0 && turnos.every((x) => x.w === 'doble');
+        if (soloDoble && unicos.length) {
+          a.pendientes.push({ campo: 'turnoId', pregunta: '«Turno doble» puede ser varias cosas (¿partido?, ¿dos turnos el mismo día?). ¿Cuál de estos turnos?', tipo: 'opcion', opciones: c.turnos.map((x) => ({ valor: x.id, etiqueta: `${x.codigo || x.id} · ${x.nombre}` })) });
+          penalizar(a, 0.3);
+        } else if (unicos.length === 1) a.turnoId = unicos[0].id;
         else {
           a.pendientes.push({ campo: 'turnoId', pregunta: unicos.length ? '¿Cuál de estos turnos?' : '¿Qué turno?', tipo: 'opcion', opciones: (unicos.length ? unicos : c.turnos).map((x) => ({ valor: x.id, etiqueta: `${x.codigo || x.id} · ${x.nombre}` })) });
           penalizar(a, 0.3);
@@ -18210,6 +18462,58 @@ Object.defineProperty(__exp, "OTRA_FORMA", { enumerable: true, get: () => OTRA_F
 Object.defineProperty(__exp, "dictar", { enumerable: true, get: () => dictar });
 });
 
+__def("motor/ejemplosfrases.js", function (__exp) {
+// Frases de ejemplo para «Cuéntame» hechas con lo que HAY en los datos: nombres de personas del equipo, turnos que existen y
+// días en que el local abre. Así cada ejemplo que se ofrece se entiende (hay una prueba que lo comprueba con varios equipos).
+// FUNCIÓN PURA, sin DOM. ejemplosReales(estado, vista) → ['Marta libra el viernes', …]
+const DIAS_PL = { 1: 'lunes', 2: 'martes', 3: 'miércoles', 4: 'jueves', 5: 'viernes', 6: 'sábados', 7: 'domingos' };
+const DIA_UN = { 1: 'lunes', 2: 'martes', 3: 'miércoles', 4: 'jueves', 5: 'viernes', 6: 'sábado', 7: 'domingo' };
+const primero = (p) => String(p.nombre || '').trim().split(/\s+/)[0];
+
+function ejemplosReales(estado, vista = '') {
+  const personas = (estado.personas || []).filter((p) => !p.fin && primero(p));
+  // solo nombres de pila que no se repiten (si no, la frase pediría aclarar quién)
+  const cuenta = new Map();
+  for (const p of personas) cuenta.set(primero(p).toLowerCase(), (cuenta.get(primero(p).toLowerCase()) || 0) + 1);
+  const unicas = personas.filter((p) => cuenta.get(primero(p).toLowerCase()) === 1);
+  if (!unicas.length) return [];
+  const cierre = new Set(((estado.local && estado.local.diasCierre) || []).filter((x) => typeof x === 'number'));
+  const abiertos = [5, 6, 7, 4, 3, 2, 1].filter((d) => !cierre.has(d));
+  const dia = (i) => DIA_UN[abiertos[i % abiertos.length] || 5];
+  const diaPl = (i) => DIAS_PL[abiertos[i % abiertos.length] || 6];
+  const n = (i) => primero(unicas[i % unicas.length]);
+  const partido = (estado.turnos || []).find((t) => (t.tramos || []).length >= 2);
+  const turno = partido || (estado.turnos || [])[0];
+  const turnoTxt = !turno ? null : partido ? 'de partido' : 'de ' + String(turno.nombre).toLowerCase();
+  const otra = unicas.length > 2 ? 2 : 1;
+  const E = {
+    libra: `${n(0)} libra el ${dia(0)}`,
+    baja: `${n(1)} está de baja del 10 al 15`,
+    vacas: `${n(otra)} se va de vacaciones del 22 al 31`,
+    noPuede: `${n(1)} no puede los ${diaPl(1)}`,
+    celda: turnoTxt ? `${n(0)} trabaja ${turnoTxt} el ${dia(1)}` : null,
+    quita: `quita a ${n(1)} del ${dia(0)}`,
+    cambio: unicas.length > 2 ? `${n(0)} cambia su turno con ${n(otra)} el ${dia(2)}` : null,
+    horas: `sube a ${n(otra)} a 40 horas`,
+    cierre: 'el 24 cerramos',
+    festivo: 'el 6 de enero es festivo',
+  };
+  const porVista = {
+    cuadrante: ['celda', 'cambio', 'quita', 'libra'],
+    ausencias: ['baja', 'vacas', 'libra', 'noPuede'],
+    equipo: ['horas', 'noPuede', 'baja'],
+    local: ['cierre', 'festivo'],
+    necesidades: ['cierre'],
+  };
+  const orden = [...(porVista[vista] || []), 'libra', 'baja', 'noPuede', 'celda', 'cambio', 'horas', 'cierre', 'vacas', 'quita', 'festivo'];
+  const out = [];
+  for (const k of orden) if (E[k] && !out.includes(E[k])) out.push(E[k]);
+  return out.slice(0, 6);
+}
+
+Object.defineProperty(__exp, "ejemplosReales", { enumerable: true, get: () => ejemplosReales });
+});
+
 __def("app/planes.js", function (__exp) {
 // «Elige tu cuenta» (SOLO edición comercial): tres planes en tarjetas comparables, en una pantalla propia encima de la aplicación.
 // Todavía no hay cuentas ni pagos: los botones no piden datos de pago ni crean nada.
@@ -18342,7 +18646,7 @@ const COMERCIAL = false;
 Object.defineProperty(__exp, "COMERCIAL", { enumerable: true, get: () => COMERCIAL });
 });
 
-window.PARTIDA_VERSION = "2026-12-22 15:05";
+window.PARTIDA_VERSION = "2026-12-22 18:07";
 window.PARTIDA_EDICION = "comercial";
 __req("app/principal.js");
 </script>
