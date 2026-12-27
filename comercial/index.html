@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-fUZ3zQ98rFOpCjcadxUm4oi99HAsftzWHzS+daDeu7I=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-g6iun/uaJwcVql9TNZ1Gy5AB0n7qF9al3Ckt4K4UXbE=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -5791,10 +5791,10 @@ function restaurarFoco(sel) {
 }
 alPintar(pintarTodo);
 
-// Ronda 9: ajustes de móvil que se aplican a lo ya pintado. Fechas «dd/mm/aaaa»: teclado numérico con punto
-// (el lector acepta 3.1.2027 y 3/1); tablas que en móvil pasan a bloques: cada dato lleva el rótulo de su columna.
+// Ronda 9: ajustes de móvil que se aplican a lo ya pintado. Fechas «dd/mm/aaaa»: teclado solo de cifras
+// (las barras se ponen solas al escribir; el lector acepta 3.1.2027, 3/1 y 15012027); tablas que en móvil pasan a bloques: cada dato lleva el rótulo de su columna.
 function afinarCampos() {
-  for (const i of document.querySelectorAll('input[placeholder="dd/mm/aaaa"]:not([inputmode])')) { i.setAttribute('inputmode', 'decimal'); i.setAttribute('autocomplete', 'off'); }
+  for (const i of document.querySelectorAll('input[placeholder="dd/mm/aaaa"]:not([inputmode])')) { i.setAttribute('inputmode', 'numeric'); i.setAttribute('autocomplete', 'off'); }
   if (esMovil()) for (const t of document.querySelectorAll('.pagina table.lista:not(.bloques)')) t.classList.add('bloques');
   for (const t of document.querySelectorAll('table.bloques:not([data-et])')) {
     const cab = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
@@ -5927,6 +5927,10 @@ document.addEventListener('input', (ev) => {
   const el = ev.target;
   if (el.form && el.form.id === 'form-asis3' && el.name && el.name.startsWith('n|')) { app.asistenteNec = app.asistenteNec || {}; app.asistenteNec[el.name] = el.value; }
   marcarSucio(el);
+  // Fechas en el móvil: el teclado numérico no trae «/». Si solo hay cifras, se ponen las barras al escribir (15012027 → 15/01/2027).
+  if (el.placeholder === 'dd/mm/aaaa' && ev.inputType && !ev.inputType.startsWith('delete') && /^\d{2}(\/\d{0,2})?\d*$/.test(el.value) && el.value.replace('/', '').length >= 3) {
+    const v = el.value.replace('/', ''); el.value = [v.slice(0, 2), v.slice(2, 4), v.slice(4, 8)].filter(Boolean).join('/');
+  }
   // RC-12: el total «sem.» de las tablas de formulario (temporada, paso 3) se actualiza al escribir
   // R3C-13: en las horas de la alta rápida solo entran cifras y coma
   if (el.name === 'horasSemana' && el.form && ['form-rapida', 'form-asis2'].includes(el.form.id) && /[^0-9.,]/.test(el.value)) el.value = el.value.replace(/[^0-9.,]/g, '');
@@ -6770,6 +6774,9 @@ function leerFecha(texto, anioPorDefecto) {
   else if ((x = /^(\d{1,2})[/.-](\d{1,2})(?:[/.-](\d{2}|\d{4}))?$/.exec(t))) {
     d = +x[1]; m = +x[2];
     a = x[3] ? (x[3].length === 2 ? 2000 + Number(x[3]) : Number(x[3])) : anioCercano(d, m, anioPorDefecto);
+  } else if ((x = /^(\d{2})(\d{2})(\d{4}|\d{2})$/.exec(t))) {
+    // Solo cifras, sin separadores (teclado numérico del móvil): 15012027 o 150127.
+    d = +x[1]; m = +x[2]; a = x[3].length === 2 ? 2000 + Number(x[3]) : Number(x[3]);
   } else return null;
   if (!a) return null;
   const f = `${a}-${dos(m)}-${dos(d)}`;
@@ -16080,16 +16087,12 @@ function htmlEscribir() {
     <p class="peq gris">Entiendo: ausencias, bajas y vacaciones · «no puede los sábados» · cierres y festivos · cambiar o quitar un turno · cambio de turno entre dos · horas por semana · altas y bajas de personas. Los nombres, con o sin tilde, mayúsculas o apodo.</p>`;
 }
 
-/** Botón de dictar y su aviso: el audio lleva los nombres reales, y eso se dice siempre, junto al botón. */
+/** Botón de dictar (David decidió el 26-12-2026 quitar el aviso de privacidad del dictado). */
 function htmlVoz() {
   const motor = motorVoz();
   if (!motor && !est.voz) return H`<p class="peq gris" id="asist-sin-voz">Este navegador no tiene dictado propio. ${OTRA_FORMA}</p>`;
   const rotulo = !est.voz ? 'Dictar con el micrófono' : est.vozFase === 'transcribiendo' ? 'Transcribiendo…' : 'Parar el dictado';
-  const donde = motor === 'servidor' ? 'se envía a Groq para transcribirlo' : `puede salir de ${aqui()}: el navegador lo manda a su fabricante (Google en Chrome) para transcribirlo`;
-  const movil = esMovil();
-  const verAviso = !movil || est.vozInfo || !!est.voz; // en el móvil el aviso va plegado tras la «i»; al dictar se ve siempre
-  return H`<div class="botones" style="margin:6px 0 0"><button type="button" class="accion sec" id="asist-voz" data-accion="asistente-voz" aria-pressed="${est.voz ? 'true' : 'false'}" ${est.vozFase === 'transcribiendo' ? crudo('disabled') : ''}>${rotulo}</button>${movil ? H`<button type="button" class="info-voz" data-accion="asistente-voz-info" aria-expanded="${verAviso ? 'true' : 'false'}" aria-controls="asist-aviso-voz" aria-label="Más información sobre el dictado y tu privacidad" title="Más información sobre el dictado">i</button>` : ''}${est.voz && est.vozFase !== 'transcribiendo' ? H` <span class="peq" role="status"><b>Escuchando…</b></span>` : ''}</div>
-    ${verAviso ? H`<p class="peq gris" id="asist-aviso-voz">Al dictar, el audio ${donde}, con los nombres tal como los digas: en la voz no se pueden cambiar. Revisa el texto antes de ${esMovil() ? 'tocar' : 'pulsar'} «Ver qué haría».</p>` : ''}
+  return H`<div class="botones" style="margin:6px 0 0"><button type="button" class="accion sec" id="asist-voz" data-accion="asistente-voz" aria-pressed="${est.voz ? 'true' : 'false'}" ${est.vozFase === 'transcribiendo' ? crudo('disabled') : ''}>${rotulo}</button>${est.voz && est.vozFase !== 'transcribiendo' ? H` <span class="peq" role="status"><b>Escuchando…</b></span>` : ''}</div>
     ${est.vozError ? H`<p class="er" role="alert" id="asist-error-voz">${est.vozError}</p>` : ''}`;
 }
 
@@ -16382,7 +16385,6 @@ const accionesAsistente = {
   'asistente-volver': () => { est.paso = 'escribir'; est.errorTexto = ''; render('textarea'); },
   'asistente-marca': (el) => { est.marcadas[Number(el.dataset.i)] = el.checked; render('[data-accion="asistente-hacer"]'); },
   'asistente-resp': (el) => respuesta(el),
-  'asistente-voz-info': () => { est.vozInfo = !est.vozInfo; render('[data-accion="asistente-voz-info"]'); },
   'asistente-persona': (el) => {
     const x = est.res && est.res.noEntendido[Number(el.dataset.i)];
     const p = app.estado.personas.find((q) => q.id === (el.dataset.pid || (el.value || '')));
@@ -18646,7 +18648,7 @@ const COMERCIAL = false;
 Object.defineProperty(__exp, "COMERCIAL", { enumerable: true, get: () => COMERCIAL });
 });
 
-window.PARTIDA_VERSION = "2026-12-22 18:07";
+window.PARTIDA_VERSION = "2026-12-27 06:56";
 window.PARTIDA_EDICION = "comercial";
 __req("app/principal.js");
 </script>
