@@ -2,14 +2,16 @@
 // No se usa al abrir dist/partida.html con doble clic (file://), donde un service worker no existe.
 // Estrategia: precachear el HTML y los iconos al instalar; después, «caché primero» y, si no está, la red.
 // Nunca toca los datos del usuario (viven en el almacén local del navegador) ni hace peticiones a otros dominios.
-const VERSION = 'partida-pwa-comercial-v5'; // súbela a mano cada vez que se publique un partida.html nuevo
+const VERSION = 'partida-pwa-comercial-v6'; // súbela a mano cada vez que se publique un partida.html nuevo
+// Solo se borran las cachés de esta misma edición (base y comercial comparten origen y no deben vaciarse entre sí).
+const PREFIJO = VERSION.replace(/\d+$/, '');
 const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icono-192.png', './icons/icono-512.png', './icons/icono-maskable-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION && k.startsWith(PREFIJO)).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);

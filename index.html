@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-CKInw9t0b83HuOVnLgkJY6Fp3QinysAZFL9UJvdiSGw=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-EEqPBTeoCi5+Qe74qFZD7bZDAtUmQjSiDohY04uyqo4=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -786,6 +786,7 @@ button.ed-b:hover{background:var(--azul-f);border-color:var(--azul)}
   .mtop h1,body.movil-app #cab .mtop h1{flex:1 1 0;min-width:0;width:auto;font-size:18px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
   body.movil-app #cab .mtop h1.mes{text-align:center}
   .mtop.sin-atras h1{padding-left:12px}
+  .ib-imprev{color:var(--rojo)}
   .ib{flex:0 0 48px;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:inherit;border-radius:24px;font-size:24px}
   .ib:disabled{color:var(--des);opacity:.45}
   .atras-mas{display:inline-flex;align-items:center;min-height:48px;padding:0 8px 0 0;border:0;background:none;color:var(--azul);font-weight:600}
@@ -1944,6 +1945,28 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
 }
 @media(max-width:760px){
   .otros-meses > summary,.od-no > summary{min-height:44px;display:flex;align-items:center}
+}
+
+/* móvil apaisado (poca altura, en cualquier ancho): la cabecera se aligera y se va con el desplazamiento,
+   la barra inferior baja y la rejilla ocupa casi toda la pantalla. */
+@media screen and (max-height:520px) and (orientation:landscape) and (pointer:coarse){
+  .cab{position:static!important;padding:2px 10px;gap:0 10px}
+  .cab .nota-cab,.btn-feedback,[data-accion=ley-pc],.leyenda-edicion,.bm{display:none!important}
+  .secciones button,.mesnav button,.estado .enlace,.btn-asistente,.cab button{min-height:38px}
+  .inferior button{min-height:36px!important;font-size:12px}
+  #raiz:has(nav.inferior){padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+  #inferior .menu-mas{bottom:calc(36px + env(safe-area-inset-bottom))}
+  .env{max-height:calc(100dvh - 36px - 8px - env(safe-area-inset-bottom))}
+}
+
+/* Con un panel lateral abierto (editor de celda, resumen, Imprevistos, Publicar): celdas algo más estrechas y los totales
+   («h mes», «S+D», «part.») fijos a la derecha, para no perder el dato que decide el cambio aunque la rejilla se desplace. */
+@media screen and (min-width:761px){
+  .cuerpo:not(.ancho) .rej td.c{min-width:22px;width:22px}
+  .cuerpo:not(.ancho) .rej th.tot,.cuerpo:not(.ancho) .rej td.tot{position:sticky;background-color:var(--fondo);z-index:1}
+  .cuerpo:not(.ancho) .rej .tot:nth-last-child(1){right:0}
+  .cuerpo:not(.ancho) .rej .tot:nth-last-child(2){right:34px}
+  .cuerpo:not(.ancho) .rej .tot:nth-last-child(3){right:68px}
 }
 
 </style>
@@ -6265,8 +6288,9 @@ const { REGLAS_UI, validarRegla } = __req("app/validar.js");
 const { idLibre } = __req("motor/tiempo.js");
 const { CLAVES_REGLAS } = __req("motor/reglas.js");
 const { normalizarTelefono, normalizarCorreo } = __req("util/contacto.js");
+const { COMERCIAL, PFX } = __req("app/edicion.js");
 
-const K = { estado: 'partida.estado', copias: 'partida.copias', ui: 'partida.ui', ilegible: 'partida.ilegible' };
+const K = { estado: PFX + 'estado', copias: PFX + 'copias', ui: PFX + 'ui', ilegible: PFX + 'ilegible' };
 const MAX_COPIAS = 10;
 const memoria = Object.create(null); // si el navegador no deja guardar, al menos dura la sesión
 
@@ -6391,7 +6415,7 @@ function ilegibleApartado() { try { return !!window.localStorage.getItem(K.ilegi
 const LIMITE_ESPACIO = 5000000;
 function espacioUsado() {
   let n = 0;
-  try { for (let i = 0; i < window.localStorage.length; i++) { const k = window.localStorage.key(i); if (k && k.startsWith('partida.')) n += k.length + (window.localStorage.getItem(k) || '').length; } } catch { /* sin acceso */ }
+  try { for (let i = 0; i < window.localStorage.length; i++) { const k = window.localStorage.key(i); if (k && k.startsWith(PFX)) n += k.length + (window.localStorage.getItem(k) || '').length; } } catch { /* sin acceso */ }
   return { usado: n, limite: LIMITE_ESPACIO, parte: n / LIMITE_ESPACIO };
 }
 
@@ -7336,6 +7360,18 @@ Object.defineProperty(__exp, "construirMailto", { enumerable: true, get: () => c
 Object.defineProperty(__exp, "correoValido", { enumerable: true, get: () => correoValido });
 });
 
+__def("app/edicion.js", function (__exp) {
+// Edición de la aplicación, decidida AL CONSTRUIR (no es una opción de la persona que la usa).
+// `node herramientas/construir.mjs` deja COMERCIAL = false; con --edicion=comercial el constructor escribe true.
+// Lo que solo lleva la otra edición va entre marcas que la edición base elimina del todo.
+const COMERCIAL = false;
+// Prefijo de las claves de localStorage: base y comercial viven bajo el mismo origen (github.io) y no deben pisarse los datos.
+const PFX = 'partida.'/*COM*/ + (COMERCIAL ? 'com.' : '')/*FINCOM*/;
+
+Object.defineProperty(__exp, "COMERCIAL", { enumerable: true, get: () => COMERCIAL });
+Object.defineProperty(__exp, "PFX", { enumerable: true, get: () => PFX });
+});
+
 __def("app/motorweb.js", function (__exp) {
 // Ejecuta el generador en un Web Worker creado desde un Blob (con el mismo texto del motor
 // que lleva la página). Si el navegador no deja crear el worker (marco aislado, política),
@@ -7575,6 +7611,7 @@ __def("app/movil.js", function (__exp) {
 const { app } = __req("app/nucleo.js");
 const { publicacionVigente, diferencias } = __req("motor/resumen.js");
 const { H, crudo, cap, nombreMes, plural, num } = __req("app/util.js");
+const { PFX } = __req("app/edicion.js");
 
 const TRAZOS = {
   cuadrante: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4M9 10v11M15 10v11"/>',
@@ -7584,6 +7621,7 @@ const TRAZOS = {
   atras: '<path d="M15 5l-7 7 7 7"/>',
   adelante: '<path d="M9 5l7 7-7 7"/>',
   deshacer: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+  imprevisto: '<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.2"/>',
   rehacer: '<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>',
   cerrar: '<path d="M6 6l12 12M18 6L6 18"/>',
   filtro: '<path d="M4 6h16M7 12h10M10 18h4"/>',
@@ -7641,7 +7679,7 @@ function htmlCabeceraMovil(hay) {
     return H`<div class="mtop"><button type="button" class="ib" data-accion="revisar-volver" aria-label="Volver al cuadrante">${icono('atras')}</button><h1>Revisar ${nombreMes(mes, false)}</h1>${btnHistoria()}</div>`;
   }
   if (vista === 'cuadrante') {
-    return H`<div class="mtop"><button type="button" class="ib" data-accion="mes-ant" aria-label="Mes anterior">${icono('atras')}</button><h1 class="mes">${cap(nombreMes(mes))}</h1><button type="button" class="ib" data-accion="mes-sig" aria-label="Mes siguiente">${icono('adelante')}</button>${btnHistoria()}</div>
+    return H`<div class="mtop"><button type="button" class="ib" data-accion="mes-ant" aria-label="Mes anterior">${icono('atras')}</button><h1 class="mes">${cap(nombreMes(mes))}</h1><button type="button" class="ib" data-accion="mes-sig" aria-label="Mes siguiente">${icono('adelante')}</button><button type="button" class="ib ib-imprev" data-accion="algo" aria-label="Imprevistos: alguien no puede venir, cambios de última hora" title="Imprevistos">${icono('imprevisto')}</button>${btnHistoria()}</div>
       <div class="msub">${pastillaEstado(hay)}<div class="vista-sw" role="group" aria-label="Vista del cuadrante"><button type="button" data-accion="vista-dia" aria-pressed="${app.verMesMovil || app.verSemana || app.vistaExtra ? 'false' : 'true'}">Día</button><button type="button" data-accion="vista-semana" aria-pressed="${app.verSemana && !app.verMesMovil && !app.vistaExtra ? 'true' : 'false'}">Semana</button><button type="button" data-accion="vista-mes" aria-pressed="${app.verMesMovil && !app.vistaExtra ? 'true' : 'false'}">Mes</button></div></div>`;
   }
   const atras = app.panel ? H`<button type="button" class="ib" data-accion="cerrar-panel" aria-label="Volver">${icono('atras')}</button>`
@@ -7671,7 +7709,7 @@ function htmlInferiorMovil() {
 }
 
 const TEMAS = { auto: 'automático', claro: 'claro', oscuro: 'oscuro' };
-function temaActual() { try { const t = localStorage.getItem('partida.tema'); return TEMAS[t] ? t : 'auto'; } catch { return 'auto'; } }
+function temaActual() { try { const t = localStorage.getItem(PFX + 'tema'); return TEMAS[t] ? t : 'auto'; } catch { return 'auto'; } }
 const nombreTema = () => TEMAS[temaActual()];
 const OPCIONES_TEMA = [['claro', 'Claro'], ['oscuro', 'Oscuro'], ['auto', 'Automático (como tu dispositivo)']];
 /** Botón de tema con su menú justo debajo (claro, oscuro, automático). El icono dice el modo actual. */
@@ -7682,7 +7720,7 @@ function htmlBotonTema(clase) {
 }
 function elegirTema(k) {
   if (!TEMAS[k]) return;
-  try { localStorage.setItem('partida.tema', k); } catch { /* sin almacén */ }
+  try { localStorage.setItem(PFX + 'tema', k); } catch { /* sin almacén */ }
   aplicarTema();
 }
 /** Pone el tema en la página (claro, oscuro o el del aparato); al imprimir siempre sale claro. */
@@ -7695,12 +7733,12 @@ function aplicarTema() {
 }
 function siguienteTema() {
   const k = Object.keys(TEMAS);
-  try { localStorage.setItem('partida.tema', k[(k.indexOf(temaActual()) + 1) % k.length]); } catch { /* sin almacén */ }
+  try { localStorage.setItem(PFX + 'tema', k[(k.indexOf(temaActual()) + 1) % k.length]); } catch { /* sin almacén */ }
   aplicarTema();
 }
 
-function yaVisto(k) { try { return localStorage.getItem('partida.' + k) === '1'; } catch { return false; } }
-function marcarVisto(k) { try { localStorage.setItem('partida.' + k, '1'); } catch { /* sin almacén */ } }
+function yaVisto(k) { try { return localStorage.getItem(PFX + k) === '1'; } catch { return false; } }
+function marcarVisto(k) { try { localStorage.setItem(PFX + k, '1'); } catch { /* sin almacén */ } }
 
 /** Mensaje flotante sobre las pestañas: no empuja el contenido. Los que solo informan se van solos. */
 let reloj = null, ultimo = null;
@@ -13877,7 +13915,7 @@ function htmlCompartir({ estado, mes, hay, ps, texto }) {
     <section class="tarjeta publicar"><p><b>${!hay ? 'Sin cuadrante' : !pub ? 'Borrador' : n ? `${plural(n, 'cambio')} sin publicar` : 'Publicado'}</b><br><span class="gris">${hay ? 'Publicar guarda la versión que mandas.' : GENERA + '.'}</span></p>
       <button type="button" class="accion sec" data-accion="compartir-publicar" ${hay && !(pub && !n) ? '' : crudo('disabled')}>${pub ? (n ? 'Publicar cambios' : 'Publicado') : 'Publicar'}</button></section>
     <section class="tarjeta opciones" aria-label="Imprimir y calendario">
-      ${fila('imprimir', 'Imprimir o PDF', 'Una hoja A4: en el diálogo de impresión elige «Guardar como PDF»', 'data-accion="imprimir"')}
+      ${fila('imprimir', 'Imprimir o PDF', 'Una hoja A4. Para tener un PDF, en el diálogo de impresión abre la lista de impresoras (en el móvil: «Seleccionar impresora», arriba) y elige «Guardar como PDF»', 'data-accion="imprimir"')}
       ${hay ? plegada('ics', 'calendario', 'Al calendario del móvil', 'Archivo .ics', H`${persona('sal-ics-persona', 'Persona', 'elegir-persona-ics', personaIcs && ps.some((x) => x.id === personaIcs) ? personaIcs : personaElegida)}
         <div class="botones"><button type="button" class="accion sec" data-accion="ics-persona">De esta persona</button><button type="button" class="accion sec" data-accion="ics-equipo">De todo el equipo</button></div>
         <p class="peq gris">El del equipo lleva los nombres de todos.</p>`)
@@ -18173,8 +18211,9 @@ __def("app/iacliente.js", function (__exp) {
 // La única parte de la aplicación que habla con la red, y solo cuando la sirve servidor/servidor.mjs (que marca la página con
 // <meta name="partida-ia">). Abierta como fichero no hay marca, no hay llamadas y la CSP las prohíbe (connect-src 'none').
 const { leer, escribir } = __req("app/almacen.js");
+const { PFX } = __req("app/edicion.js");
 
-const CLAVE = 'partida.ia';
+const CLAVE = PFX + 'ia';
 
 function iaDisponible() {
   return /^https?:$/.test(window.location.protocol) && !!document.querySelector('meta[name="partida-ia"]');
@@ -18413,7 +18452,7 @@ function ejemplosReales(estado, vista = '') {
 Object.defineProperty(__exp, "ejemplosReales", { enumerable: true, get: () => ejemplosReales });
 });
 
-window.PARTIDA_VERSION = "2026-12-27 06:56";
+window.PARTIDA_VERSION = "2026-12-27 07:12";
 window.PARTIDA_EDICION = "base";
 __req("app/principal.js");
 </script>
