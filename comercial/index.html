@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-8k5ccSxLZvOFofXGVBVaXvUUHWJK216VqXDMdLfRNeE=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-K6PWOmlXSYMe0GdlA69t1yaCpNNtM6QMuFxWqxJ53CY=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -2009,9 +2009,10 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
 .pagina h4.sub2{margin:14px 0 6px;font-size:13px;line-height:18px;color:var(--gris)}
 
 /* Fechas con botón de calendario */
-.campo-fecha{display:flex;gap:6px;align-items:stretch;position:relative}
-.campo-fecha > input[data-cal]{flex:1 1 auto;min-width:0;width:auto}
-.cal-btn{flex:0 0 44px;min-width:44px;min-height:0;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--tinta);background:var(--fondo);color:var(--tinta);border-radius:0}
+.campo-fecha{display:flex;gap:4px;align-items:stretch;position:relative;min-width:0;max-width:100%}
+.campo-fecha > input[data-cal]{flex:1 1 0;min-width:0;width:0}
+.fila2 > .campo,.fila2 > div{min-width:0}
+.cal-btn{flex:0 0 38px;min-width:38px;min-height:0;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--tinta);background:var(--fondo);color:var(--tinta);border-radius:0}
 .cal-oculto{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
 
 </style>
@@ -5712,7 +5713,7 @@ function htmlCabecera() {
   return H`<span class="marca">Partida</span>
     <div class="cab-izq"><nav class="mesnav" aria-label="Cambiar de mes"><button type="button" class="ic-b" data-accion="mes-ant" aria-label="Mes anterior, ${nombreMes(mesAnterior(mes), false)}" title="${cap(nombreMes(mesAnterior(mes), false))}">${icono('atras')}</button>
     <h1 title="${nombreCabecera(estado)}">${cap(nombreMes(mes))} <small>${nombreCabecera(estado)}</small></h1><button type="button" class="ic-b" data-accion="mes-sig" aria-label="Mes siguiente, ${nombreMes(mesSiguiente(mes), false)}" title="${cap(nombreMes(mesSiguiente(mes), false))}">${icono('adelante')}</button></nav>
-    ${cuad ? H`<div class="vista-pc" role="group" aria-label="Ver el cuadrante por"><span class="vp-et" aria-hidden="true">Ver</span>${[['ver-mes-pc', 'Mes', !app.verSemana && !app.vistaExtra], ['ver-semana-pc', 'Semana', app.verSemana && !app.vistaExtra], ['ver-dia-pc', 'Día', app.vistaExtra === 'dia'], ['ver-puesto-pc', 'Por puesto', app.vistaExtra === 'puesto'], ['ver-cobertura-pc', 'Cobertura', app.vistaExtra === 'cobertura']].map(([a, t, on]) => H`<button type="button" data-accion="${a}" aria-pressed="${on ? 'true' : 'false'}">${t}</button>`)}</div>${hay ? htmlFiltrosBarra() : ''}${hay ? htmlLeyendaBarra() : ''}` : ''}</div>
+    ${cuad ? H`<div class="vista-pc" role="group" aria-label="Ver el cuadrante por"><span class="vp-et" aria-hidden="true">Ver</span>${[['ver-dia-pc', 'Día', app.vistaExtra === 'dia'], ['ver-mes-pc', 'Mes', !app.verSemana && !app.vistaExtra], ['ver-semana-pc', 'Semana', app.verSemana && !app.vistaExtra], ['ver-puesto-pc', 'Por puesto', app.vistaExtra === 'puesto'], ['ver-cobertura-pc', 'Cobertura', app.vistaExtra === 'cobertura']].map(([a, t, on]) => H`<button type="button" data-accion="${a}" aria-pressed="${on ? 'true' : 'false'}">${t}</button>`)}</div>${hay ? htmlFiltrosBarra() : ''}${hay ? htmlLeyendaBarra() : ''}` : ''}</div>
     <div class="cab-der"><div class="estado-mes" aria-live="polite">${htmlEstadoMes()}${!salud.ok ? H`<span class="pill mal">No se guarda</span>` : ''}${estado.ejemplo ? H`<span class="pill ejemplo" role="note" title="Son datos inventados para probar. Con «Más acciones» puedes empezar el tuyo.">Ejemplo</span>` : ''}</div>
     <div class="estado">${htmlBotonAsistente()}<button type="button" class="ic-b" data-accion="deshacer" ${ultimo && !app.generando ? '' : crudo('disabled')} aria-label="${ultimo ? 'Deshacer: ' + ultimo.texto : 'Deshacer'}" title="${ultimo ? 'Deshacer: ' + ultimo.texto + ' (Ctrl+Z)' : 'Nada que deshacer en esta sesión (para volver atrás usa las copias de «Copias»)'}">${icono('deshacer')}</button>${htmlBotonTema('ic-b solo-pc')}${htmlMenuAcciones()}<button type="button" class="accion sec solo-pc" data-accion="algo">Imprevistos</button>${publicar}</div></div>
     ${htmlSecciones()}
@@ -6145,7 +6146,7 @@ const app = {
   foco: null,           // celda con el foco de teclado {pid,f} o {fila,f}
   diaMovil: null,       // fecha de la vista de día en móvil
   verMesMovil: false,
-  verSemana: false,     // vista de semana (móvil y escritorio); no se guarda con el restaurante
+  verSemana: typeof window !== 'undefined' && !!window.matchMedia && !window.matchMedia('(max-width: 760px)').matches, // vista de semana (móvil y escritorio); en escritorio es la de entrada; no se guarda con el restaurante
   semana: null,         // lunes de la semana abierta
   vistaExtra: '',       // otras vistas del cuadrante: '' (Mes/Semana/Día de siempre) | 'dia' (solo escritorio) | 'puesto' | 'cobertura'; en memoria
   puestoVista: '',      // puesto que se mira en «Por puesto»
@@ -7784,7 +7785,7 @@ function htmlCabeceraMovil(hay) {
   }
   if (vista === 'cuadrante') {
     return H`<div class="mtop"><button type="button" class="ib" data-accion="mes-ant" aria-label="Mes anterior">${icono('atras')}</button><h1 class="mes">${cap(nombreMes(mes))}</h1><button type="button" class="ib" data-accion="mes-sig" aria-label="Mes siguiente">${icono('adelante')}</button><button type="button" class="ib ib-imprev" data-accion="algo" aria-label="Imprevistos: alguien no puede venir, cambios de última hora" title="Imprevistos">${icono('imprevisto')}</button>${btnHistoria()}</div>
-      <div class="msub">${pastillaEstado(hay)}<div class="vista-sw" role="group" aria-label="Vista del cuadrante"><button type="button" data-accion="vista-dia" aria-pressed="${app.verMesMovil || app.verSemana || app.vistaExtra ? 'false' : 'true'}">Día</button><button type="button" data-accion="vista-semana" aria-pressed="${app.verSemana && !app.verMesMovil && !app.vistaExtra ? 'true' : 'false'}">Semana</button><button type="button" data-accion="vista-mes" aria-pressed="${app.verMesMovil && !app.vistaExtra ? 'true' : 'false'}">Mes</button></div></div>`;
+      <div class="msub">${pastillaEstado(hay)}<div class="vista-sw" role="group" aria-label="Vista del cuadrante"><button type="button" data-accion="vista-dia" aria-pressed="${app.verMesMovil || app.verSemana || app.vistaExtra ? 'false' : 'true'}">Día</button><button type="button" data-accion="vista-mes" aria-pressed="${app.verMesMovil && !app.vistaExtra ? 'true' : 'false'}">Mes</button><button type="button" data-accion="vista-semana" aria-pressed="${app.verSemana && !app.verMesMovil && !app.vistaExtra ? 'true' : 'false'}">Semana</button></div></div>`;
   }
   const atras = app.panel ? H`<button type="button" class="ib" data-accion="cerrar-panel" aria-label="Volver">${icono('atras')}</button>`
     : EN_MAS.includes(vista) ? H`<button type="button" class="atras-mas" data-accion="atras-mas" aria-label="Volver a Más">${icono('atras')}<span>Más</span></button>` : '';
@@ -13835,7 +13836,7 @@ function htmlReparto() {
   const media = (k, grupo) => { const g = grupo ? filas.filter((x) => x.contrato === grupo) : filas; return g.length ? g.reduce((s, x) => s + x[k], 0) / g.length : 0; };
   const principal = H`<div class="pagina">
     <h2>Reparto de ${nombreMes(mes)}</h2>
-    <p class="intro">Horas del mes frente a lo que da el contrato (descontando ausencias), y cómo se reparten fines de semana, cierres, partidos y festivos. Solo cómputo de este mes: la bolsa de horas anual queda fuera. Las cifras en rojo se alejan mucho de la media de quienes tienen el mismo tipo de contrato.</p>
+    <p class="intro">Horas del mes frente a horas según contrato (descontando ausencias), y cómo se reparten fines de semana, cierres, partidos y festivos. Solo cómputo de este mes: la bolsa de horas anual queda fuera.</p>
     ${filas.length ? H`<table class="lista"><thead><tr><th>Persona</th><th>Contrato</th><th class="num">Horas</th><th class="num">Objetivo</th><th class="num">Diferencia</th><th class="num">Días</th><th class="num" title="Fines de semana con algún turno">Findes trab.</th><th class="num">Findes libres</th><th class="num">Sáb.</th><th class="num">Dom.</th><th class="num" title="Turnos que acaban a la hora de cerrar el servicio">Turnos de cierre</th><th class="num">Partidos</th>${form.length ? H`<th class="num" title="Turnos en ${form.map((q) => q.nombre.toLowerCase()).join(', ')}${varios ? ', por restaurante' : ''}">${form.map((q) => q.nombre).join('/')}</th>` : ''}<th class="num">Festivos</th>${varios ? localesDe(estado).map((l) => H`<th class="num" title="Días en ${l.nombre}">${l.nombre}</th>`) : ''}${conLunes ? H`<th class="num" title="Lunes: libre / partido / solo tarde / mediodía">Lunes L/P/T/M</th>` : ''}</tr></thead><tbody>
       ${filas.map((x) => {
         const delGrupo = filas.filter((y) => y.contrato === x.contrato).length;
@@ -13848,7 +13849,10 @@ function htmlReparto() {
       })}
       <tr><td><b>Media</b></td><td></td><td class="num">${num(media('horas'))}</td><td></td><td></td><td class="num">${num(media('dias'))}</td><td class="num">${num(media('findesTrabajados'))}</td><td class="num">${num(media('findesLibres'))}</td><td class="num">${num(media('sabados'))}</td><td class="num">${num(media('domingos'))}</td><td class="num">${num(media('cierres'))}</td><td class="num">${num(media('partidos'))}</td>${form.length ? H`<td></td>` : ''}<td class="num">${num(media('festivos'))}</td></tr>
     </tbody></table>
-    <p class="peq gris">${plural(conObj.length, 'persona')} con horas de contrato; los extras no tienen objetivo. «Diferencia» en ocre subrayado: más de 6 h (o del 5 %) por encima o por debajo.</p>` : H`<p class="gris">Aún no hay cuadrante este mes.</p>`}
+    <div class="peq gris leyenda-colores"><p><b>Qué significan las cifras marcadas</b> (ocre y subrayadas):</p>
+      <ul style="padding-left:18px;margin:2px 0"><li><b>Diferencia:</b> las horas del mes se apartan más de 6 h (o más del 5 % de su objetivo) de las que le tocan según su contrato, por encima o por debajo.</li>
+      <li><b>Findes trab., Turnos de cierre y Partidos:</b> esa persona está muy lejos de la media de quienes tienen su mismo tipo de contrato (al menos 3 de diferencia y la mitad de la media; solo se compara si hay 3 o más personas con ese contrato).</li></ul>
+      <p>${conObj.length} de ${plural(filas.length, 'persona')} tienen horas de contrato. Los extras no tienen, así que su «Objetivo» y su «Diferencia» salen vacíos.</p></div>` : H`<p class="gris">Aún no hay cuadrante este mes.</p>`}
   </div>`;
   const lado = H`<h2>Qué hacer si no cuadra</h2>
     <p class="gris">Esta tabla solo cuenta lo que hay en el cuadrante; los cambios se hacen allí. Pulsa «Ver sus turnos» en la fila de la persona:</p>
@@ -13880,11 +13884,11 @@ const { publicacionVigente, diferencias } = __req("motor/resumen.js");
 const { verificarMes } = __req("motor/verificar.js");
 const { normalizarEstado } = __req("app/almacen.js");
 const { csvLargo, icsCalendario, COLUMNAS_CSV_LARGO, tramosDelMes, campoCSV } = __req("util/exportar.js");
-const { anadirSolicitud, abrirFeedback } = __req("app/feedback.js");
+const { abrirFeedback } = __req("app/feedback.js");
 const { icono } = __req("app/movil.js");
 const { enviosDe } = __req("util/contacto.js");
 const { accionesEquipo } = __req("app/equipo.js");
-const { H, crudo, num, nombreMes, fechaCorta, DIA_CORTO, horario, plural, clave, esMovil } = __req("app/util.js");
+const { H, crudo, num, nombreMes, fechaCorta, DIA_CORTO, horario, plural, clave, esMovil, momentoES } = __req("app/util.js");
 
 function ausente(estado, pid, f) { return (estado.ausencias || []).some((a) => a.tipo !== 'pedido' && a.personaId === pid && a.desde <= f && f <= (a.hasta || a.desde)); }
 function fueraContrato(p, f) { return (p.alta && f < p.alta) || (p.fin && f > p.fin); }
@@ -13977,7 +13981,6 @@ function textoPersona(estado, mes, pid) {
 
 let personaElegida = null;
 let personaIcs = null;
-let herrOk = '';
 let herrErr = '';
 const slug = (t) => clave(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -14024,8 +14027,10 @@ function htmlCompartir({ estado, mes, hay, ps, texto }) {
       ${faltaTel || faltaCor ? H`<p class="peq gris falta-dato"><button type="button" class="enlace" data-accion="ficha-persona" data-id="${quien.id}">Añade ${faltaTel && faltaCor ? 'su teléfono y su correo' : faltaTel ? 'su teléfono' : 'su correo'} en Equipo</button> para que se abra directo ${faltaTel && faltaCor ? 'a su chat o su correo' : faltaTel ? 'a su chat' : 'a su correo'}. Sin eso, ${faltaTel ? 'WhatsApp te deja elegir el contacto' : 'se abre el correo en blanco'}.</p>` : ''}
       <p class="peq gris" id="sal-copiado" aria-live="polite">${hay ? 'Si no se abre el correo, usa «Copiar» y pégalo en tu programa.' : ''}</p>
       <button type="button" class="enlace" data-accion="copiar-todos" ${no}>Ver el texto de todos (${plural(ps.length, 'persona')})</button></section>
-    <section class="tarjeta publicar"><p><b>${!hay ? 'Sin cuadrante' : !pub ? 'Borrador' : n ? `${plural(n, 'cambio')} sin publicar` : 'Publicado'}</b><br><span class="gris">${hay ? 'Publicar guarda la versión que mandas.' : GENERA + '.'}</span></p>
-      <button type="button" class="accion sec" data-accion="compartir-publicar" ${hay && !(pub && !n) ? '' : crudo('disabled')}>${pub ? (n ? 'Publicar cambios' : 'Publicado') : 'Publicar'}</button></section>
+    <section class="tarjeta publicar" aria-label="Publicar">
+      <div><b>${!hay ? 'Sin cuadrante' : !pub ? 'Borrador: todavía sin publicar' : n ? `${plural(n, 'cambio')} sin publicar desde el ${momentoES(pub.en)}` : `Publicado el ${momentoES(pub.en)}`}</b>
+        <p class="peq gris">${!hay ? GENERA + '.' : !pub ? 'Publicar es dar por buena esta versión: la que mandas a tu equipo. Desde entonces Partida te dice qué cambia respecto a ella y si hay que avisar con antelación, según el convenio.' : n ? 'Lo publicado sigue siendo la versión anterior. Publica de nuevo para dar por buena la actual y comunicar los cambios.' : 'No hay nada pendiente: lo que ves es lo que ya diste por bueno.'}</p></div>
+      ${hay && !(pub && !n) ? H`<button type="button" class="accion sec" data-accion="compartir-publicar">${pub ? 'Publicar los cambios' : `Publicar ${nombreMes(mes, false)}`}</button>` : ''}</section>
     <section class="tarjeta opciones" aria-label="Imprimir y calendario">
       ${fila('imprimir', 'Imprimir o PDF', 'Una hoja A4. Para tener un PDF, en el diálogo de impresión abre la lista de impresoras (en el móvil: «Seleccionar impresora», arriba) y elige «Guardar como PDF»', 'data-accion="imprimir"')}
       ${hay ? plegada('ics', 'calendario', 'Al calendario del móvil', 'Archivo .ics', H`${persona('sal-ics-persona', 'Persona', 'elegir-persona-ics', personaIcs && ps.some((x) => x.id === personaIcs) ? personaIcs : personaElegida)}
@@ -14045,12 +14050,11 @@ function htmlCompartir({ estado, mes, hay, ps, texto }) {
     </section>
     <section class="tarjeta herramienta" aria-labelledby="sal-herr-t">
       <h2 id="sal-herr-t">¿Usas otro programa?</h2>
-      <p>Si quieres sacar los turnos hacia otro programa, dinos cuál. Cuantas más personas pidan el mismo, antes lo prepararemos.</p>
+      <p>Si quieres sacar los turnos hacia otro programa, dinos cuál. Se abre la ventana de comentarios con tu petición ya escrita: solo tienes que revisarla y pulsar «Enviar». Cuantas más personas pidan el mismo, antes lo prepararemos.</p>
       ${herrErr ? H`<p class="error" role="alert">${herrErr}</p>` : ''}
-      ${herrOk ? H`<p class="nota-ok" role="status"><b>Pedido anotado.</b> ${herrOk}</p>` : ''}
       <div class="campo"><label for="sal-herr">Programa(s) que usas</label><input type="text" id="sal-herr" maxlength="150" autocomplete="off" placeholder="Por ejemplo, el Excel de mi gestoría"></div>
       <div class="campo"><label for="sal-herr-nota">Qué necesitas sacar (opcional)</label><textarea id="sal-herr-nota" rows="2" maxlength="400"></textarea></div>
-      <button type="button" class="accion sec" data-accion="herr-guardar">Pedid que Partida exporte a este programa</button>
+      <button type="button" class="accion sec" data-accion="herr-guardar">Redactar la petición</button>
     </section>
     <p class="peq gris motivos">${icono('ok')}Los motivos de las ausencias no se envían.</p>
   </div>`;
@@ -14079,9 +14083,13 @@ const accionesSalidas = {
     window.scrollTo(0, 0);
   },
   'imprimir': () => {
+    // Se imprime el cuadrante del mes; al cerrar el diálogo (imprimas o canceles) se vuelve a Compartir.
+    const antes = { vista: app.vista, sel: app.sel, mes: app.verMesMovil, sem: app.verSemana, extra: app.vistaExtra };
     app.vista = 'cuadrante'; app.sel = null; app.verMesMovil = true; app.verSemana = false; app.vistaExtra = ''; pintar();
+    const volver = () => { window.removeEventListener('afterprint', volver); if (app.vista !== 'cuadrante') return; app.vista = antes.vista; app.sel = antes.sel; app.verMesMovil = antes.mes; app.verSemana = antes.sem; app.vistaExtra = antes.extra; pintar(); };
+    window.addEventListener('afterprint', volver);
     setTimeout(() => {
-      try { window.print(); } catch { mensaje('Este navegador no deja imprimir desde aquí. Abre el fichero directamente (doble clic) e imprime con Ctrl+P.', true); pintar(); }
+      try { window.print(); } catch { window.removeEventListener('afterprint', volver); mensaje('Este navegador no deja imprimir desde aquí. Abre el fichero directamente (doble clic) e imprime con Ctrl+P.', true); pintar(); }
     }, 60);
   },
   'csv': () => {
@@ -14121,12 +14129,11 @@ const accionesSalidas = {
   'herr-guardar': () => {
     const i = document.getElementById('sal-herr'), n = document.getElementById('sal-herr-nota');
     const que = i ? i.value.trim() : '';
-    if (!que) { herrErr = 'Escribe primero el nombre del programa que usas.'; herrOk = ''; pintar(); const x = document.getElementById('sal-herr'); if (x) x.focus(); return; }
-    const id = anadirSolicitud('herramienta', que, { ejemplo: n ? n.value.trim() : '' });
+    if (!que) { herrErr = 'Escribe primero el nombre del programa que usas.'; pintar(); const x = document.getElementById('sal-herr'); if (x) x.focus(); return; }
     herrErr = '';
-    herrOk = id ? `Para que nos llegue, pulsa «Enviar» en la ventana de comentarios. Cuantas más personas pidan el mismo programa, antes lo prepararemos.` : '';
+    const nota = n ? n.value.trim() : '';
     pintar();
-    if (id) abrirFeedback();
+    abrirFeedback({ mensaje: `Uso este programa y me gustaría poder exportar los turnos a él: ${que}.${nota ? ' Necesito sacar: ' + nota : ''}` });
   },
   'elegir-persona': (el) => { personaElegida = el.value; pintar(); },
   'copiar-persona': async () => {
@@ -15064,7 +15071,8 @@ function abrir(modo, foco) {
   render(foco);
 }
 function abrirFeedback({ mensaje = null } = {}) {
-  if (mensaje != null) est.mensaje = mensaje;
+  // si ya había algo escrito sin enviar, se conserva y la petición nueva va debajo
+  if (mensaje != null) est.mensaje = est.mensaje.trim() && !est.mensaje.includes(mensaje.trim()) ? est.mensaje.trim() + '\n\n' + mensaje : mensaje;
   abrir('comentarios', '#fb-mensaje');
 }
 //COM-INICIO
@@ -18726,7 +18734,7 @@ Object.defineProperty(__exp, "abrirPlanes", { enumerable: true, get: () => abrir
 Object.defineProperty(__exp, "cerrarPlanes", { enumerable: true, get: () => cerrarPlanes });
 });
 
-window.PARTIDA_VERSION = "2026-12-28 05:40";
+window.PARTIDA_VERSION = "2026-12-28 06:05";
 window.PARTIDA_EDICION = "comercial";
 __req("app/principal.js");
 </script>
