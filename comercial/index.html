@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-jlt1Hu8oQNHhpUpWH/Y0VXFYjyFFhVzVB4kwRyqL220=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-fb/qsSVsw7ehxj9aOZ9pF9ATooYa9ANVqcmQDLdEs9Y=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -1453,7 +1453,8 @@ table.rej.sem{width:100%}
 .rej.sem td.c .hor{display:block;font-size:12px;line-height:14px;font-weight:400;color:var(--gris)}
 .rej.sem thead th.dh{height:44px;font-size:15px;min-width:92px}
 .rej.sem thead th .dl{font-size:12px}
-.rej.sem .nom{min-width:150px;max-width:150px}
+.rej.sem .nom{min-width:150px;max-width:150px;width:150px}
+.rej.sem td.c,.rej.sem thead th.dh{width:12%}
 .rej.sem .hs{left:150px}
 .rej.sem td.sig,.rej.sem th.otro-mes{opacity:.55;cursor:default}
 .rej.sem td.sig:hover{outline:0}
@@ -1993,11 +1994,11 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
 /* Con un panel lateral abierto (editor de celda, resumen, Imprevistos, Publicar): celdas algo más estrechas y los totales
    («h mes», «S+D», «part.») fijos a la derecha, para no perder el dato que decide el cambio aunque la rejilla se desplace. */
 @media screen and (min-width:761px){
-  .cuerpo:not(.ancho) .rej td.c{min-width:22px;width:22px}
-  .cuerpo:not(.ancho) .rej th.tot,.cuerpo:not(.ancho) .rej td.tot{position:sticky;background-color:var(--fondo);z-index:1}
-  .cuerpo:not(.ancho) .rej .tot:nth-last-child(1){right:0}
-  .cuerpo:not(.ancho) .rej .tot:nth-last-child(2){right:34px}
-  .cuerpo:not(.ancho) .rej .tot:nth-last-child(3){right:68px}
+  .cuerpo:not(.ancho) .rej:not(.sem) td.c{min-width:22px;width:22px}
+  .cuerpo:not(.ancho) .rej:not(.sem) th.tot,.cuerpo:not(.ancho) .rej:not(.sem) td.tot{position:sticky;background-color:var(--fondo);z-index:1}
+  .cuerpo:not(.ancho) .rej:not(.sem) .tot:nth-last-child(1){right:0}
+  .cuerpo:not(.ancho) .rej:not(.sem) .tot:nth-last-child(2){right:34px}
+  .cuerpo:not(.ancho) .rej:not(.sem) .tot:nth-last-child(3){right:68px}
 }
 
 /* «Preparar el mes»: una sola página con tres bloques, cada uno con su botón */
@@ -18692,7 +18693,7 @@ Object.defineProperty(__exp, "abrirPlanes", { enumerable: true, get: () => abrir
 Object.defineProperty(__exp, "cerrarPlanes", { enumerable: true, get: () => cerrarPlanes });
 });
 
-window.PARTIDA_VERSION = "2026-12-28 04:46";
+window.PARTIDA_VERSION = "2026-12-28 05:02";
 window.PARTIDA_EDICION = "comercial";
 __req("app/principal.js");
 </script>
