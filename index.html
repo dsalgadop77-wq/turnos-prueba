@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-EEqPBTeoCi5+Qe74qFZD7bZDAtUmQjSiDohY04uyqo4=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-1hy+y7C2J5ToHZ8BL+UAYweEnz90B+tCt11fm1KQTcg=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -1968,6 +1968,11 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
   .cuerpo:not(.ancho) .rej .tot:nth-last-child(2){right:34px}
   .cuerpo:not(.ancho) .rej .tot:nth-last-child(3){right:68px}
 }
+
+/* «Preparar el mes»: una sola página con tres bloques, cada uno con su botón */
+.bloque-prep{border-top:2px solid var(--tinta);margin-top:16px;padding-top:2px}
+.bloque-prep:first-of-type{margin-top:8px}
+.pagina h4.sub2{margin:14px 0 6px;font-size:13px;line-height:18px;color:var(--gris)}
 
 </style>
 </head>
@@ -15829,13 +15834,12 @@ __def("app/preparar.js", function (__exp) {
 const { app, pintar } = __req("app/nucleo.js");
 const { diasDelMes } = __req("motor/tiempo.js");
 const { htmlFormAusencia, filasAusencias } = __req("app/ausencias.js");
+const { accionesNecesidades } = __req("app/necesidades.js");
 const { H, crudo, nombreMes, fechaES, fechaLarga, plural, num, cap, esMovil } = __req("app/util.js");
 
-const PESTANAS_PREP = [['ausencias', 'Ausencias'], ['resto', 'Resto del mes']];
-let pestanaPrep = 'ausencias'; // se recuerda mientras dure la sesión
 /** «Ausencias» ya no es una pantalla aparte: vive en «Preparar el mes». Devuelve la pantalla a la que ir. */
 function destinoVista(v) {
-  if (v === 'ausencias') { pestanaPrep = 'ausencias'; return 'preparar'; }
+  if (v === 'ausencias') return 'preparar';
   return v;
 }
 function htmlPreparar() {
@@ -15854,20 +15858,26 @@ function htmlPreparar() {
   const altas = estado.personas.filter((p) => (p.alta && p.alta >= ini && p.alta <= fin) || (p.fin && p.fin >= ini && p.fin <= fin));
   const m = estado.meses[mes];
   const hay = !!(m && Object.values(m.asignaciones || {}).some((x) => Object.keys(x).length));
-  const activa = PESTANAS_PREP.some(([k]) => k === pestanaPrep) ? pestanaPrep : 'ausencias';
-  const pestanas = H`<div class="subpest" role="tablist" aria-label="Apartados de Preparar el mes" data-subpest>${PESTANAS_PREP.map(([id, nombre]) => H`<button type="button" role="tab" id="ptab-${id}" aria-controls="ppanel" aria-selected="${id === activa ? 'true' : 'false'}" tabindex="${id === activa ? '0' : '-1'}" data-accion="prep-tab" data-tab="${id}">${nombre}${id === 'ausencias' ? H` <small>${aus.length}</small>` : ''}</button>`)}</div>`;
-  const panelAus = H`<div class="botones"><button type="button" class="accion" data-accion="nueva-ausencia" ${estado.personas.length ? '' : crudo('disabled')}>Añadir ausencia</button><span class="peq gris">Vacaciones, bajas, permisos y días pedidos libres.</span></div>
-    <h3 class="sub">En ${nombreMes(mes)} <small>${aus.length}</small></h3>
+  const filaExtra = (p) => H`<tr class="fila" data-accion="ir-persona" data-pid="${p.id}" tabindex="0"><td><b>${p.nombre}</b></td><td class="num">${num(p.horasSemana)}</td><td>${aus.filter((a) => a.personaId === p.id).map((a) => `${fechaES(a.desde)}–${fechaES(a.hasta)}`).join(', ') || '—'}</td></tr>`;
+  const bloqueAusencias = H`<section class="bloque-prep" aria-labelledby="bp-aus">
+    <h3 class="sub" id="bp-aus">Quién falta <small>${aus.length}</small></h3>
+    <div class="botones"><button type="button" class="accion" data-accion="nueva-ausencia" ${estado.personas.length ? '' : crudo('disabled')}>Añadir ausencia</button><span class="peq gris">Vacaciones, bajas, permisos y días pedidos libres.</span></div>
     ${aus.length ? filasAusencias(aus, estado) : H`<p class="gris">Nadie este mes.</p>`}
     <details class="otros-meses" ${otras.length && !aus.length ? crudo('open') : ''}><summary>Otros meses <small>${otras.length}</small></summary>
       ${otras.length ? filasAusencias(otras, estado) : H`<p class="gris">Ninguna.</p>`}</details>
-    <p class="peq gris">Quien esté de vacaciones, de baja o de permiso no tendrá turno; un día pedido concedido, tampoco (si no está concedido, solo se intenta respetar).</p>`;
-  const panelResto = H`<h3 class="sub">Extras <small>${extras.length}</small></h3>
-    ${extras.length ? H`<table class="lista bloques"><thead><tr><th>Persona</th><th class="num">h/semana como mucho</th><th>Ausencias este mes</th></tr></thead><tbody>${extras.map((p) => H`<tr class="fila" data-accion="ir-persona" data-pid="${p.id}" tabindex="0"><td><b>${p.nombre}</b></td><td class="num">${num(p.horasSemana)}</td><td>${aus.filter((a) => a.personaId === p.id).map((a) => `${fechaES(a.desde)}–${fechaES(a.hasta)}`).join(', ') || '—'}</td></tr>`)}</tbody></table>
-      <p class="peq gris">Si un extra no puede venir algún día, ponle una ausencia o un día pedido. Si este mes puede hacer más o menos horas, cámbialas en su ficha.</p>` : H`<p class="gris">No hay personas con contrato extra. <button type="button" class="enlace" data-accion="ir" data-vista="equipo" data-nuevo="1">Añadir un extra</button></p>`}
-    <h3 class="sub">Altas y bajas en el mes <small>${altas.length}</small></h3>
-    ${altas.length ? H`<ul class="peq">${altas.map((p) => H`<li>${p.nombre}: ${p.alta && p.alta >= ini && p.alta <= fin ? `empieza el ${fechaES(p.alta)}` : ''}${p.fin && p.fin >= ini && p.fin <= fin ? ` último día el ${fechaES(p.fin)}` : ''}</li>`)}</ul>` : H`<p class="gris">Ninguna.</p>`}
-    <h3 class="sub">Cambios de este mes en las necesidades</h3>
+    <p class="peq gris">Quien esté de vacaciones, de baja o de permiso no tendrá turno; un día pedido concedido, tampoco (si no está concedido, solo se intenta respetar).</p>
+  </section>`;
+  const bloquePersonas = H`<section class="bloque-prep" aria-labelledby="bp-per">
+    <h3 class="sub" id="bp-per">Quién entra o sale <small>${altas.length}</small></h3>
+    <div class="botones"><button type="button" class="accion sec" data-accion="ir" data-vista="equipo" data-nuevo="1">Añadir persona</button><span class="peq gris">Una alta nueva o un extra para este mes. Las bajas se ponen en su ficha, con fecha de fin.</span></div>
+    ${altas.length ? H`<ul class="peq">${altas.map((p) => H`<li>${p.nombre}: ${p.alta && p.alta >= ini && p.alta <= fin ? `empieza el ${fechaES(p.alta)}` : ''}${p.fin && p.fin >= ini && p.fin <= fin ? ` último día el ${fechaES(p.fin)}` : ''}</li>`)}</ul>` : H`<p class="gris">Nadie empieza ni acaba este mes.</p>`}
+    <h4 class="sub2">Extras <small>${extras.length}</small></h4>
+    ${extras.length ? H`<table class="lista bloques"><thead><tr><th>Persona</th><th class="num">h/semana como mucho</th><th>Ausencias este mes</th></tr></thead><tbody>${extras.map(filaExtra)}</tbody></table>
+      <p class="peq gris">Si un extra no puede venir algún día, ponle una ausencia. Si este mes puede hacer más o menos horas, cámbialas en su ficha.</p>` : H`<p class="gris">No hay personas con contrato extra.</p>`}
+  </section>`;
+  const bloqueLocal = H`<section class="bloque-prep" aria-labelledby="bp-loc">
+    <h3 class="sub" id="bp-loc">Qué cambia en el local este mes <small>${temporadas.length + eventos.length + festivos.length + cierres.length}</small></h3>
+    <div class="botones"><button type="button" class="accion sec" data-accion="prep-evento">Añadir un evento</button><button type="button" class="accion sec" data-accion="prep-temporada">Añadir una temporada</button><button type="button" class="accion sec" data-accion="ir" data-vista="local">Festivos y cierres</button></div>
     <ul class="peq" style="padding-left:18px">
       ${temporadas.map((t) => H`<li>Temporada «${t.nombre}» del ${fechaES(t.desde)} al ${fechaES(t.hasta)}.</li>`)}
       ${eventos.map((f) => H`<li>${cap(fechaLarga(f))}: ${estado.necesidades.fechas[f].nota || 'necesidades distintas'}.</li>`)}
@@ -15875,12 +15885,12 @@ function htmlPreparar() {
       ${cierres.map((f) => H`<li>Cierra el ${fechaLarga(f)}.</li>`)}
       ${!temporadas.length && !eventos.length && !festivos.length && !cierres.length ? H`<li class="gris">Ninguno: se usa la semana normal.</li>` : ''}
     </ul>
-    <p><button type="button" class="enlace" data-accion="ir" data-vista="necesidades">Añadir un evento, una temporada o cambiar la semana</button> · <button type="button" class="enlace" data-accion="ir" data-vista="local">Festivos y cierres</button></p>`;
+    <p class="peq"><button type="button" class="enlace" data-accion="ir" data-vista="necesidades">Cambiar la semana normal (necesidades por día)</button></p>
+  </section>`;
   const principal = H`<div class="pagina">
     <h2>Preparar ${nombreMes(mes)}</h2>
-    <p class="intro">Aquí va solo lo que cambia este mes: quién falta (vacaciones, bajas, permisos, días pedidos) y las novedades. El equipo, el local y las reglas se quedan como estaban. Cuando esté, genera.</p>
-    ${pestanas}
-    <div class="subpanel" id="ppanel" role="tabpanel" aria-labelledby="ptab-${activa}" tabindex="-1">${activa === 'ausencias' ? panelAus : panelResto}</div>
+    <p class="intro">Aquí va solo lo que cambia este mes. El equipo, el local y las reglas se quedan como estaban. Cuando esté, genera.</p>
+    ${bloqueAusencias}${bloquePersonas}${bloqueLocal}
     <div class="botones fijo-abajo" style="margin-top:20px"><button type="button" class="accion" data-accion="preparar-generar">${hay ? `Rehacer ${nombreMes(mes, false)} con esto` : `Generar ${nombreMes(mes, false)}`}</button>
       ${hay ? H`<span class="peq gris">Ya hay cuadrante: se recalcula todo menos lo fijado (antes se guarda una copia). Para un cambio pequeño es mejor «Imprevistos».</span>` : ''}</div>
   </div>`;
@@ -15891,23 +15901,12 @@ function htmlPreparar() {
   return { principal, lado };
 }
 
-/** Flechas, Inicio y Fin entre las dos pestañas. */
-function teclaPestanasPrep(ev) {
-  const t = ev.target;
-  if (!t || !t.closest || !t.closest('[data-subpest]') || t.getAttribute('role') !== 'tab' || !t.id.startsWith('ptab-')) return false;
-  if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(ev.key)) return false;
-  const j = ev.key === 'Home' ? 0 : ev.key === 'End' ? 1 : (PESTANAS_PREP.findIndex(([k]) => k === t.dataset.tab) + (ev.key === 'ArrowRight' ? 1 : 1)) % 2;
-  ev.preventDefault(); irPestana(PESTANAS_PREP[j][0], { foco: true });
-  return true;
-}
-function irPestana(id, { foco = false } = {}) {
-  pestanaPrep = id; pintar();
-  const t = document.getElementById('ptab-' + id);
-  if (t && foco) t.focus({ preventScroll: true });
-}
+/** Ya no hay pestañas en «Preparar el mes»; se conserva por compatibilidad con el manejador de teclas. */
+function teclaPestanasPrep() { return false; }
 
 const accionesPreparar = {
-  'prep-tab': (el) => irPestana(el.dataset.tab, { foco: el.getAttribute('role') === 'tab' }),
+  'prep-evento': () => { app.vista = 'necesidades'; accionesNecesidades['nueva-fecha-nec'](); },
+  'prep-temporada': () => { app.vista = 'necesidades'; accionesNecesidades['nueva-temporada'](); },
   'preparar-generar': () => { app.vista = 'cuadrante'; app.sel = null; app.generarAlEntrar = true; pintar(); },
 };
 
@@ -18452,7 +18451,7 @@ function ejemplosReales(estado, vista = '') {
 Object.defineProperty(__exp, "ejemplosReales", { enumerable: true, get: () => ejemplosReales });
 });
 
-window.PARTIDA_VERSION = "2026-12-27 07:12";
+window.PARTIDA_VERSION = "2026-12-28 04:46";
 window.PARTIDA_EDICION = "base";
 __req("app/principal.js");
 </script>
