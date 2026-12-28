@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-plHCJr8LQc+vgCLSGqeu96NyaVpnTR1q9SOwEeV/kn0=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-JETD+4NgknDQSjyiRGJon3xM76Q3GNBlo+HzdjreJf0=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -1951,6 +1951,8 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
 /* móvil apaisado (poca altura, en cualquier ancho): la cabecera se aligera y se va con el desplazamiento,
    la barra inferior baja y la rejilla ocupa casi toda la pantalla. */
 @media screen and (max-height:520px) and (orientation:landscape) and (pointer:coarse){
+  body,body.en-dia{--cab-alto:0px}
+  .dia-fijo{position:static!important}
   .cab{position:static!important;padding:2px 10px;gap:0 10px}
   .cab .nota-cab,.btn-feedback,[data-accion=ley-pc],.leyenda-edicion,.bm{display:none!important}
   .secciones button,.mesnav button,.estado .enlace,.btn-asistente,.cab button{min-height:38px}
@@ -1974,6 +1976,12 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
 .bloque-prep{border-top:2px solid var(--tinta);margin-top:16px;padding-top:2px}
 .bloque-prep:first-of-type{margin-top:8px}
 .pagina h4.sub2{margin:14px 0 6px;font-size:13px;line-height:18px;color:var(--gris)}
+
+/* Fechas con botón de calendario */
+.campo-fecha{display:flex;gap:6px;align-items:stretch;position:relative}
+.campo-fecha > input[data-cal]{flex:1 1 auto;min-width:0;width:auto}
+.cal-btn{flex:0 0 44px;min-width:44px;min-height:0;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--tinta);background:var(--fondo);color:var(--tinta);border-radius:0}
+.cal-oculto{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
 
 </style>
 </head>
@@ -5492,7 +5500,7 @@ const { confirmar } = __req("app/dialogo.js");
 const { verificarMes } = __req("motor/verificar.js");
 const { mesAnterior, mesSiguiente } = __req("motor/tiempo.js");
 const { publicacionVigente, diferencias } = __req("motor/resumen.js");
-const { H, crudo, nombreMes, cap, plural, mesDeHoy, num, hoy, momentoES, faltan, esMovil } = __req("app/util.js");
+const { H, crudo, nombreMes, cap, plural, mesDeHoy, num, hoy, momentoES, faltan, esMovil, fechaES, leerFecha } = __req("app/util.js");
 const { htmlCabeceraMovil, htmlInferiorMovil, pintarTostada, plegar, abiertos, reabrir, marcarVisto, yaVisto, icono, aplicarTema, elegirTema, htmlBotonTema } = __req("app/movil.js");
 const { reglasEfectivas } = __req("motor/reglas.js");
 const { pintarCuadrante, accionesCuadrante, teclaRejilla, hayCuadrante, htmlFiltrosBarra, htmlLeyendaBarra } = __req("app/cuadrante.js");
@@ -5790,6 +5798,13 @@ alPintar(pintarTodo);
 // (las barras se ponen solas al escribir; el lector acepta 3.1.2027, 3/1 y 15012027); tablas que en móvil pasan a bloques: cada dato lleva el rótulo de su columna.
 function afinarCampos() {
   for (const i of document.querySelectorAll('input[placeholder="dd/mm/aaaa"]:not([inputmode])')) { i.setAttribute('inputmode', 'numeric'); i.setAttribute('autocomplete', 'off'); }
+  // Calendario: a cada fecha escrita se le añade un botón que abre el selector de fecha del sistema (el campo sigue admitiendo texto).
+  for (const i of document.querySelectorAll('input[placeholder="dd/mm/aaaa"]:not([data-cal])')) {
+    i.dataset.cal = '1';
+    const cont = document.createElement('span'); cont.className = 'campo-fecha';
+    i.parentNode.insertBefore(cont, i); cont.appendChild(i);
+    cont.insertAdjacentHTML('beforeend', '<button type="button" class="cal-btn" data-accion="abrir-calendario" aria-label="Elegir la fecha en el calendario" title="Calendario"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 10h18M8 2.5v4M16 2.5v4"/></svg></button><input type="date" class="cal-oculto" tabindex="-1" aria-hidden="true">');
+  }
   if (esMovil()) for (const t of document.querySelectorAll('.pagina table.lista:not(.bloques)')) t.classList.add('bloques');
   for (const t of document.querySelectorAll('table.bloques:not([data-et])')) {
     const cab = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
@@ -5834,6 +5849,16 @@ const generales = {
   },
   'mes-ant': () => { app.mensaje = null; app.mes = mesAnterior(app.mes); app.sel = null; app.panel = null; app.diaMovil = null; app.foco = null; app.scrollRejilla = null; app.mesPersona = null; app.hojaFiltros = false; pintar(); },
   'mes-sig': () => { app.mensaje = null; app.mes = mesSiguiente(app.mes); app.sel = null; app.panel = null; app.diaMovil = null; app.foco = null; app.scrollRejilla = null; app.mesPersona = null; app.hojaFiltros = false; pintar(); },
+  'abrir-calendario': (el) => {
+    const cont = el.closest('.campo-fecha'); if (!cont) return;
+    const txt = cont.querySelector('input[data-cal]'), cal = cont.querySelector('.cal-oculto');
+    const f = leerFecha(txt.value, app.mes); cal.value = f || '';
+    if (!cal.dataset.escucha) {
+      cal.dataset.escucha = '1';
+      cal.addEventListener('change', () => { if (!cal.value) return; txt.value = fechaES(cal.value); txt.dispatchEvent(new Event('input', { bubbles: true })); txt.dispatchEvent(new Event('change', { bubbles: true })); txt.focus({ preventScroll: true }); });
+    }
+    try { cal.showPicker(); } catch { try { cal.focus(); cal.click(); } catch { /* sin selector */ } }
+  },
   'deshacer': () => deshacer(),
   'rehacer': () => rehacer(),
   'cerrar-mensaje': () => { app.mensaje = null; pintar(); },
@@ -5849,7 +5874,7 @@ const generales = {
   },
 };
 const acciones = { ...generales, ...accionesCuadrante, ...accionesEquipo, ...accionesLocal, ...accionesNecesidades, ...accionesReglas, ...accionesAusencias, ...accionesSalidas, ...accionesCopias, ...accionesInicio, ...accionesPreparar, ...accionesAsistente };
-const SEGURAS = new Set(['tema', 'tema-elegir', 'reglas-tab','panel-mes', 'ver-prev', 'ir', 'mes-ant', 'mes-sig', 'cerrar-mensaje', 'volver', 'ver-prefs', 'ver-decididas', 'prep-tab', 'otros-dia']);
+const SEGURAS = new Set(['tema', 'tema-elegir', 'reglas-tab','panel-mes', 'ver-prev', 'ir', 'mes-ant', 'mes-sig', 'cerrar-mensaje', 'volver', 'ver-prefs', 'ver-decididas', 'otros-dia', 'abrir-calendario']);
 
 alSalirAsistente(() => { borrarEstadoGuardado(); app.estado = null; app.deshacer = []; app.rehacer = []; app.panel = null; app.sel = null; });
 void ponerEstado;
@@ -8818,6 +8843,7 @@ function htmlResumen(A) {
           ${abierto ? notas(lista, 'p') : ''}</li>`;
       })}</ul>` : H`<p class="gris">Ninguna.</p>`}
     <h2>Decididas <small>${decididas.length + A.dejadas.length}</small></h2>
+    <p class="peq gris">Lo que ya has resuelto en este mes. Las «dejadas así» se pueden reabrir. Los cambios hechos son un historial: para quitar el último, usa Deshacer ${app.deshacer.length ? H`(<button type="button" class="enlace peq" data-accion="deshacer">deshacer ahora: ${app.deshacer[app.deshacer.length - 1].texto}</button>)` : '(ahora no hay nada que deshacer)'}.</p>
     ${decididas.length + A.dejadas.length ? H`<ul class="notas">${[
       ...A.dejadas.map((a) => H`<li class="d"><button type="button" data-accion="reabrir" data-k="${a.k}" title="Volver a ponerla entre las preferencias"><span class="num">·</span><span>Dejada así: ${a.texto} <span class="enlace">Reabrir</span></span></button></li>`),
       ...decididas.slice(0, verTodasDecididas ? 200 : 6).map((d) => H`<li class="vacia peq"><span class="gris">${momentoES(d.en)}</span> · ${d.texto}</li>`),
@@ -8825,6 +8851,12 @@ function htmlResumen(A) {
 }
 
 const verGrupo = new Set();
+/** Repinta conservando hasta dónde estaba desplazado el panel lateral (o la hoja, en el móvil). */
+function repintarLado() {
+  const l = document.getElementById('lado'); const top = l ? l.scrollTop : 0;
+  pintar();
+  const l2 = document.getElementById('lado'); if (l2) l2.scrollTop = top;
+}
 function nombreRegla(regla) {
   const c = CATALOGO.find((x) => x.id === regla);
   return c ? c.nombre.replace(/\s*\(C\d\)\s*$/, '') : regla;
@@ -9061,7 +9093,7 @@ function htmlAviso(A, k) {
   return H`${volver()}
     <h3>${p ? p.nombre : 'Aviso'}${av.fecha ? H` · ${fechaLarga(av.fecha)}${av.hasta ? H` a ${fechaLarga(av.hasta)}` : ''}` : ''}</h3>
     <div class="aviso ${av.gravedad === 'preferencia' ? 'p' : ''}">${av.num ? H`<b>${av.num}.</b> ` : ''}${av.texto}${av.entradaTemprana ? ` Podría entrar a las ${av.entradaTemprana} como pronto.` : ''}${av.gravedad === 'preferencia' ? H` <i>Preferencia.</i>` : ''}</div>
-    ${arr.length ? H`<p class="rot">Arreglos que no añaden obligatorias nuevas</p>${arr.map((o, i) => botonArreglo(k, o, i))}` : av.gravedad === 'obligatoria' ? H`<p class="gris">No hay un arreglo de uno o dos cambios que no rompa otra obligatoria. Puedes tocar las celdas de ${p ? p.nombre : 'la persona'} y ver qué rompe cada opción.</p>` : ''}
+    ${arr.length ? H`<p class="rot">Arreglos que no añaden obligatorias nuevas</p>${arr.map((o, i) => botonArreglo(k, o, i))}` : av.gravedad === 'obligatoria' ? H`<p class="gris">No hay un arreglo de uno o dos cambios que no rompa otra obligatoria. Puedes tocar las celdas de ${p ? p.nombre : 'la persona'} y ver qué rompe cada opción.</p>` : av.gravedad === 'preferencia' && av.regla !== 'sinMesAnterior' ? H`<p class="gris">No hay un arreglo de uno o dos cambios que no rompa una obligatoria o empeore otra preferencia. Por eso no se propone ninguno: puedes dejarla así o, si quieres, tocar las celdas de ${p ? p.nombre : 'la persona'} y probar a mano.</p>` : ''}
     ${av.gravedad === 'obligatoria' && p && av.fecha && av.fecha.startsWith(mes) ? H`<div class="botones"><button type="button" class="accion sec" data-accion="reparar-aviso" data-k="${k}">Reparar desde el ${fechaCorta(av.fecha)}</button></div><p class="peq gris">Quita lo que no cumple y busca quién lo cubre cambiando lo mínimo; verás la lista antes de aceptar.</p>` : ''}
     ${explicacionReparto(A, av, p)}
     ${av.gravedad === 'preferencia' ? H`<div class="botones"><button type="button" class="accion sec" data-accion="dejar-asi" data-k="${k}">Dejar así</button></div>` : ''}
@@ -9683,11 +9715,12 @@ const accionesCuadrante = {
       m.dejadas = (m.dejadas || []).filter((x) => x !== k);
     });
   },
-  'ver-prefs': () => { verTodasPrefs = !verTodasPrefs; pintar(); },
-  'ver-grupo': (el) => { const r = el.dataset.regla; if (verGrupo.has(r)) verGrupo.delete(r); else verGrupo.add(r); pintar(); },
-  'ver-faltas': () => { verTodasFaltas = !verTodasFaltas; pintar(); },
-  'ver-decididas': () => { verTodasDecididas = !verTodasDecididas; pintar(); },
-  'ver-sin-puesto': () => { verSinPuesto = !verSinPuesto; pintar(); },
+  // Desplegar o plegar una lista del resumen no manda el panel al principio: se conserva el desplazamiento.
+  'ver-prefs': () => { verTodasPrefs = !verTodasPrefs; repintarLado(); },
+  'ver-grupo': (el) => { const r = el.dataset.regla; if (verGrupo.has(r)) verGrupo.delete(r); else verGrupo.add(r); repintarLado(); },
+  'ver-faltas': () => { verTodasFaltas = !verTodasFaltas; repintarLado(); },
+  'ver-decididas': () => { verTodasDecididas = !verTodasDecididas; repintarLado(); },
+  'ver-sin-puesto': () => { verSinPuesto = !verSinPuesto; repintarLado(); },
   ...accionesPublicar,
   ...accionesAlgo,
 };
@@ -18452,7 +18485,7 @@ function ejemplosReales(estado, vista = '') {
 Object.defineProperty(__exp, "ejemplosReales", { enumerable: true, get: () => ejemplosReales });
 });
 
-window.PARTIDA_VERSION = "2026-12-28 05:02";
+window.PARTIDA_VERSION = "2026-12-28 05:40";
 window.PARTIDA_EDICION = "base";
 __req("app/principal.js");
 </script>
