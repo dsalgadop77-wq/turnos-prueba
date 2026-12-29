@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-AgTuecfIqdftgsANJloabkQQ8a2JmeLSRunvOD1jbd0=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-rJb+mkpz+O5wDWU3dk9DY00T0VAsCHmQG0qMnLIRKlw=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -1994,6 +1994,7 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
   .semana-m .dm-barra .btn-filtros{order:3;flex:1 0 100%;min-height:40px;height:40px;justify-content:center}
 }
 .aud-texto{font-size:16px;line-height:1.5;margin:0 0 14px}
+.btn-archivo{cursor:pointer;display:inline-flex;align-items:center}
 
 </style>
 </head>
@@ -15111,6 +15112,7 @@ function htmlBotonFeedback() {
   return H`${''}<button type="button" class="btn-feedback" data-accion="feedback-abrir" title="Dinos qué te falta o qué falla">Enviar comentarios</button>`;
 }
 
+
 Object.defineProperty(__exp, "anadirSolicitud", { enumerable: true, get: () => anadirSolicitud });
 Object.defineProperty(__exp, "solicitudesApuntadas", { enumerable: true, get: () => solicitudesApuntadas });
 Object.defineProperty(__exp, "abrirFeedback", { enumerable: true, get: () => abrirFeedback });
@@ -18515,7 +18517,7 @@ function ejemplosReales(estado, vista = '') {
 Object.defineProperty(__exp, "ejemplosReales", { enumerable: true, get: () => ejemplosReales });
 });
 
-window.PARTIDA_VERSION = "2026-12-29 10:20";
+window.PARTIDA_VERSION = "2026-12-29 12:13";
 window.PARTIDA_EDICION = "base";
 __req("app/principal.js");
 </script>

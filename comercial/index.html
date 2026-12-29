@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-RVkwYYF8HFVlb/lUGVgXzTrbdjKqmJks/XYL1z6zYoM=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-83B3+Is7ZodYbfUHDNkDEf/9Ka5WmiLKuFec652hv+A=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -2025,6 +2025,7 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
   .semana-m .dm-barra .btn-filtros{order:3;flex:1 0 100%;min-height:40px;height:40px;justify-content:center}
 }
 .aud-texto{font-size:16px;line-height:1.5;margin:0 0 14px}
+.btn-archivo{cursor:pointer;display:inline-flex;align-items:center}
 
 </style>
 </head>
@@ -15068,7 +15069,8 @@ function htmlAuditoria() {
     <div class="campo"><label for="au-hoy">Cómo haces hoy el cuadrante</label><select id="au-hoy" data-au="hoy">${opcion('hoy', '', 'Elige una opción')}${opcion('hoy', 'papel', 'En papel o pizarra')}${opcion('hoy', 'excel', 'En Excel u hoja de cálculo')}${opcion('hoy', 'whatsapp', 'Por WhatsApp')}${opcion('hoy', 'otra', 'Con otra aplicación')}</select></div></div>
     <div class="campo"><label for="au-problema">Qué problema tienes con los turnos</label><textarea id="au-problema" data-au="problema" rows="4" maxlength="2000" placeholder="Por ejemplo: somos 25 personas, hay bajas cada semana y tardo una tarde entera en rehacerlo">${a.problema}</textarea></div>
     <div class="campo"><label for="au-cuadrante">Tu cuadrante actual (opcional): pégalo aquí, por ejemplo desde Excel</label><textarea id="au-cuadrante" data-au="cuadrante" rows="4" maxlength="6000" spellcheck="false">${a.cuadrante}</textarea>
-      <span class="peq gris">Si prefieres mandarlo como archivo, te lo pediremos al contestarte.</span></div>
+      <div class="botones"><label class="accion sec btn-archivo" for="au-archivo">Cargar un archivo Excel, CSV o de texto</label><input type="file" id="au-archivo" class="cal-oculto" accept=".xlsx,.csv,.tsv,.txt,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><span class="peq gris" id="au-arch-estado" role="status" aria-live="polite"></span></div>
+      <span class="peq gris">El archivo se lee en tu aparato y su contenido se pone en el cuadro de arriba, para que lo veas antes de enviarlo. Los PDF y las fotos no se pueden leer aquí: si es tu caso, te pediremos el archivo al contestarte.</span></div>
     <fieldset class="campo"><legend class="et">Qué servicio te interesa</legend>
       <label class="fb-item"><input type="radio" name="au-servicio" data-au="servicio" value="estandar" ${a.servicio === 'estandar' ? crudo('checked') : ''}> <span><b>La aplicación de siempre</b>, 4,99 € al mes: la configuras tú.</span></label>
       <label class="fb-item"><input type="radio" name="au-servicio" data-au="servicio" value="medida" ${a.servicio === 'medida' ? crudo('checked') : ''}> <span><b>A medida</b>: la auditoría, la configuración y <b>todos los cambios que necesites después</b> (turnos nuevos, temporada, reglas…) los hacemos nosotros, para que no pierdas tiempo; con ${TEXTO_CUOTA_A_MEDIDA}.</span></label></fieldset>
@@ -15227,6 +15229,72 @@ document.addEventListener('keydown', (ev) => {
 function htmlBotonFeedback() {
   return H`${/*COM*/H`<button type="button" class="btn-feedback" data-accion="planes-abrir" title="Compara las cuentas y elige la tuya">Elige tu cuenta</button><button type="button" class="btn-feedback" data-accion="feedback-auditoria" title="Pide una auditoría gratuita de tus turnos">Auditoría gratuita</button>` || /*FINCOM*/''}<button type="button" class="btn-feedback" data-accion="feedback-abrir" title="Dinos qué te falta o qué falla">Enviar comentarios</button>`;
 }
+
+//COM-INICIO
+// Cargar el cuadrante actual: CSV, texto o Excel (.xlsx) se leen en el aparato y pasan al cuadro de texto; no sale nada hasta pulsar «Enviar».
+const LIMITE_CUADRANTE = 6000;
+async function inflar(datos) {
+  const f = new Blob([datos]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(f).arrayBuffer());
+}
+async function entradasZip(buf) {
+  const v = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  let fin = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65600); i--) if (v.getUint32(i, true) === 0x06054b50) { fin = i; break; }
+  if (fin < 0) throw new Error('zip');
+  const n = v.getUint16(fin + 10, true); let p = v.getUint32(fin + 16, true);
+  const dec = new TextDecoder(); const out = {};
+  for (let k = 0; k < n; k++) {
+    if (v.getUint32(p, true) !== 0x02014b50) throw new Error('zip');
+    const metodo = v.getUint16(p + 10, true), comp = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), el = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), lh = v.getUint32(p + 42, true);
+    const nombre = dec.decode(buf.subarray(p + 46, p + 46 + nl));
+    p += 46 + nl + el + cl;
+    if (!/^xl\/(sharedStrings\.xml|worksheets\/sheet\d+\.xml)$/.test(nombre)) continue;
+    const ini = lh + 30 + v.getUint16(lh + 26, true) + v.getUint16(lh + 28, true);
+    const datos = buf.subarray(ini, ini + comp);
+    out[nombre] = dec.decode(metodo === 8 ? await inflar(datos) : datos);
+  }
+  return out;
+}
+function columna(ref) { let c = 0; for (const ch of ref.replace(/\d+/g, '')) c = c * 26 + ch.charCodeAt(0) - 64; return c - 1; }
+async function textoDeXlsx(file) {
+  const z = await entradasZip(new Uint8Array(await file.arrayBuffer()));
+  const xml = (t) => new DOMParser().parseFromString(t, 'application/xml');
+  const comp = z['xl/sharedStrings.xml'] ? [...xml(z['xl/sharedStrings.xml']).getElementsByTagName('si')].map((si) => [...si.getElementsByTagName('t')].map((t) => t.textContent).join('')) : [];
+  const hoja = Object.keys(z).filter((k) => k.includes('worksheets')).sort((x, y) => x.localeCompare(y, 'es', { numeric: true }))[0];
+  if (!hoja) throw new Error('hoja');
+  const filas = [];
+  for (const r of xml(z[hoja]).getElementsByTagName('row')) {
+    const cel = [];
+    for (const c of r.getElementsByTagName('c')) {
+      const t = c.getAttribute('t'), v = c.getElementsByTagName('v')[0];
+      let val = '';
+      if (t === 's' && v) val = comp[Number(v.textContent)] || ''; else if (t === 'inlineStr') val = [...c.getElementsByTagName('t')].map((x) => x.textContent).join(''); else if (v) val = v.textContent;
+      cel[columna(c.getAttribute('r') || 'A1')] = val;
+    }
+    filas.push(Array.from(cel, (x) => x == null ? '' : x).join('\t').replace(/\s+$/, ''));
+  }
+  return filas.filter((f) => f.trim()).join('\n');
+}
+document.addEventListener('change', async (ev) => {
+  const t = ev.target;
+  if (!est.abierto || !t || t.id !== 'au-archivo' || !t.files || !t.files[0]) return;
+  const file = t.files[0]; t.value = '';
+  const aviso = (x) => { const e = document.getElementById('au-arch-estado'); if (e) e.textContent = x; };
+  if (file.size > 5 * 1024 * 1024) { aviso('El archivo pesa demasiado (más de 5 MB).'); return; }
+  try {
+    let txt;
+    if (/\.xlsx$/i.test(file.name)) txt = await textoDeXlsx(file);
+    else if (/\.(csv|tsv|txt)$/i.test(file.name) || /^text\//.test(file.type)) txt = (await file.text()).replace(/\r\n?/g, '\n');
+    else { aviso('Ese tipo de archivo no se puede leer aquí (solo Excel .xlsx, CSV o texto). Te lo pediremos al contestarte.'); return; }
+    if (!txt.trim()) { aviso('No he encontrado datos en ese archivo.'); return; }
+    const corto = txt.length > LIMITE_CUADRANTE;
+    est.aud.cuadrante = corto ? txt.slice(0, LIMITE_CUADRANTE) : txt;
+    const cuadro = document.getElementById('au-cuadrante'); if (cuadro) cuadro.value = est.aud.cuadrante;
+    aviso(corto ? 'Cargado, pero era muy largo y se ha cortado. El resto te lo pediremos al contestarte.' : 'Cargado. Revisa el cuadro de arriba antes de enviar.');
+  } catch (e) { aviso('No he podido leer ese archivo. Prueba a guardarlo como CSV, o pégalo en el cuadro.'); }
+});
+//COM-FIN
 
 Object.defineProperty(__exp, "anadirSolicitud", { enumerable: true, get: () => anadirSolicitud });
 Object.defineProperty(__exp, "solicitudesApuntadas", { enumerable: true, get: () => solicitudesApuntadas });
@@ -18756,7 +18824,7 @@ Object.defineProperty(__exp, "abrirPlanes", { enumerable: true, get: () => abrir
 Object.defineProperty(__exp, "cerrarPlanes", { enumerable: true, get: () => cerrarPlanes });
 });
 
-window.PARTIDA_VERSION = "2026-12-29 10:20";
+window.PARTIDA_VERSION = "2026-12-29 12:13";
 window.PARTIDA_EDICION = "comercial";
 __req("app/principal.js");
 </script>
