@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-rJb+mkpz+O5wDWU3dk9DY00T0VAsCHmQG0qMnLIRKlw=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-qc/7elHXTAqLvnCUsulcGrUm5wCpzBGqxvx/3MIfl+Q=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -1995,6 +1995,23 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
 }
 .aud-texto{font-size:16px;line-height:1.5;margin:0 0 14px}
 .btn-archivo{cursor:pointer;display:inline-flex;align-items:center}
+
+/* Necesidades en escritorio: los servicios van uno al lado del otro y el resultado de la semana en una sola tabla */
+.pagina h2.h-junto{justify-content:flex-start;gap:8px}
+@media (min-width:761px){
+  .nec-servicios{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start;margin:12px 0}
+  .nec-servicios .nec-serv{overflow-x:auto;max-width:100%}
+  .nec-servicios table.nec .pu,.nec-servicios table.nec th.pu{width:84px;min-width:84px}
+  .nec-servicios table.nec td,.nec-servicios table.nec thead th:not(.pu){width:44px}
+  .nec-servicios table.nec td input{width:38px}
+  .nec-ef-caja{overflow-x:auto}
+  .nec.efectiva.ancha th.pu{width:90px;min-width:90px;text-align:left}
+  .nec.efectiva.ancha td,.nec.efectiva.ancha th.sv{width:36px;min-width:36px;font-size:12px}
+  .nec.efectiva.ancha thead th{font-size:12px;line-height:16px;padding:4px 6px}
+  .nec.efectiva.ancha th.sv{font-weight:400;color:var(--gris);padding:2px 0}
+  .nec.efectiva.ancha thead tr:first-child th:not(.pu){border-left:2px solid var(--linea)}
+  .nec.efectiva.ancha tbody td:nth-child(2n+2){border-left:2px solid var(--linea)}
+}
 
 </style>
 </head>
@@ -12782,11 +12799,14 @@ function htmlEfectiva(estado, lid) {
   const semana = Array.from({ length: 7 }, (_, i) => sumarDias(lunes, i));
   const nec = semana.map((f) => necesidadesDelDia(estado, f, varios ? lid : undefined) || {});
   const abierto = (n) => Object.values(n).some((q) => q && Object.values(q).some((x) => Number(x) > 0));
-  return H`<h2>Resultado de la semana del ${fechaES(lunes)}${varios ? ' en ' + nombreLocal(estado, lid) : ''} <small>solo lectura</small></h2>
+  return H`<h2 class="h-junto">Resultado de la semana del ${fechaES(lunes)}${varios ? ' en ' + nombreLocal(estado, lid) : ''} <small>solo lectura</small></h2>
     <p class="intro">Es lo que sale de juntar la semana normal, las temporadas y las fechas concretas de más arriba, y lo que usa el generador. Debajo de cada día se ve qué manda. <button type="button" class="enlace" data-accion="sem-efectiva" data-d="-1">‹ semana anterior</button> · <button type="button" class="enlace" data-accion="sem-efectiva" data-d="1">semana siguiente ›</button></p>
-    <div style="overflow-x:auto"><table class="nec efectiva"><thead><tr><th class="pu"></th>${semana.map((f) => H`<th>${DIA_CORTO[diaSemana(f) || 7]} ${Number(f.slice(8))}<br><span class="peq gris" style="font-weight:400">${abierto(nec[semana.indexOf(f)]) ? capaDelDia(estado, f, lid) : 'cerrado'}</span></th>`)}</tr></thead><tbody>
+    ${esMovil() ? H`<div style="overflow-x:auto"><table class="nec efectiva"><thead><tr><th class="pu"></th>${semana.map((f) => H`<th>${DIA_CORTO[diaSemana(f) || 7]} ${Number(f.slice(8))}<br><span class="peq gris" style="font-weight:400">${abierto(nec[semana.indexOf(f)]) ? capaDelDia(estado, f, lid) : 'cerrado'}</span></th>`)}</tr></thead><tbody>
     ${estado.servicios.map((s) => estado.puestos.map((q) => H`<tr><th class="pu" scope="row">${s.nombre} · ${q.nombre.toLowerCase()}</th>${nec.map((n) => { const v = n[s.id] && n[s.id][q.id]; return H`<td class="${abierto(n) ? '' : 'cerr'}">${v || (abierto(n) ? '0' : '')}</td>`; })}</tr>`))}
-    </tbody></table></div>`;
+    </tbody></table></div>` : H`<div class="nec-ef-caja"><table class="nec efectiva ancha"><thead><tr><th class="pu" rowspan="2"></th>${semana.map((f, i) => H`<th colspan="${estado.servicios.length}">${DIA_CORTO[diaSemana(f) || 7]} ${Number(f.slice(8))}<br><span class="peq gris" style="font-weight:400">${abierto(nec[i]) ? capaDelDia(estado, f, lid) : 'cerrado'}</span></th>`)}</tr>
+      <tr>${semana.map(() => estado.servicios.map((s) => H`<th class="sv" title="${s.nombre}">${s.nombre.slice(0, 3)}</th>`))}</tr></thead><tbody>
+    ${estado.puestos.map((q) => H`<tr><th class="pu" scope="row">${q.nombre}</th>${nec.map((n) => estado.servicios.map((s) => { const v = n[s.id] && n[s.id][q.id]; return H`<td class="${abierto(n) ? '' : 'cerr'}">${v || (abierto(n) ? '0' : '')}</td>`; }))}</tr>`)}
+    </tbody></table></div>`}`;
 }
 function htmlNecesidades() {
   const { estado } = app;
@@ -12806,14 +12826,14 @@ function htmlNecesidades() {
     ${varios ? H`<p role="group" aria-label="Restaurante"><b>Restaurante:</b> ${localesDe(estado).map((l, i) => H`${i ? ' · ' : ''}<button type="button" class="enlace" data-accion="nec-local" data-lid="${l.id}" ${l.id === lid ? crudo('aria-pressed="true" style="font-weight:700;color:var(--tinta);text-decoration:none"') : ''}>${l.nombre}</button>`)}</p>
       ${!propia ? H`<p class="aviso p">${nombreLocal(estado, lid)} usa la tabla común (la misma para todos los restaurantes sin tabla propia). Si cambias una casilla, pasa a tener la suya, copiada de la común.</p>` : ''}` : ''}
     <div aria-live="polite">${listaErr.length ? H`<div class="aviso">${listaErr.map((e) => H`<div>${e.frase}</div>`)}<div class="peq">Esas casillas no se han guardado.</div></div>` : ''}</div>
-    ${estado.servicios.length && estado.puestos.length ? estado.servicios.map((s) => H`<div style="margin:12px 0;overflow-x:auto">${tablaSemana(estado, s, semana, lid, { cierre: (d) => cierraSemana(estado, lid, d) })}</div>`) : H`<p class="gris">Primero crea los puestos y los servicios en «Local».</p>`}
-    <h2>Temporadas <small>${temporadas.length}</small></h2>
+    ${estado.servicios.length && estado.puestos.length ? H`<div class="nec-servicios">${estado.servicios.map((s) => H`<div class="nec-serv">${tablaSemana(estado, s, semana, lid, { cierre: (d) => cierraSemana(estado, lid, d) })}</div>`)}</div>` : H`<p class="gris">Primero crea los puestos y los servicios en «Local».</p>`}
+    <h2 class="h-junto">Temporadas <small>${temporadas.length}</small></h2>
     <p class="intro">Entre dos fechas se usa otra semana (por ejemplo, en temporada alta abre los lunes o hace falta más gente). Puede valer para un restaurante o para todos. Un día que la temporada no defina sigue la semana normal.</p>
     ${temporadas.length ? H`<table class="lista"><thead><tr><th>Temporada</th><th>Desde</th><th>Hasta</th>${varios ? H`<th>Restaurante</th>` : ''}<th>Días que define</th></tr></thead><tbody>
       ${temporadas.map((t) => H`<tr class="fila" data-accion="editar-temporada" data-id="${t.id}" tabindex="0"><td><b>${t.nombre}</b></td><td>${fechaES(t.desde)}</td><td>${fechaES(t.hasta)}</td>${varios ? H`<td>${t.localId ? nombreLocal(estado, t.localId) : 'todos'}</td>` : ''}<td>${DIAS.filter((d) => t.semana && t.semana[d] && Object.keys(t.semana[d]).length).map((d) => DIA_CORTO[d]).join(', ') || '—'}</td></tr>`)}
     </tbody></table>` : H`<p class="gris">Ninguna.</p>`}
     <p><button type="button" class="enlace" data-accion="nueva-temporada">+ Añadir una temporada</button></p>
-    <h2>Fechas concretas <small>${fechas.length}</small></h2>
+    <h2 class="h-junto">Fechas concretas <small>${fechas.length}</small></h2>
     <p class="intro">Un evento, una reserva grande o un festivo: lo que pongas aquí sustituye a la tabla ese día, solo en lo que indiques.</p>
     ${fechas.length ? H`<table class="lista"><thead><tr><th>Fecha</th>${varios ? H`<th>Restaurante</th>` : ''}<th>Qué es</th><th>Cambia</th></tr></thead><tbody>
       ${fechas.map(({ f, lid: l, v }) => {
@@ -18517,7 +18537,7 @@ function ejemplosReales(estado, vista = '') {
 Object.defineProperty(__exp, "ejemplosReales", { enumerable: true, get: () => ejemplosReales });
 });
 
-window.PARTIDA_VERSION = "2026-12-29 12:13";
+window.PARTIDA_VERSION = "2026-12-29 17:10";
 window.PARTIDA_EDICION = "base";
 __req("app/principal.js");
 </script>
