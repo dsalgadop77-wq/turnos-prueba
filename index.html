@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-WGX+0DZqs3Vx7tQbrnHWZZ1p6EHWotR9uGx0JF5Anr4=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-AgTuecfIqdftgsANJloabkQQ8a2JmeLSRunvOD1jbd0=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -1987,6 +1987,13 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
 /* aviso al venir de «Preparar el mes» */
 .aviso-prep{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--ocre-fondo,#fdf3dc);border:1px solid var(--ocre,#b7791f);border-radius:8px;padding:10px 12px;margin:0 0 14px}
 .aviso-prep .accion{min-height:0}
+
+/* móvil, vista Semana/Cobertura: las flechas van simétricas a los lados del rango y «Filtros» en su propia fila */
+@media (max-width:760px){
+  .semana-m .dm-barra{flex-wrap:wrap;gap:6px 8px}
+  .semana-m .dm-barra .btn-filtros{order:3;flex:1 0 100%;min-height:40px;height:40px;justify-content:center}
+}
+.aud-texto{font-size:16px;line-height:1.5;margin:0 0 14px}
 
 </style>
 </head>
@@ -5781,6 +5788,8 @@ function pintarTodo() {
     if (app.volverA && app.vista !== 'preparar' && panelAbierto && !app.panel) { app.volverA = null; app.vista = 'preparar'; panelAbierto = false; ultimaPagina = null; pintarTodo(); return; }
     const { principal: princ0, lado } = f();
     const principal = app.volverA && app.vista !== 'preparar' ? H`<div class="aviso-prep" role="status"><span>Estás preparando ${nombreMes(app.mes)}. Cuando termines aquí, vuelve a «Preparar el mes» para rehacer el cuadrante.</span> <button type="button" class="accion sec" data-accion="volver-preparar">Volver a Preparar el mes</button></div>${princ0}` : princ0;
+    // en el móvil, al abrir un formulario se empieza por arriba, no donde estaba el enlace que se pulsó
+    const abreForm = movil && !panelAbierto && !!app.panel;
     panelAbierto = !!app.panel;
     cuerpo.className = 'cuerpo';
     cuerpo.innerHTML = String(H`<div class="principal">${principal}</div><aside class="lado" id="lado" aria-label="Panel">${lado}</aside>`);
@@ -5790,6 +5799,7 @@ function pintarTodo() {
       plegar(cuerpo, app.vista);
       reabrir(plegados);
     } else if (app.vista === 'salidas') cuerpo.classList.add('ancho');
+    if (abreForm) window.scrollTo(0, 0);
     if (antes) { const p = cuerpo.querySelector('.principal'), l = cuerpo.querySelector('.lado'); if (p) p.scrollTop = antes.p; if (l) l.scrollTop = antes.l; }
   }
   cab.innerHTML = String(conApp ? htmlCabeceraMovil(hayCuadrante(app.estado, app.mes)) : htmlCabecera());
@@ -7743,7 +7753,7 @@ function htmlInferiorMovil() {
   const grupo = (t, filas) => H`<div role="group" aria-label="${t}"><h2>${t}</h2>${filas}</div>`;
   const menu = H`<div class="velo-mas" data-accion="menu-mas"></div><div class="menu-mas" role="menu" aria-label="Más secciones">
     <div class="menu-cab"><b>Más</b><span class="cab-der">${htmlBotonTema('ib')}<button type="button" class="ib" data-accion="menu-mas" aria-label="Cerrar">${icono('cerrar')}</button></span></div>
-    ${grupo('Mi local', [ir('equipo', 'Equipo', plural(estado.personas.length, 'persona')), ir('local', 'Local y turnos'), ir('necesidades', 'Necesidades por día'), ir('reglas', 'Reglas')])}
+    ${grupo('Mi local', [ir('equipo', 'Equipo', plural(estado.personas.length, 'persona')), ir('local', 'Local y turnos'), ir('necesidades', 'Necesidades'), ir('reglas', 'Reglas')])}
     ${grupo('Este mes', [ir('reparto', 'Reparto de horas'), fila('Imprevistos', 'data-accion="algo"')])}
     ${grupo('Datos', [ir('copias', 'Copias y datos')])}
     ${grupo('Ayuda', [fila('Enviar comentarios', 'data-accion="feedback-abrir"'), estado.ejemplo ? fila('Volver a la portada', 'data-accion="portada"') : '', estado.ejemplo ? fila('Borrar el ejemplo y empezar el mío', 'data-accion="borrar-ejemplo"') : ''])}
@@ -18505,7 +18515,7 @@ function ejemplosReales(estado, vista = '') {
 Object.defineProperty(__exp, "ejemplosReales", { enumerable: true, get: () => ejemplosReales });
 });
 
-window.PARTIDA_VERSION = "2026-12-29 09:45";
+window.PARTIDA_VERSION = "2026-12-29 10:20";
 window.PARTIDA_EDICION = "base";
 __req("app/principal.js");
 </script>

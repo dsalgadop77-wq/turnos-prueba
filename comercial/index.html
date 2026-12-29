@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-AKH5BWOLEAFnQtbR5pfC7ZX7zpf7k2UHnW7Dzv6sLMY=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-RVkwYYF8HFVlb/lUGVgXzTrbdjKqmJks/XYL1z6zYoM=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -2018,6 +2018,13 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
 /* aviso al venir de «Preparar el mes» */
 .aviso-prep{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--ocre-fondo,#fdf3dc);border:1px solid var(--ocre,#b7791f);border-radius:8px;padding:10px 12px;margin:0 0 14px}
 .aviso-prep .accion{min-height:0}
+
+/* móvil, vista Semana/Cobertura: las flechas van simétricas a los lados del rango y «Filtros» en su propia fila */
+@media (max-width:760px){
+  .semana-m .dm-barra{flex-wrap:wrap;gap:6px 8px}
+  .semana-m .dm-barra .btn-filtros{order:3;flex:1 0 100%;min-height:40px;height:40px;justify-content:center}
+}
+.aud-texto{font-size:16px;line-height:1.5;margin:0 0 14px}
 
 </style>
 </head>
@@ -5815,6 +5822,8 @@ function pintarTodo() {
     if (app.volverA && app.vista !== 'preparar' && panelAbierto && !app.panel) { app.volverA = null; app.vista = 'preparar'; panelAbierto = false; ultimaPagina = null; pintarTodo(); return; }
     const { principal: princ0, lado } = f();
     const principal = app.volverA && app.vista !== 'preparar' ? H`<div class="aviso-prep" role="status"><span>Estás preparando ${nombreMes(app.mes)}. Cuando termines aquí, vuelve a «Preparar el mes» para rehacer el cuadrante.</span> <button type="button" class="accion sec" data-accion="volver-preparar">Volver a Preparar el mes</button></div>${princ0}` : princ0;
+    // en el móvil, al abrir un formulario se empieza por arriba, no donde estaba el enlace que se pulsó
+    const abreForm = movil && !panelAbierto && !!app.panel;
     panelAbierto = !!app.panel;
     cuerpo.className = 'cuerpo';
     cuerpo.innerHTML = String(H`<div class="principal">${principal}</div><aside class="lado" id="lado" aria-label="Panel">${lado}</aside>`);
@@ -5824,6 +5833,7 @@ function pintarTodo() {
       plegar(cuerpo, app.vista);
       reabrir(plegados);
     } else if (app.vista === 'salidas') cuerpo.classList.add('ancho');
+    if (abreForm) window.scrollTo(0, 0);
     if (antes) { const p = cuerpo.querySelector('.principal'), l = cuerpo.querySelector('.lado'); if (p) p.scrollTop = antes.p; if (l) l.scrollTop = antes.l; }
   }
   cab.innerHTML = String(conApp ? htmlCabeceraMovil(hayCuadrante(app.estado, app.mes)) : htmlCabecera());
@@ -7816,7 +7826,7 @@ function htmlInferiorMovil() {
   const grupo = (t, filas) => H`<div role="group" aria-label="${t}"><h2>${t}</h2>${filas}</div>`;
   const menu = H`<div class="velo-mas" data-accion="menu-mas"></div><div class="menu-mas" role="menu" aria-label="Más secciones">
     <div class="menu-cab"><b>Más</b><span class="cab-der">${htmlBotonTema('ib')}<button type="button" class="ib" data-accion="menu-mas" aria-label="Cerrar">${icono('cerrar')}</button></span></div>
-    ${grupo('Mi local', [ir('equipo', 'Equipo', plural(estado.personas.length, 'persona')), ir('local', 'Local y turnos'), ir('necesidades', 'Necesidades por día'), ir('reglas', 'Reglas')])}
+    ${grupo('Mi local', [ir('equipo', 'Equipo', plural(estado.personas.length, 'persona')), ir('local', 'Local y turnos'), ir('necesidades', 'Necesidades'), ir('reglas', 'Reglas')])}
     ${grupo('Este mes', [ir('reparto', 'Reparto de horas'), fila('Imprevistos', 'data-accion="algo"')])}
     ${grupo('Datos', [ir('copias', 'Copias y datos')])}
     ${grupo('Ayuda', [/*COM*/fila('Elige tu cuenta', 'data-accion="planes-abrir"'), fila('Solicitar auditoría gratuita', 'data-accion="feedback-auditoria"'), /*FINCOM*/fila('Enviar comentarios', 'data-accion="feedback-abrir"'), estado.ejemplo ? fila('Volver a la portada', 'data-accion="portada"') : '', estado.ejemplo ? fila('Borrar el ejemplo y empezar el mío', 'data-accion="borrar-ejemplo"') : ''])}
@@ -15050,7 +15060,7 @@ function htmlAuditoria() {
   const campo = (id, rotulo, extra = '') => H`<div class="campo"><label for="au-${id}">${rotulo}</label><input type="text" id="au-${id}" data-au="${id}" value="${a[id]}" autocomplete="off" ${crudo(extra)}></div>`;
   const opcion = (id, valor, texto) => H`<option value="${valor}" ${a[id] === valor ? crudo('selected') : ''}>${texto}</option>`;
   return H`<h3 id="fb-titulo">Solicitar una auditoría gratuita</h3>
-    <p class="peq">Revisamos cómo haces hoy el cuadrante y, si te interesa, te dejamos Partida configurada a tu medida. La auditoría no cuesta nada ni te compromete a nada.</p>
+    <p class="aud-texto">Revisamos cómo haces hoy el cuadrante y, si te interesa, te dejamos Partida configurada a tu medida. La auditoría no cuesta nada ni te compromete a nada.</p>
     <div class="fila2">${campo('local', 'Nombre del restaurante', 'maxlength="80"')}${campo('nombre', 'Tu nombre', 'maxlength="80"')}</div>
     <div class="fila2">${campo('correo', 'Tu correo (para contestarte)', 'maxlength="120" inputmode="email"')}${campo('telefono', 'Teléfono (opcional)', 'maxlength="30" inputmode="tel"')}</div>
     <div class="fila2">${campo('ciudad', 'Ciudad', 'maxlength="60"')}${campo('empleados', 'Cuántas personas trabajan', 'maxlength="4" inputmode="numeric"')}</div>
@@ -18626,8 +18636,8 @@ Object.defineProperty(__exp, "ejemplosReales", { enumerable: true, get: () => ej
 __def("app/planes.js", function (__exp) {
 // «Elige tu cuenta» (SOLO edición comercial): tres planes en tarjetas comparables, en una pantalla propia encima de la aplicación.
 // Todavía no hay cuentas ni pagos: los botones no piden datos de pago ni crean nada.
-//   Gratuita → «Empezar» (cierra y deja la portada o la aplicación)
-//   Suscripción → «Avísame cuando esté disponible» (abre Enviar comentarios con un mensaje ya escrito)
+//   Prueba gratuita (40 días) → «Empezar» (cierra y deja la portada o la aplicación)
+//   Suscripción (al acabar la prueba) → «Avísame cuando esté disponible» (abre Enviar comentarios con un mensaje ya escrito)
 //   Premium a medida → «Solicitar auditoría gratuita» (abre la solicitud con «A medida» marcado)
 // Los textos de cada plan están aquí, en PLANES, para cambiarlos en un solo sitio.
 const { H, crudo } = __req("app/util.js");
@@ -18636,25 +18646,25 @@ const { COMERCIAL } = __req("app/edicion.js");
 
 const PLANES = [
   {
-    id: 'gratuita', nombre: 'Gratuita', precio: '0 €', periodo: 'para siempre',
-    lema: 'La aplicación en tu navegador, con tus datos en tu dispositivo.',
+    id: 'prueba', nombre: 'Prueba gratuita', precio: '40 días', periodo: 'gratis, desde el alta',
+    lema: 'Pruebas Partida entera, sin tarjeta y sin compromiso.',
     incluye: [
+      ['Todo lo de la suscripción, durante 40 días'],
       ['El cuadrante del mes hecho solo, respetando descansos y convenio'],
-      ['Tu equipo, tus turnos y tus reglas, en uno o varios restaurantes'],
       ['Ausencias e imprevistos, con el cuadrante rehecho'],
-      ['Reparto de horas por persona'],
-      ['Imprimir y compartir el cuadrante'],
-      ['Copias de tus datos para guardarlas o pasarlas a otro aparato'],
+      ['Reparto de horas, imprimir y compartir'],
+      ['Al acabar, tus datos son tuyos: los puedes exportar siempre'],
     ],
-    boton: 'Empezar', accion: 'planes-empezar',
+    boton: 'Empezar mis 40 días gratis', accion: 'planes-empezar',
   },
   {
-    id: 'suscripcion', nombre: 'Suscripción', precio: '4,99 €', periodo: 'al mes',
-    lema: 'Todo lo de la cuenta gratuita, y tus datos a salvo y compartidos.',
+    id: 'suscripcion', nombre: 'Suscripción', precio: '4,99 €', periodo: 'al mes, al acabar la prueba',
+    lema: 'Para seguir usando Partida cuando acabe la prueba.',
     incluye: [
-      ['Todo lo de la cuenta gratuita'],
+      ['Todo Partida: cuadrante, reglas y convenio, ausencias, reparto'],
       ['Copia de tus datos en la nube', true],
       ['Compartir el cuadrante con tu equipo desde un enlace', true],
+      ['Sin permanencia: te das de baja cuando quieras'],
     ],
     boton: 'Avísame cuando esté disponible', accion: 'planes-avisame',
   },
@@ -18701,9 +18711,9 @@ function abrirPlanes() {
   el.innerHTML = String(H`<div class="planes-caja">
     <div class="planes-cab"><button type="button" class="accion sec" data-accion="planes-cerrar">Volver</button></div>
     <h2 id="planes-titulo">Elige tu cuenta</h2>
-    <p class="planes-intro">Compara y quédate con la que mejor te venga. Puedes empezar gratis y cambiar cuando quieras.</p>
+    <p class="planes-intro">Empiezas con 40 días gratis, con todo incluido. Al acabar, sigues con la suscripción, o con la cuenta a medida si prefieres que lo hagamos nosotros.</p>
     <div class="planes-rejilla">${PLANES.map(tarjeta)}</div>
-    <p class="peq gris planes-nota">Precios sin IVA, sin permanencia; todavía no se cobra nada.</p>
+    <p class="peq gris planes-nota">Precios sin IVA y sin permanencia. En esta versión de prueba todavía no se cobra nada.</p>
   </div>`);
   el.hidden = false;
   document.body.classList.add('con-planes');
@@ -18746,7 +18756,7 @@ Object.defineProperty(__exp, "abrirPlanes", { enumerable: true, get: () => abrir
 Object.defineProperty(__exp, "cerrarPlanes", { enumerable: true, get: () => cerrarPlanes });
 });
 
-window.PARTIDA_VERSION = "2026-12-29 09:45";
+window.PARTIDA_VERSION = "2026-12-29 10:20";
 window.PARTIDA_EDICION = "comercial";
 __req("app/principal.js");
 </script>
