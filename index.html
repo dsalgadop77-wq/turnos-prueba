@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partida">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-ORhJz6ZXGfGvW+rpwVRUrw0Sxft1Ogby/5kceRDU6Us=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-WGX+0DZqs3Vx7tQbrnHWZZ1p6EHWotR9uGx0JF5Anr4=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Partida · cuadrante de turnos</title>
@@ -1983,6 +1983,10 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
 .fila2 > .campo,.fila2 > div{min-width:0}
 .cal-btn{flex:0 0 38px;min-width:38px;min-height:0;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--tinta);background:var(--fondo);color:var(--tinta);border-radius:0}
 .cal-oculto{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+
+/* aviso al venir de «Preparar el mes» */
+.aviso-prep{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--ocre-fondo,#fdf3dc);border:1px solid var(--ocre,#b7791f);border-radius:8px;padding:10px 12px;margin:0 0 14px}
+.aviso-prep .accion{min-height:0}
 
 </style>
 </head>
@@ -5727,6 +5731,7 @@ function claveFoco() {
 }
 
 let ultimaPagina = null;
+let panelAbierto = false;
 function pintarTodo() {
   const cab = document.getElementById('cab');
   const cuerpo = document.getElementById('cuerpo');
@@ -5765,14 +5770,18 @@ function pintarTodo() {
   }
   if (app.estado.asistente) { cuerpo.className = 'cuerpo ancho'; cuerpo.innerHTML = String(htmlAsistente()); restaurarFoco(foco); return; }
   if (app.vista === 'cuadrante') {
-    ultimaPagina = null;
+    ultimaPagina = null; app.volverA = null; panelAbierto = false;
     pintarCuadrante(cuerpo);
   } else {
     const f = PAGINAS[app.vista] || PAGINAS.equipo;
     // en escritorio, al repintar la misma pantalla se conserva el desplazamiento (abrir una ficha no manda arriba del todo)
     const antes = !movil && ultimaPagina === app.vista ? { p: cuerpo.querySelector('.principal')?.scrollTop || 0, l: cuerpo.querySelector('.lado')?.scrollTop || 0 } : null;
     ultimaPagina = app.vista;
-    const { principal, lado } = f();
+    // venías de «Preparar el mes»: al guardar o cancelar el formulario se vuelve allí; mientras tanto un aviso lo recuerda
+    if (app.volverA && app.vista !== 'preparar' && panelAbierto && !app.panel) { app.volverA = null; app.vista = 'preparar'; panelAbierto = false; ultimaPagina = null; pintarTodo(); return; }
+    const { principal: princ0, lado } = f();
+    const principal = app.volverA && app.vista !== 'preparar' ? H`<div class="aviso-prep" role="status"><span>Estás preparando ${nombreMes(app.mes)}. Cuando termines aquí, vuelve a «Preparar el mes» para rehacer el cuadrante.</span> <button type="button" class="accion sec" data-accion="volver-preparar">Volver a Preparar el mes</button></div>${princ0}` : princ0;
+    panelAbierto = !!app.panel;
     cuerpo.className = 'cuerpo';
     cuerpo.innerHTML = String(H`<div class="principal">${principal}</div><aside class="lado" id="lado" aria-label="Panel">${lado}</aside>`);
     if (movil) {
@@ -5830,6 +5839,7 @@ const generales = {
     const v = destinoVista(el.dataset.vista);
     if (v === 'inicio') { app.vista = 'cuadrante'; pintar(); return; }
     if (app.panel && app.panel.sucio && v !== app.vista) app.borrador = { vista: app.vista, panel: app.panel };
+    app.volverA = el.dataset.volver ? 'preparar' : null;
     app.vista = v; app.panel = null; app.sel = null; app.mensaje = null;
     app.revisar = false; app.hojaFiltros = false; app.mesPersona = null;
     if (el.dataset.nuevo && v === 'equipo') { pintar(); acciones['nueva-persona'](); return; }
@@ -5844,6 +5854,7 @@ const generales = {
   'descartar-borrador': () => { app.borrador = null; pintar(); },
   'ir-persona': (el) => {
     const p = app.estado.personas.find((x) => x.id === el.dataset.pid);
+    app.volverA = el.dataset.volver ? 'preparar' : null;
     app.vista = 'equipo'; app.sel = null;
     pintar();
     if (p) acciones['editar-persona']({ dataset: { id: p.id } });
@@ -5875,7 +5886,7 @@ const generales = {
   },
 };
 const acciones = { ...generales, ...accionesCuadrante, ...accionesEquipo, ...accionesLocal, ...accionesNecesidades, ...accionesReglas, ...accionesAusencias, ...accionesSalidas, ...accionesCopias, ...accionesInicio, ...accionesPreparar, ...accionesAsistente };
-const SEGURAS = new Set(['tema', 'tema-elegir', 'reglas-tab','panel-mes', 'ver-prev', 'ir', 'mes-ant', 'mes-sig', 'cerrar-mensaje', 'volver', 'ver-prefs', 'ver-decididas', 'otros-dia', 'abrir-calendario']);
+const SEGURAS = new Set(['tema', 'tema-elegir', 'reglas-tab','panel-mes', 'ver-prev', 'ir', 'volver-preparar', 'mes-ant', 'mes-sig', 'cerrar-mensaje', 'volver', 'ver-prefs', 'ver-decididas', 'otros-dia', 'abrir-calendario']);
 
 alSalirAsistente(() => { borrarEstadoGuardado(); app.estado = null; app.deshacer = []; app.rehacer = []; app.panel = null; app.sel = null; });
 void ponerEstado;
@@ -15900,7 +15911,7 @@ function htmlPreparar() {
   const altas = estado.personas.filter((p) => (p.alta && p.alta >= ini && p.alta <= fin) || (p.fin && p.fin >= ini && p.fin <= fin));
   const m = estado.meses[mes];
   const hay = !!(m && Object.values(m.asignaciones || {}).some((x) => Object.keys(x).length));
-  const filaExtra = (p) => H`<tr class="fila" data-accion="ir-persona" data-pid="${p.id}" tabindex="0"><td><b>${p.nombre}</b></td><td class="num">${num(p.horasSemana)}</td><td>${aus.filter((a) => a.personaId === p.id).map((a) => `${fechaES(a.desde)}–${fechaES(a.hasta)}`).join(', ') || '—'}</td></tr>`;
+  const filaExtra = (p) => H`<tr class="fila" data-accion="ir-persona" data-volver="1" data-pid="${p.id}" tabindex="0"><td><b>${p.nombre}</b></td><td class="num">${num(p.horasSemana)}</td><td>${aus.filter((a) => a.personaId === p.id).map((a) => `${fechaES(a.desde)}–${fechaES(a.hasta)}`).join(', ') || '—'}</td></tr>`;
   const bloqueAusencias = H`<section class="bloque-prep" aria-labelledby="bp-aus">
     <h3 class="sub" id="bp-aus">Quién falta <small>${aus.length}</small></h3>
     <div class="botones"><button type="button" class="accion" data-accion="nueva-ausencia" ${estado.personas.length ? '' : crudo('disabled')}>Añadir ausencia</button><span class="peq gris">Vacaciones, bajas, permisos y días pedidos libres.</span></div>
@@ -15911,7 +15922,7 @@ function htmlPreparar() {
   </section>`;
   const bloquePersonas = H`<section class="bloque-prep" aria-labelledby="bp-per">
     <h3 class="sub" id="bp-per">Quién entra o sale <small>${altas.length}</small></h3>
-    <div class="botones"><button type="button" class="accion sec" data-accion="ir" data-vista="equipo" data-nuevo="1">Añadir persona</button><span class="peq gris">Una alta nueva o un extra para este mes. Las bajas se ponen en su ficha, con fecha de fin.</span></div>
+    <div class="botones"><button type="button" class="accion sec" data-accion="ir" data-vista="equipo" data-nuevo="1" data-volver="1">Añadir persona</button><span class="peq gris">Una alta nueva o un extra para este mes. Las bajas se ponen en su ficha, con fecha de fin.</span></div>
     ${altas.length ? H`<ul class="peq">${altas.map((p) => H`<li>${p.nombre}: ${p.alta && p.alta >= ini && p.alta <= fin ? `empieza el ${fechaES(p.alta)}` : ''}${p.fin && p.fin >= ini && p.fin <= fin ? ` último día el ${fechaES(p.fin)}` : ''}</li>`)}</ul>` : H`<p class="gris">Nadie empieza ni acaba este mes.</p>`}
     <h4 class="sub2">Extras <small>${extras.length}</small></h4>
     ${extras.length ? H`<table class="lista bloques"><thead><tr><th>Persona</th><th class="num">h/semana como mucho</th><th>Ausencias este mes</th></tr></thead><tbody>${extras.map(filaExtra)}</tbody></table>
@@ -15919,7 +15930,7 @@ function htmlPreparar() {
   </section>`;
   const bloqueLocal = H`<section class="bloque-prep" aria-labelledby="bp-loc">
     <h3 class="sub" id="bp-loc">Qué cambia en el local este mes <small>${temporadas.length + eventos.length + festivos.length + cierres.length}</small></h3>
-    <div class="botones"><button type="button" class="accion sec" data-accion="prep-evento">Añadir un evento</button><button type="button" class="accion sec" data-accion="prep-temporada">Añadir una temporada</button><button type="button" class="accion sec" data-accion="ir" data-vista="local">Festivos y cierres</button></div>
+    <div class="botones"><button type="button" class="accion sec" data-accion="prep-evento">Añadir un evento</button><button type="button" class="accion sec" data-accion="prep-temporada">Añadir una temporada</button><button type="button" class="accion sec" data-accion="ir" data-vista="local" data-volver="1">Festivos y cierres</button></div>
     <ul class="peq" style="padding-left:18px">
       ${temporadas.map((t) => H`<li>Temporada «${t.nombre}» del ${fechaES(t.desde)} al ${fechaES(t.hasta)}.</li>`)}
       ${eventos.map((f) => H`<li>${cap(fechaLarga(f))}: ${estado.necesidades.fechas[f].nota || 'necesidades distintas'}.</li>`)}
@@ -15927,7 +15938,7 @@ function htmlPreparar() {
       ${cierres.map((f) => H`<li>Cierra el ${fechaLarga(f)}.</li>`)}
       ${!temporadas.length && !eventos.length && !festivos.length && !cierres.length ? H`<li class="gris">Ninguno: se usa la semana normal.</li>` : ''}
     </ul>
-    <p class="peq"><button type="button" class="enlace" data-accion="ir" data-vista="necesidades">Cambiar la semana normal (necesidades por día)</button></p>
+    <p class="peq"><button type="button" class="enlace" data-accion="ir" data-vista="necesidades" data-volver="1">Cambiar la semana normal (necesidades por día)</button></p>
   </section>`;
   const principal = H`<div class="pagina">
     <h2>Preparar ${nombreMes(mes)}</h2>
@@ -15947,9 +15958,10 @@ function htmlPreparar() {
 function teclaPestanasPrep() { return false; }
 
 const accionesPreparar = {
-  'prep-evento': () => { app.vista = 'necesidades'; accionesNecesidades['nueva-fecha-nec'](); },
-  'prep-temporada': () => { app.vista = 'necesidades'; accionesNecesidades['nueva-temporada'](); },
-  'preparar-generar': () => { app.vista = 'cuadrante'; app.sel = null; app.generarAlEntrar = true; pintar(); },
+  'prep-evento': () => { app.volverA = 'preparar'; app.vista = 'necesidades'; accionesNecesidades['nueva-fecha-nec'](); },
+  'prep-temporada': () => { app.volverA = 'preparar'; app.vista = 'necesidades'; accionesNecesidades['nueva-temporada'](); },
+  'volver-preparar': () => { app.volverA = null; app.vista = 'preparar'; app.panel = null; app.sel = null; pintar(); window.scrollTo(0, 0); },
+  'preparar-generar': () => { app.volverA = null; app.vista = 'cuadrante'; app.sel = null; app.generarAlEntrar = true; pintar(); },
 };
 
 
@@ -18493,7 +18505,7 @@ function ejemplosReales(estado, vista = '') {
 Object.defineProperty(__exp, "ejemplosReales", { enumerable: true, get: () => ejemplosReales });
 });
 
-window.PARTIDA_VERSION = "2026-12-28 06:05";
+window.PARTIDA_VERSION = "2026-12-29 09:45";
 window.PARTIDA_EDICION = "base";
 __req("app/principal.js");
 </script>
