@@ -7,14 +7,14 @@
 <meta name="color-scheme" content="light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Partida">
+<meta name="apple-mobile-web-app-title" content="Vardia">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-qc/7elHXTAqLvnCUsulcGrUm5wCpzBGqxvx/3MIfl+Q=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-3rra6aYN9gnQZZ98gZIP928GZ3opQThynqzg+kMGFdU=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
-<title>Partida · cuadrante de turnos</title>
+<title>Vardia · cuadrante de turnos</title>
 <style>
-/* Partida · hoja de estilo. La base (arriba) es la que sale impresa, en blanco y negro; el diseño de pantalla
+/* Vardia · hoja de estilo. La base (arriba) es la que sale impresa, en blanco y negro; el diseño de pantalla
    (docs/diseno/DISENO.md) va al final, todo dentro de @media screen, y no toca la impresión. */
 :root{--tinta:#16181d;--gris:#545b69;--linea:#c9cdd4;--suave:#e6e8ec;--finde:#f0f1f3;--rojo:#b42318;--rojo-f:#fdeceb;--ocre:#7a4a00;--ocre-f:#fbf1dc;--marca:#ffe98a;--azul:#1b4f9c;--azul-f:#e6eef9;--verde:#1c6b3a;--des:#9aa0aa;--fondo:#fff;
 --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -2013,6 +2013,7 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
   .nec.efectiva.ancha tbody td:nth-child(2n+2){border-left:2px solid var(--linea)}
 }
 
+
 </style>
 </head>
 <body>
@@ -2023,7 +2024,7 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
   <div id="inferior"></div>
   <div id="dialogo" class="dialogo" role="alertdialog" aria-modal="true" hidden></div>
 </div>
-<noscript><p style="padding:16px">Partida necesita JavaScript activado.</p></noscript>
+<noscript><p style="padding:16px">Vardia necesita JavaScript activado.</p></noscript>
 <script id="partida-base">
 var __defs = Object.create(null), __hechos = Object.create(null);
 function __def(id, f) { __defs[id] = f; }
@@ -5661,7 +5662,7 @@ function htmlSecciones() {
     const t = SECCIONES.find((s) => s[0] === id)[1];
     return H`<button type="button" data-accion="ir" data-vista="${id}" ${app.vista === id ? crudo('aria-current="page"') : ''}>${icono(ICONO_SECCION[id] || id)}<span>${t}</span></button>`;
   };
-  return H`<nav class="secciones" aria-label="Secciones"><span class="logo" aria-hidden="true">P</span>${DESTINOS.map(boton)}<p class="ajustes-rot">Ajustes</p>${AJUSTES.map(boton)}<span class="hueco-carril"></span>
+  return H`<nav class="secciones" aria-label="Secciones"><span class="logo" aria-hidden="true">V</span>${DESTINOS.map(boton)}<p class="ajustes-rot">Ajustes</p>${AJUSTES.map(boton)}<span class="hueco-carril"></span>
     ${htmlBotonFeedback()}</nav>`;
 }
 /** Estado del mes en chips, pocos y pequeños. El del análisis (completo, faltas, obligatorias, preferencias) es uno solo y abre el resumen. */
@@ -5698,14 +5699,14 @@ function htmlMenuAcciones() {
 }
 function htmlCabecera() {
   const { estado, mes } = app;
-  if (!estado || estado.asistente) return H`<span class="marca">Partida</span><h1>${estado && estado.asistente ? 'Empezar el mío' : 'Cuadrantes de turnos'}</h1><div class="estado">${esMovil() ? '' : htmlBotonFeedback()}</div>${estado && estado.asistente ? '' : htmlNotaCabecera()}`;
+  if (!estado || estado.asistente) return H`<span class="marca">Vardia</span><h1>${estado && estado.asistente ? 'Empezar el mío' : 'Cuadrantes de turnos'}</h1><div class="estado">${esMovil() ? '' : htmlBotonFeedback()}</div>${estado && estado.asistente ? '' : htmlNotaCabecera()}`;
   const pub = publicacionVigente(estado, mes);
   const hay = hayCuadrante(estado, mes);
   const difs = pub && hay ? diferencias(pub, (estado.meses[mes] && estado.meses[mes].asignaciones) || {}, estado).length : 0;
   const publicar = app.vista === 'cuadrante' && hay && (!pub || difs) && !app.verVersion ? H`<button type="button" class="accion" data-accion="abrir-publicar">${pub ? 'Publicar cambios' : `Publicar ${nombreMes(mes, false)}`}</button>` : '';
   const ultimo = app.deshacer[app.deshacer.length - 1];
   const cuad = app.vista === 'cuadrante';
-  return H`<span class="marca">Partida</span>
+  return H`<span class="marca">Vardia</span>
     <div class="cab-izq"><nav class="mesnav" aria-label="Cambiar de mes"><button type="button" class="ic-b" data-accion="mes-ant" aria-label="Mes anterior, ${nombreMes(mesAnterior(mes), false)}" title="${cap(nombreMes(mesAnterior(mes), false))}">${icono('atras')}</button>
     <h1 title="${nombreCabecera(estado)}">${cap(nombreMes(mes))} <small>${nombreCabecera(estado)}</small></h1><button type="button" class="ic-b" data-accion="mes-sig" aria-label="Mes siguiente, ${nombreMes(mesSiguiente(mes), false)}" title="${cap(nombreMes(mesSiguiente(mes), false))}">${icono('adelante')}</button></nav>
     ${cuad ? H`<div class="vista-pc" role="group" aria-label="Ver el cuadrante por"><span class="vp-et" aria-hidden="true">Ver</span>${[['ver-dia-pc', 'Día', app.vistaExtra === 'dia'], ['ver-mes-pc', 'Mes', !app.verSemana && !app.vistaExtra], ['ver-semana-pc', 'Semana', app.verSemana && !app.vistaExtra], ['ver-puesto-pc', 'Por puesto', app.vistaExtra === 'puesto'], ['ver-cobertura-pc', 'Cobertura', app.vistaExtra === 'cobertura']].map(([a, t, on]) => H`<button type="button" data-accion="${a}" aria-pressed="${on ? 'true' : 'false'}">${t}</button>`)}</div>${hay ? htmlFiltrosBarra() : ''}${hay ? htmlLeyendaBarra() : ''}` : ''}</div>
@@ -5830,7 +5831,7 @@ function restaurarFoco(sel) {
   if (!sel || (document.activeElement && document.activeElement !== document.body)) return;
   try { const el = document.querySelector(sel); if (el) el.focus({ preventScroll: true }); } catch { /* selector raro */ }
 }
-alPintar(pintarTodo);
+alPintar(() => { pintarTodo();  });
 
 // Ronda 9: ajustes de móvil que se aplican a lo ya pintado. Fechas «dd/mm/aaaa»: teclado solo de cifras
 // (las barras se ponen solas al escribir; el lector acepta 3.1.2027, 3/1 y 15012027); tablas que en móvil pasan a bloques: cada dato lleva el rótulo de su columna.
@@ -6121,7 +6122,7 @@ window.addEventListener('beforeprint', () => { if (app.vista !== 'cuadrante' && 
 
 function arrancar() {
   const ui = leerUI();
-  const { estado, error } = leerEstadoGuardado();
+  let { estado, error } = leerEstadoGuardado();
   app.estado = estado;
   const meses = estado ? Object.keys(estado.meses || {}).sort() : [];
   app.mes = (ui.mes && /^\d{4}-\d{2}$/.test(ui.mes) ? ui.mes : null) || meses[meses.length - 1] || mesSiguiente(mesDeHoy());
@@ -6372,7 +6373,7 @@ const saludCopias = { ok: true, motivo: '' };
 
 function explicar(e) {
   const n = e && e.name;
-  if (n === 'QuotaExceededError' || n === 'NS_ERROR_DOM_QUOTA_REACHED') return 'el espacio de este navegador para Partida está lleno';
+  if (n === 'QuotaExceededError' || n === 'NS_ERROR_DOM_QUOTA_REACHED') return 'el espacio de este navegador para Vardia está lleno';
   if (n === 'SecurityError') return 'este navegador no deja guardar datos aquí (página dentro de un marco aislado o navegación privada estricta)';
   return 'el navegador no deja guardar (' + (e && e.message ? e.message : 'motivo desconocido') + ')';
 }
@@ -6482,7 +6483,7 @@ function recortar(lista) {
 /** ¿Los datos ilegibles están de verdad apartados en su clave? */
 function ilegibleApartado() { try { return !!window.localStorage.getItem(K.ilegible); } catch { return false; } }
 
-/** R3K-07: espacio que ocupa Partida en el navegador (caracteres) frente al límite habitual (~5 M en Chrome y Firefox). */
+/** R3K-07: espacio que ocupa Vardia en el navegador (caracteres) frente al límite habitual (~5 M en Chrome y Firefox). */
 const LIMITE_ESPACIO = 5000000;
 function espacioUsado() {
   let n = 0;
@@ -6585,7 +6586,7 @@ function limpiarAsignaciones(a) {
 
 /**
  * Comprueba y completa un estado leído de fuera. Lanza Error con un texto para el usuario
- * si no es una copia de Partida o trae identificadores peligrosos. Migra la versión 1
+ * si no es una copia de Vardia o trae identificadores peligrosos. Migra la versión 1
  * (publicado → publicaciones, complementarias: 0).
  */
 /** R3K-06: ninguna clave del fichero puede llamarse como las propiedades internas de los objetos (__proto__, constructor…). */
@@ -6605,7 +6606,7 @@ function contextoNormal(ctx) {
 function normalizarEstado(e) {
   if (!esObj(e)) throw new Error('no contiene los datos de un restaurante');
   claveReservada(e);
-  if (![1, 2, 3].includes(e.version)) throw new Error(e.version ? `es de una versión que esta Partida no conoce (${texto(e.version, 20)})` : 'no lleva la marca de versión de Partida');
+  if (![1, 2, 3].includes(e.version)) throw new Error(e.version ? `es de una versión que Vardia no conoce (${texto(e.version, 20)})` : 'no lleva la marca de versión de Vardia');
   for (const k of ['puestos', 'servicios', 'turnos', 'personas']) if (e[k] != null && !Array.isArray(e[k])) throw new Error(`la lista «${k}» está estropeada`);
   const L = esObj(e.local) ? e.local : {};
   const out = {
@@ -6886,7 +6887,7 @@ function plural(n, uno, varios) { return `${num(n, 1)} ${n === 1 ? uno : varios 
 function clave(s) { return String(s ?? '').trim().replace(/\s+/g, ' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
 /** Aviso de «Sin convenio»: se enseña al elegirlo (asistente, Local), en Reglas y en la cabecera mientras esté activo. */
-const AVISO_SIN_CONVENIO = 'Partida NO comprueba descansos, horas, pausas ni libres del convenio ni del Estatuto de los Trabajadores: solo respeta lo que pongas tú en «Reglas». Cumplir la ley es responsabilidad tuya. Siguen aplicándose siempre las protecciones de menores, las ausencias, los puestos y los límites de cada persona.';
+const AVISO_SIN_CONVENIO = 'Vardia NO comprueba descansos, horas, pausas ni libres del convenio ni del Estatuto de los Trabajadores: solo respeta lo que pongas tú en «Reglas». Cumplir la ley es responsabilidad tuya. Siguen aplicándose siempre las protecciones de menores, las ausencias, los puestos y los límites de cada persona.';
 const htmlAvisoSinConvenio = (visible, id = 'aviso-sinconv') => H`<div class="aviso" id="${id}" role="note" ${visible ? '' : crudo('hidden')}><b>Sin convenio.</b> ${AVISO_SIN_CONVENIO}</div>`;
 
 /**
@@ -7335,7 +7336,7 @@ Object.defineProperty(__exp, "enviosDe", { enumerable: true, get: () => enviosDe
 });
 
 __def("util/feedback.js", function (__exp) {
-// Comentarios para quien da Partida. La aplicación no tiene red: solo construye un texto que la persona copia, descarga o
+// Comentarios para quien da Vardia. La aplicación no tiene red: solo construye un texto que la persona copia, descarga o
 // manda con su programa de correo (mailto:). Aquí solo hay funciones puras, sin DOM, para poder probarlas.
 const { diasDelMes } = __req("motor/tiempo.js");
 
@@ -7383,7 +7384,7 @@ function resumenSinNombres(estado, mes) {
  * Lo que no se rellena se dice («sin decir»): así el que lo lee sabe que no es un olvido suyo.
  */
 function textoFeedback({ mensaje = '', correo = '', local = '', items = [], adjunto = '', version = '', fecha = '' }) {
-  const L = [`Comentarios sobre Partida${version ? ' · versión ' + version : ''}${fecha ? ' · ' + fecha : ''}`, ''];
+  const L = [`Comentarios sobre Vardia${version ? ' · versión ' + version : ''}${fecha ? ' · ' + fecha : ''}`, ''];
   L.push('Qué me falta o qué falla:', mensaje.trim() || '(sin escribir)', '');
   L.push(`Mi correo (para contestarme): ${correo.trim() || '(sin decir)'}`);
   L.push(`Mi local: ${local.trim() || '(sin decir)'}`);
@@ -7755,7 +7756,7 @@ function htmlCabeceraMovil(hay) {
   }
   const atras = app.panel ? H`<button type="button" class="ib" data-accion="cerrar-panel" aria-label="Volver">${icono('atras')}</button>`
     : EN_MAS.includes(vista) ? H`<button type="button" class="atras-mas" data-accion="atras-mas" aria-label="Volver a Más">${icono('atras')}<span>Más</span></button>` : '';
-  return H`<div class="mtop ${atras ? '' : 'sin-atras'}">${atras}<h1>${TITULOS[vista] || 'Partida'}</h1>${btnHistoria()}</div>`;
+  return H`<div class="mtop ${atras ? '' : 'sin-atras'}">${atras}<h1>${TITULOS[vista] || 'Vardia'}</h1>${btnHistoria()}</div>`;
 }
 
 /** Cinco pestañas abajo y, encima, la hoja «Más» por grupos. */
@@ -8845,7 +8846,7 @@ function htmlResumen(A) {
   if (!hay) {
     return H`<div class="botones"><button type="button" class="accion" data-accion="generar" ${app.generando ? crudo('disabled') : ''}>Generar ${nombreMes(mes, false)}</button></div>${generando}
       <h2>Antes de generar</h2>
-      <p>Partida reparte los turnos de ${nombreMes(mes)} con tu equipo (${plural(estado.personas.length, 'persona')}), las necesidades de cada servicio y las reglas de ${convenioCorto(estado)}. Nunca rompe una regla obligatoria: si no llega, deja la falta marcada y te dice por qué.</p>
+      <p>Vardia reparte los turnos de ${nombreMes(mes)} con tu equipo (${plural(estado.personas.length, 'persona')}), las necesidades de cada servicio y las reglas de ${convenioCorto(estado)}. Nunca rompe una regla obligatoria: si no llega, deja la falta marcada y te dice por qué.</p>
       <p class="gris">Si ya sabes algún turno, ponlo a mano en la rejilla y fíjalo: se respetará. Los días del mes anterior (a la izquierda) sirven para comprobar el descanso y los libres de la primera semana.</p>`;
   }
   // Un solo recuento de faltas (PC-06, UR-10): plazas sin cubrir (personas) y servicios sin responsable, por separado.
@@ -9229,7 +9230,7 @@ function lineaVersion(mm, mes, A) {
   const ult = pubs[pubs.length - 1];
   const [yy, mo, dd] = hoy().split('-');
   const hoyTxt = `${+dd}/${+mo}/${yy}`;
-  const sc = app.estado.local && app.estado.local.convenio === 'ninguno' ? ' · Sin convenio: no se ha comprobado el Estatuto de los Trabajadores, solo las reglas puestas en Partida' : '';
+  const sc = app.estado.local && app.estado.local.convenio === 'ninguno' ? ' · Sin convenio: no se ha comprobado el Estatuto de los Trabajadores, solo las reglas puestas en Vardia' : '';
   if (!ult) return `${cap(nombreMes(mes))} · borrador sin publicar · impreso el ${hoyTxt}${sc}`;
   return `${cap(nombreMes(mes))} · versión ${pubs.length}, publicada el ${momentoES(ult.en)}${A.difs && A.difs.length ? ' (con cambios posteriores sin publicar)' : ''} · impreso el ${hoyTxt}${sc}`;
 }
@@ -10473,7 +10474,7 @@ function avisosPorPersona(difs, copiaAntes, copiaDespues, estado, mes) {
 }
 function htmlAvisosPersonas(lista) {
   if (!lista.length) return '';
-  return H`<details class="aviso-personas"><summary>Texto para avisar a cada persona (${lista.length})</summary>${lista.map((x) => H`<div class="ap"><b>${x.nombre}</b> <button type="button" class="mini" data-accion="copiar-aviso" data-texto="${x.texto}">Copiar</button><pre class="peq">${x.texto}</pre></div>`)}<p class="peq gris">Partida no envía mensajes: copia el texto y mándalo por donde habláis. Cambiar un libre ya publicado exige avisar por escrito.</p></details>`;
+  return H`<details class="aviso-personas"><summary>Texto para avisar a cada persona (${lista.length})</summary>${lista.map((x) => H`<div class="ap"><b>${x.nombre}</b> <button type="button" class="mini" data-accion="copiar-aviso" data-texto="${x.texto}">Copiar</button><pre class="peq">${x.texto}</pre></div>`)}<p class="peq gris">Vardia no envía mensajes: copia el texto y mándalo por donde habláis. Cambiar un libre ya publicado exige avisar por escrito.</p></details>`;
 }
 
 function htmlPublicar(A, detalle = false) {
@@ -10723,7 +10724,7 @@ function htmlAlgo() {
   if (paso === 'elegir') {
     const op = (p, cod, que, peq) => H`<button type="button" class="op" data-accion="algo-paso" data-paso="${p}"><span class="cod">${cod}</span><span><span class="que">${que}</span><small>${peq}</small></span></button>`;
     return H`${volver}<h3>Imprevistos</h3>
-      <p>¿Qué ha pasado? Partida repara ${nombreMes(mes)} cambiando lo mínimo y sin tocar los días anteriores a la fecha. Antes de aceptar verás la lista de cambios.</p>
+      <p>¿Qué ha pasado? Vardia repara ${nombreMes(mes)} cambiando lo mínimo y sin tocar los días anteriores a la fecha. Antes de aceptar verás la lista de cambios.</p>
       ${op('ausencia', 'A', 'Alguien no puede venir o pide un día', 'Motivos: baja médica, día pedido, permiso o falta, vacaciones u «Otros».')}
       ${op('evento', 'B', 'Hay un evento o cambia lo que hace falta', 'Reserva grande, más o menos gente un día, o el local cierra.')}
       ${op('fin', 'C', 'Alguien deja el restaurante', 'Fin de contrato desde una fecha.')}
@@ -10734,7 +10735,7 @@ function htmlAlgo() {
       ${op('vuelta', 'H', 'Alguien vuelve antes o se alarga su ausencia', 'Cambia el último día de una baja, unas vacaciones o un permiso que ya está apuntado.')}
       ${op('refuerzo', 'I', 'Llega una persona de refuerzo unos días', 'Alta con fecha de fin. Solo se la pone a trabajar si hace falta cubrir algo.')}
       ${op('cierre', 'J', 'Un servicio (o el local) no abre uno o varios días', 'Por ejemplo, solo la cena por una avería, un evento privado o lluvia en la terraza.')}
-      ${op('falta', 'K', 'Falta alguien de un puesto y no sé quién', 'Dices el día, el servicio y el puesto; Partida propone quién puede ir.')}
+      ${op('falta', 'K', 'Falta alguien de un puesto y no sé quién', 'Dices el día, el servicio y el puesto; Vardia propone quién puede ir.')}
       ${op('anula', 'L', 'Se anula una reserva grande o un evento', 'Ese día vuelve a las necesidades normales.')}
       <p class="peq gris">Para una sola plaza sin cubrir, toca la falta (amarilla) en la rejilla: verás quién puede sin romper nada.</p>`;
   }
@@ -10826,7 +10827,7 @@ function htmlAlgo() {
   if (paso === 'refuerzo') {
     return H`${volver}<h3>Llega una persona de refuerzo unos días</h3>
       <form id="form-algo" data-tipo="refuerzo" novalidate>
-      <p class="peq gris">Se da de alta con fecha de fin, como persona «extra». Partida solo la pone a trabajar si hace falta cubrir algo en esas fechas; al acabar deja de salir sola.</p>
+      <p class="peq gris">Se da de alta con fecha de fin, como persona «extra». Vardia solo la pone a trabajar si hace falta cubrir algo en esas fechas; al acabar deja de salir sola.</p>
       ${campo('nombre', 'Nombre', texto('nombre', datos.nombre, 'maxlength="60" autocomplete="off"'))}
       ${campo('puestoId', 'Puesto', lista('puestoId', [['', 'Elige…'], ...estado.puestos.map((q) => [q.id, q.nombre])], datos.puestoId))}
       <div class="fila2">${campo('desde', 'Primer día', texto('desde', datos.desde ?? fechaES(fechaInicial(mes)), 'placeholder="dd/mm/aaaa" inputmode="numeric"'))}
@@ -10851,7 +10852,7 @@ function htmlAlgo() {
     const ya = (nec[sid] && nec[sid][qid]) || 0;
     return H`${volver}<h3>Falta alguien de un puesto</h3>
       <form id="form-algo" data-tipo="falta" novalidate>
-      <p class="peq gris">Partida sube en uno lo que hace falta de ese puesto ese día y busca quién puede ir cambiando lo menos posible. Verás a quién propone antes de aceptar.</p>
+      <p class="peq gris">Vardia sube en uno lo que hace falta de ese puesto ese día y busca quién puede ir cambiando lo menos posible. Verás a quién propone antes de aceptar.</p>
       <div class="fila2">${campo('fecha', 'Día', texto('fecha', datos.fecha ?? fechaES(f), 'placeholder="dd/mm/aaaa" inputmode="numeric" data-recargar="1"'))}
       ${campo('servicioId', 'Servicio', lista('servicioId', estado.servicios.map((s) => [s.id, s.nombre]), sid, 'data-recargar="1"'))}</div>
       ${campo('puestoId', 'Puesto', lista('puestoId', estado.puestos.map((q) => [q.id, q.nombre]), qid, 'data-recargar="1"'), `Ese día hacen falta ahora ${ya} (se pasaría a ${ya + 1}).`)}
@@ -11181,7 +11182,7 @@ function leerContrato(d, estado, mes, anio) {
     desde: f,
     modificar: (e) => { const x = e.personas.find((y) => y.id === p.id); if (x) { x.contrato = v.contrato; x.horasSemana = v.horasSemana; x.complementarias = v.complementarias || 0; } },
     decision: `Imprevisto: ${p.nombre} pasa a ${NOMBRE_CONTRATO[v.contrato].toLowerCase()}, ${num(v.horasSemana)} h por semana, desde el ${fechaES(f)}.`,
-    notaExtra: 'El contrato nuevo se guarda para toda la persona (Partida no guarda un historial de contratos): los días anteriores a la fecha no cambian de turno, pero los avisos del mes los medirán con las horas nuevas.',
+    notaExtra: 'El contrato nuevo se guarda para toda la persona (Vardia no guarda un historial de contratos): los días anteriores a la fecha no cambian de turno, pero los avisos del mes los medirán con las horas nuevas.',
   };
 }
 
@@ -13150,7 +13151,7 @@ const NOMBRES_DIA = ['', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', '
 const LOS_DIA = (d) => (d >= 6 ? NOMBRES_DIA[d] + 's' : NOMBRES_DIA[d]); // «los sábados», «los lunes»
 
 function textoSolicitud(e, s, n = null) {
-  return [`${n ? `Solicitud ${n}` : 'Solicitud de regla'} para Partida · ${s.estado === 'pendiente' ? 'pendiente de implementar' : s.estado}`,
+  return [`${n ? `Solicitud ${n}` : 'Solicitud de regla'} para Vardia · ${s.estado === 'pendiente' ? 'pendiente de implementar' : s.estado}`,
     `Restaurante: ${(e.local && e.local.nombre) || '(sin nombre)'}`,
     `Fecha: ${fechaES(String(s.creada || '').slice(0, 10)) || ''}`,
     `1. Qué regla quiero: ${s.que}`,
@@ -13162,7 +13163,7 @@ const soloReglas = (e) => (e.solicitudesRegla || []).filter((x) => !x.tipo);
 const textoTodas = (e) => soloReglas(e).map((s, i) => textoSolicitud(e, s, i + 1)).join('\n\n---\n\n') + '\n';
 const nombreTxt = (e, sufijo) => `solicitud-de-regla-${hoy()}${sufijo || ''}.txt`;
 
-// Tipos de regla que Partida aplica YA (cada uno con su formulario guiado). tipo: 'persona' (una persona),
+// Tipos de regla que Vardia aplica YA (cada uno con su formulario guiado). tipo: 'persona' (una persona),
 // 'equipo' (valor general de Reglas). dura = obligatoria; blanda = preferencia (se cumple si se puede).
 const TIPOS_REGLA = [
   { id: 'dia', ambito: 'persona', dura: true, ejemplo: (n) => `${n[0]} no trabaja los viernes` },
@@ -13267,7 +13268,7 @@ function htmlReglasAMedida(estado) {
   const boton = (t) => H`<button type="button" class="ej-b ${tipoRegla === t.id ? 'sel' : ''}" data-accion="regla-tipo" data-tipo="${t.id}" aria-pressed="${tipoRegla === t.id ? 'true' : 'false'}"><b>${t.ejemplo(nom)}</b><small>${t.dura ? 'obligatoria' : 'preferencia'}</small></button>`;
   return H`<h2 id="anadir-regla">Añadir una regla</h2>
     ${okRegla ? H`<p class="nota-ok" role="status"><b>Hecho.</b> ${okRegla} Para que el cuadrante la tenga en cuenta, pulsa «Rehacer el mes» en el <button type="button" class="enlace" data-accion="ir" data-vista="cuadrante">Cuadrante</button>.</p>` : ''}
-    <p class="intro">Elige un ejemplo de lo que Partida sabe hacer: se aplica ya, sin pedirle nada a nadie. Al elegirlo se abre un formulario para ponerle los nombres, los días o el número que quieras. Después, «Rehacer el mes» en el cuadrante para que la tenga en cuenta.</p>
+    <p class="intro">Elige un ejemplo de lo que Vardia sabe hacer: se aplica ya, sin pedirle nada a nadie. Al elegirlo se abre un formulario para ponerle los nombres, los días o el número que quieras. Después, «Rehacer el mes» en el cuadrante para que la tenga en cuenta.</p>
     ${estado.personas.length ? H`<p class="rot">Para una persona</p><div class="ej-lista">${tiposVisibles.filter((t) => t.ambito === 'persona').map(boton)}</div>` : H`<p class="gris">Para reglas de una persona, primero da de alta al equipo.</p>`}
     <p class="rot">Para todo el equipo</p><div class="ej-lista">${tiposVisibles.filter((t) => t.ambito === 'equipo').map(boton)}</div>
     ${formularioRegla(estado)}
@@ -13288,10 +13289,10 @@ function htmlReglasAMedida(estado) {
         <li>«Ana solo trabaja si hay otra persona de su puesto en el servicio»</li>
         <li>Mínimos por idioma, carnet o experiencia dentro de un servicio</li>
         <li>Horarios distintos para una persona según la temporada</li>
-        <li>Pagos, extras o compensaciones de horas (Partida no hace nómina)</li></ul></div>
+        <li>Pagos, extras o compensaciones de horas (Vardia no hace nómina)</li></ul></div>
     </div>
     <h2 id="pedir-regla">No encuentro mi regla</h2>
-    <p class="intro">Si lo que quieres no está en la lista de arriba, cuéntalo aquí con tus palabras. <b>Qué pasa al guardarla:</b> se queda apuntada en este navegador, como «pendiente de implementar»; no se envía a ningún sitio por sí sola. Tú la <b>copias o la descargas como texto</b> y se la mandas a quien te da Partida. Nosotros la programamos y <b>sale en la siguiente versión</b>. Hasta entonces el cuadrante no la tiene en cuenta: vigílala tú a mano. No pongas datos personales de nadie.</p>
+    <p class="intro">Si lo que quieres no está en la lista de arriba, cuéntalo aquí con tus palabras. <b>Qué pasa al guardarla:</b> se queda apuntada en este navegador, como «pendiente de implementar»; no se envía a ningún sitio por sí sola. Tú la <b>copias o la descargas como texto</b> y se la mandas a quien te da Vardia. Nosotros la programamos y <b>sale en la siguiente versión</b>. Hasta entonces el cuadrante no la tiene en cuenta: vigílala tú a mano. No pongas datos personales de nadie.</p>
     <form id="form-regla-pedir" novalidate style="max-width:720px">
       <div class="campo"><label for="sr-que">¿Qué regla quieres?</label><textarea id="sr-que" name="que" rows="2" maxlength="600" class="${errorSol ? 'con-error' : ''}" ${errorSol ? crudo('aria-invalid="true"') : ''} placeholder="Por ejemplo: nadie hace dos partidos seguidos en fin de semana">${borradorSol.que}</textarea>${errorSol ? H`<p class="error">${errorSol}</p>` : ''}</div>
       <div class="campo"><label for="sr-quien">¿A quién afecta?</label><input type="text" id="sr-quien" name="quien" maxlength="300" value="${borradorSol.quien}" placeholder="A todo el equipo / a los de cocina / a una persona concreta"></div>
@@ -13467,7 +13468,7 @@ function htmlReglas() {
       <p>Antes de fiarte, consúltalo con tu gestoría.</p>
     </div>`;
   const tablaFijas = H`<h2>Siempre activas</h2>
-    <p class="intro">Lo que Partida vigila siempre por ley o convenio: no se puede apagar.</p>
+    <p class="intro">Lo que Vardia vigila siempre por ley o convenio: no se puede apagar.</p>
     <table class="lista"><thead><tr><th>Regla</th><th>Qué hace</th><th>Tipo</th><th>Fuente</th></tr></thead><tbody>
       ${fijas.map((c) => H`<tr><td><b>${c.nombre}</b></td><td class="peq">${c.id === 'diaPedido' ? 'Un día pedido concedido es obligatorio: no se pone turno ese día. Si no está concedido, es una preferencia fuerte: se respeta salvo que deje una falta.' : c.descripcion}</td><td class="peq">${c.comprueba === 'no' ? 'no se comprueba' : c.id === 'diaPedido' ? 'obligatoria si está concedido; si no, preferencia' : c.tipo === 'dura' ? 'obligatoria' : c.tipo === 'blanda' ? 'preferencia' : 'falta'}</td><td class="peq gris">${fuenteLimpia(c.fuente)}</td></tr>`)}
     </tbody></table>
@@ -13830,7 +13831,7 @@ function htmlReparto() {
       <li><b>Se queda corta</b> (en negativo): ponle un turno en un día libre, o dale un turno que ahora hace alguien que se pasa.</li>
       <li><b>Acumula fines de semana, cierres o partidos</b>: reparte esos turnos con quien tiene menos. El editor de cada turno dice qué arregla y qué rompe.</li>
       <li><b>El objetivo no es el que esperabas</b>: las horas del contrato se cambian en <button type="button" class="enlace" data-accion="ir" data-vista="equipo">Equipo</button>.</li></ul>
-    <p class="gris">Si prefieres que Partida lo vuelva a repartir todo, pulsa «Rehacer el mes» en el <button type="button" class="enlace" data-accion="ir" data-vista="cuadrante">Cuadrante</button>: respeta lo que hayas fijado.</p>`;
+    <p class="gris">Si prefieres que Vardia lo vuelva a repartir todo, pulsa «Rehacer el mes» en el <button type="button" class="enlace" data-accion="ir" data-vista="cuadrante">Cuadrante</button>: respeta lo que hayas fijado.</p>`;
   return { principal, lado };
 }
 
@@ -13998,7 +13999,7 @@ function htmlCompartir({ estado, mes, hay, ps, texto }) {
       <button type="button" class="enlace" data-accion="copiar-todos" ${no}>Ver el texto de todos (${plural(ps.length, 'persona')})</button></section>
     <section class="tarjeta publicar" aria-label="Publicar">
       <div><b>${!hay ? 'Sin cuadrante' : !pub ? 'Borrador: todavía sin publicar' : n ? `${plural(n, 'cambio')} sin publicar desde el ${momentoES(pub.en)}` : `Publicado el ${momentoES(pub.en)}`}</b>
-        <p class="peq gris">${!hay ? GENERA + '.' : !pub ? 'Publicar es dar por buena esta versión: la que mandas a tu equipo. Desde entonces Partida te dice qué cambia respecto a ella y si hay que avisar con antelación, según el convenio.' : n ? 'Lo publicado sigue siendo la versión anterior. Publica de nuevo para dar por buena la actual y comunicar los cambios.' : 'No hay nada pendiente: lo que ves es lo que ya diste por bueno.'}</p></div>
+        <p class="peq gris">${!hay ? GENERA + '.' : !pub ? 'Publicar es dar por buena esta versión: la que mandas a tu equipo. Desde entonces Vardia te dice qué cambia respecto a ella y si hay que avisar con antelación, según el convenio.' : n ? 'Lo publicado sigue siendo la versión anterior. Publica de nuevo para dar por buena la actual y comunicar los cambios.' : 'No hay nada pendiente: lo que ves es lo que ya diste por bueno.'}</p></div>
       ${hay && !(pub && !n) ? H`<button type="button" class="accion sec" data-accion="compartir-publicar">${pub ? 'Publicar los cambios' : `Publicar ${nombreMes(mes, false)}`}</button>` : ''}</section>
     <section class="tarjeta opciones" aria-label="Imprimir y calendario">
       ${fila('imprimir', 'Imprimir o PDF', 'Una hoja A4. Para tener un PDF, en el diálogo de impresión abre la lista de impresoras (en el móvil: «Seleccionar impresora», arriba) y elige «Guardar como PDF»', 'data-accion="imprimir"')}
@@ -14133,7 +14134,7 @@ function estadoPublicado(estado, pub) {
   return { ...estado, turnos, puestos, personas };
 }
 /** RC-07: si el mes está publicado y no ha cambiado, el Excel no dice «borrador». */
-const NOTA_SIN_CONVENIO = 'sin convenio: no se ha comprobado el Estatuto de los Trabajadores, solo las reglas puestas en Partida';
+const NOTA_SIN_CONVENIO = 'sin convenio: no se ha comprobado el Estatuto de los Trabajadores, solo las reglas puestas en Vardia';
 const sinConv = (estado) => (estado.local && estado.local.convenio === 'ninguno' ? ' · ' + NOTA_SIN_CONVENIO : '');
 function tituloBorrador(estado, mes, conNota = true) {
   const v = publicacionVigente(estado, mes);
@@ -14823,7 +14824,7 @@ const COLUMNAS_CSV_LARGO = [
   ['persona', 'Nombre de la persona tal como está en Equipo.', 'Marta Ferrer'],
   ['puesto', 'Puesto con el que trabaja ese día (el de la celda).', 'Sala'],
   ['local', 'Restaurante donde trabaja ese día.', 'Es Mar'],
-  ['turno', 'Código del turno en Partida.', 'P'],
+  ['turno', 'Código del turno en Vardia.', 'P'],
   ['tramo', 'Número del tramo dentro del turno: un turno partido tiene 1 y 2.', '1'],
   ['inicio', 'Hora de inicio, HH:MM (24 h).', '12:00'],
   ['fin', 'Hora de fin, HH:MM (24 h).', '16:00'],
@@ -14908,7 +14909,7 @@ const sello = (d) => `${d.getUTCFullYear()}${dos(d.getUTCMonth() + 1)}${dos(d.ge
 function icsCalendario(estado, mes, { personaId = null, ahora = new Date(), nombre = null } = {}) {
   const tramos = tramosDelMes(estado, mes, { personaId });
   const titulo = nombre || (personaId ? `Turnos de ${(estado.personas.find((p) => p.id === personaId) || {}).nombre || ''}` : `Turnos del equipo ${(estado.local && estado.local.nombre) || ''}`.trim());
-  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Partida//Cuadrante de turnos//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${escICS(`${titulo} · ${mes}`)}`];
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vardia//Cuadrante de turnos//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${escICS(`${titulo} · ${mes}`)}`];
   const stamp = sello(ahora);
   for (const x of tramos) {
     const tr = x.tramos > 1 ? ` (${x.tramo}/${x.tramos})` : '';
@@ -14986,7 +14987,7 @@ function htmlComentarios() {
   const items = solicitudesApuntadas();
   const rotulo = (s) => ({ mejora: 'Mejora', herramienta: 'Programa que pide' }[s.tipo] || 'Regla');
   return H`<h3 id="fb-titulo">Enviar comentarios</h3>
-    <p class="peq">Cuéntanos qué te falta o qué falla. Es lo que más nos ayuda a mejorar Partida.</p>
+    <p class="peq">Cuéntanos qué te falta o qué falla. Es lo que más nos ayuda a mejorar Vardia.</p>
     <div class="campo"><label for="fb-mensaje">¿Qué te falta o qué falla?</label><textarea id="fb-mensaje" rows="4" maxlength="2000" placeholder="Por ejemplo: no encuentro cómo cambiar el horario de un turno">${est.mensaje}</textarea></div>
     <div class="fila2"><div class="campo"><label for="fb-correo">Tu correo (opcional, para contestarte)</label><input type="text" id="fb-correo" maxlength="120" value="${est.correo}" autocomplete="off"></div>
     <div class="campo"><label for="fb-local">Nombre de tu local (opcional)</label><input type="text" id="fb-local" maxlength="80" value="${est.local}" autocomplete="off"></div></div>
@@ -15050,7 +15051,7 @@ async function enviarTexto(asunto, texto, correo, nombre) {
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const reloj = setTimeout(() => ctl && ctl.abort(), 15000);
   try {
-    const cuerpo = { access_key: clave, subject: asunto, from_name: 'Partida', message: texto, botcheck: '' };
+    const cuerpo = { access_key: clave, subject: asunto, from_name: 'Vardia', message: texto, botcheck: '' };
     if (nombre) cuerpo.name = nombre;
     if (correo && correoValido(correo)) cuerpo.email = correo.trim();
     const r = await fetch(FEEDBACK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(cuerpo), signal: ctl ? ctl.signal : undefined });
@@ -15071,7 +15072,7 @@ const acciones = {
     document.body.appendChild(ta);
     const ok = await copiar(textoActual(), ta);
     ta.remove();
-    aviso(ok ? 'Copiado. Pégalo en un mensaje y mándalo a quien te dio Partida.' : 'Este navegador no deja copiar desde aquí.');
+    aviso(ok ? 'Copiado. Pégalo en un mensaje y mándalo a quien te dio Vardia.' : 'Este navegador no deja copiar desde aquí.');
   },
   'feedback-enviar': async () => {
     if (est.enviando || est.enviado) return;
@@ -15080,7 +15081,7 @@ const acciones = {
     render();
     const aud = false ;
     try {
-      await enviarTexto('Comentarios sobre Partida', textoActual(), est.correo, '');
+      await enviarTexto('Comentarios sobre Vardia', textoActual(), est.correo, '');
       est.enviado = true; est.enviando = false;
       { est.mensaje = ''; est.desmarcadas = new Set(); }
       est.aviso = 'Enviado. Gracias por contárnoslo.';
@@ -15173,31 +15174,31 @@ function htmlCopias() {
     ${copias.length ? H`<table class="lista"><thead><tr><th>Cuándo</th><th>Por qué</th><th>Restaurante</th><th class="num">Personas</th><th></th></tr></thead><tbody>
       ${copias.map((c, i) => H`<tr><td>${momentoES(c.en)}</td><td>${c.motivo}</td><td>${c.nombre}</td><td class="num">${c.personas}</td><td><button type="button" class="mini" data-accion="restaurar" data-i="${copias.length - 1 - i}">Restaurar</button></td></tr>`)}
     </tbody></table>` : H`<p class="gris">Aún ninguna.</p>`}
-    ${leerIlegible() ? H`<h2>Datos que no se pudieron leer</h2><p>Al abrir Partida había datos guardados que no se pudieron leer. Están apartados, no borrados.</p><div class="botones"><button type="button" class="accion sec" data-accion="bajar-ilegible">Descargarlos</button><button type="button" class="enlace" data-accion="ver-ilegible">Ver el texto</button><button type="button" class="enlace rom" data-accion="borrar-ilegible">Borrarlos…</button></div>` : ''}
+    ${leerIlegible() ? H`<h2>Datos que no se pudieron leer</h2><p>Al abrir Vardia había datos guardados que no se pudieron leer. Están apartados, no borrados.</p><div class="botones"><button type="button" class="accion sec" data-accion="bajar-ilegible">Descargarlos</button><button type="button" class="enlace" data-accion="ver-ilegible">Ver el texto</button><button type="button" class="enlace rom" data-accion="borrar-ilegible">Borrarlos…</button></div>` : ''}
     <h2>Borrar todos los datos</h2>
     <p>Quita de este navegador el restaurante, el equipo, los cuadrantes y lo publicado. Antes se guarda una copia automática, salvo que marques borrar también las copias; en ese caso no se puede deshacer: exporta antes si lo vas a necesitar.</p>
     <div class="botones"><button type="button" class="accion peligro" data-accion="borrar-todo">Borrar todos los datos…</button></div>
   </div>`;
-  const lado = H`<h2>Privacidad</h2><p class="gris">Partida no envía nada a ningún sitio: no carga nada de internet y los datos no salen del navegador salvo en las copias y salidas que tú descargues o copies.</p>
+  const lado = H`<h2>Privacidad</h2><p class="gris">Vardia no envía nada a ningún sitio: no carga nada de internet y los datos no salen del navegador salvo en las copias y salidas que tú descargues o copies.</p>
     <p class="peq gris">Versión ${window.PARTIDA_VERSION || 'de desarrollo'}.</p>`;
   return { principal, lado };
 }
 
-function nombreFichero() { return `partida-copia-${clave(((e) => (Array.isArray(e.locales) && e.locales.length > 1 ? e.locales.map((l) => l.nombre).join(' y ') : (e.local && e.local.nombre) || ''))(app.estado) || 'restaurante').replace(/[^a-z0-9]+/g, '-')}-${hoy()}.json`; }
+function nombreFichero() { return `vardia-copia-${clave(((e) => (Array.isArray(e.locales) && e.locales.length > 1 ? e.locales.map((l) => l.nombre).join(' y ') : (e.local && e.local.nombre) || ''))(app.estado) || 'restaurante').replace(/[^a-z0-9]+/g, '-')}-${hoy()}.json`; }
 
 async function importarTexto(texto, origen) {
   errorImportar = '';
   if (!String(texto || '').trim()) { errorImportar = `${origen} está vacío.`; pintar(); return false; }
   let datos;
-  try { datos = JSON.parse(texto); } catch { errorImportar = `${origen} no es una copia de Partida: no tiene el formato esperado (JSON).`; pintar(); return false; }
+  try { datos = JSON.parse(texto); } catch { errorImportar = `${origen} no es una copia de Vardia: no tiene el formato esperado (JSON).`; pintar(); return false; }
   // RA-07: una copia de verdad trae el local y las cuatro listas; si no, no se ofrece importarla
   const faltaLista = datos && typeof datos === 'object' && !Array.isArray(datos) ? ['puestos', 'servicios', 'turnos', 'personas'].filter((k) => !Array.isArray(datos[k])) : ['todo'];
-  if (datos && typeof datos === 'object' && (!datos.local || typeof datos.local !== 'object' || faltaLista.length)) { errorImportar = `${origen} no es una copia de Partida: le falta ${!datos.local || typeof datos.local !== 'object' ? 'el restaurante' : `la lista de ${faltaLista.join(', ')}`}.`; pintar(); return false; }
+  if (datos && typeof datos === 'object' && (!datos.local || typeof datos.local !== 'object' || faltaLista.length)) { errorImportar = `${origen} no es una copia de Vardia: le falta ${!datos.local || typeof datos.local !== 'object' ? 'el restaurante' : `la lista de ${faltaLista.join(', ')}`}.`; pintar(); return false; }
   // R3K-12: ids repetidos en cualquier lista: lo que se vería no sería lo que se calcula
   const rep = idsRepetidos(datos);
   if (rep.length) { errorImportar = `${origen} no se puede importar: tiene identificadores repetidos (${rep.slice(0, 4).map((x) => `«${String(x.id).slice(0, 30)}» ${x.veces} veces en ${x.lista}`).join('; ')}${rep.length > 4 ? '…' : ''}).`; pintar(); return false; }
   let estado;
-  try { estado = normalizarEstado(datos); } catch (e) { errorImportar = `${origen} no es una copia de Partida: ${e.message}.`; pintar(); return false; }
+  try { estado = normalizarEstado(datos); } catch (e) { errorImportar = `${origen} no es una copia de Vardia: ${e.message}.`; pintar(); return false; }
   const ok = await confirmar({ titulo: 'Importar esta copia', texto: `Trae «${((e) => (Array.isArray(e.locales) && e.locales.length > 1 ? e.locales.map((l) => l.nombre).join(' y ') : (e.local && e.local.nombre) || ''))(estado) || 'sin nombre'}» con ${plural(estado.personas.length, 'persona')} y ${plural(Object.keys(estado.meses).length, 'mes', 'meses')} de cuadrante. Sustituye todo lo actual (antes se guarda una copia automática).`, si: 'Importar' });
   if (!ok) return false;
   if (!(await seguirSinCopia('Antes de importar'))) return false;
@@ -15222,7 +15223,7 @@ async function enviarImportar(form) {
   const f = form.querySelector('#imp-fichero').files[0];
   const t = form.querySelector('#imp-texto').value;
   if (f) {
-    if (f.size > 20 * 1024 * 1024) { errorImportar = 'El fichero es demasiado grande para ser una copia de Partida.'; pintar(); return; }
+    if (f.size > 20 * 1024 * 1024) { errorImportar = 'El fichero es demasiado grande para ser una copia de Vardia.'; pintar(); return; }
     let texto;
     try { texto = await f.text(); } catch { errorImportar = 'No se pudo leer el fichero.'; pintar(); return; }
     await importarTexto(texto, `El fichero «${f.name}»`);
@@ -15345,7 +15346,7 @@ function htmlBienvenida() {
   const copias = listarCopias();
   const ilegible = leerIlegible();
   return H`<div class="bienvenida">
-    ${ilegible ? H`<div class="aviso" role="alert"><b>Había datos guardados que esta Partida no ha podido leer</b> (${plural(Math.ceil(ilegible.length / 1024), 'KB')}). No se han borrado: ${ilegibleApartado() ? 'están apartados' : 'siguen guardados, pero no caben aparte: mientras no los descargues y descartes, Partida no guarda nada encima'}. Descárgalos antes de nada; si son de otra versión de Partida, ábrelos con ella.
+    ${ilegible ? H`<div class="aviso" role="alert"><b>Había datos guardados que esta versión de Vardia no ha podido leer</b> (${plural(Math.ceil(ilegible.length / 1024), 'KB')}). No se han borrado: ${ilegibleApartado() ? 'están apartados' : 'siguen guardados, pero no caben aparte: mientras no los descargues y descartes, Vardia no guarda nada encima'}. Descárgalos antes de nada; si son de otra versión de Vardia, ábrelos con ella.
       <div class="botones" style="margin:8px 0 0"><button type="button" class="accion sec" data-accion="bajar-ilegible">Descargar esos datos</button><button type="button" class="enlace" data-accion="ver-ilegible">Ver el texto</button></div></div>` : ''}
     <h2>El cuadrante del mes, hecho solo</h2>
     <p>Cumple descansos y convenio. Los datos no salen de ${esMovil() ? 'este móvil' : 'este navegador'}.</p>
@@ -15597,7 +15598,7 @@ function enviarAsistente(form) {
 }
 
 const accionesInicio = {
-  'bajar-ilegible': () => { const t = leerIlegible(); if (!t) return; const ok = descargar(`partida-datos-sin-leer-${mesDeHoy()}.json`, t, 'application/json'); mensaje(ok ? 'Descargados los datos que no se pudieron leer.' : 'No se pudo descargar: usa «Ver el texto».', !ok); pintar(); },
+  'bajar-ilegible': () => { const t = leerIlegible(); if (!t) return; const ok = descargar(`vardia-datos-sin-leer-${mesDeHoy()}.json`, t, 'application/json'); mensaje(ok ? 'Descargados los datos que no se pudieron leer.' : 'No se pudo descargar: usa «Ver el texto».', !ok); pintar(); },
   'ver-ilegible': () => { const t = leerIlegible(); if (t) mostrarTexto('Datos que no se pudieron leer', t, 'Cópialo y guárdalo en un fichero .json.'); },
   'ejemplo': () => {
     const e = estadoEjemplo();
@@ -15660,6 +15661,7 @@ const accionesInicio = {
   },
 };
 
+
 function salirAPortada() {
   datos1 = null; errores = {};
   app.asistenteFilas = null; app.asistenteNec = null; app.asistentePegado = null;
@@ -15689,7 +15691,7 @@ Object.defineProperty(__exp, "alSalirAsistente", { enumerable: true, get: () => 
 
 __def("motor/ejemplo.js", function (__exp) {
 // Restaurante de ejemplo (inventado) y estado vacío.
-// «Ca'n Partida», Ibiza: 18 personas, comida y cena, cierra los lunes.
+// «Ca'n Marí», Ibiza: 18 personas, comida y cena, cierra los lunes.
 const { diasDelMes, diaSemana, mesAnterior, mesSiguiente, sumarDias } = __req("motor/tiempo.js");
 
 function mesQueViene() {
@@ -15742,7 +15744,7 @@ function estadoEjemplo(mes = mesQueViene()) {
     version: 2,
     ejemplo: true,
     local: {
-      nombre: "Ca'n Partida (ejemplo)",
+      nombre: "Ca'n Marí (ejemplo)",
       convenio: 'baleares',
       diasCierre: [1],
       festivos: [],
@@ -16005,7 +16007,7 @@ Object.defineProperty(__exp, "crudo", { enumerable: true, get: () => crudo });
 });
 
 __def("app/asistente.js", function (__exp) {
-// Asistente «Cuéntame qué ha pasado»: escribes una frase («Marta libra el viernes»), Partida la traduce a cambios concretos,
+// Asistente «Cuéntame qué ha pasado»: escribes una frase («Marta libra el viernes»), Vardia la traduce a cambios concretos,
 // te enseña la VISTA PREVIA («Voy a hacer esto: …») y solo al confirmar los aplica, en un único paso que se puede deshacer.
 // Primero el analizador local (src/motor/frases.js). Solo si la página la sirve servidor/ y la IA está activada, lo que no se
 // entiende se consulta a la IA (nombres cambiados por P1…): sus propuestas pasan por la misma comprobación y vista previa.
@@ -16048,7 +16050,7 @@ const CSS = `
 `;
 
 function htmlBotonAsistente() {
-  return H`<button type="button" class="btn-asistente" data-accion="asistente-abrir" aria-label="Cuéntame" title="Cuéntame: escribe lo que ha pasado («Marta libra el viernes») y Partida lo traduce a cambios, que podrás revisar antes"><span class="ba-ic" aria-hidden="true">${crudo('<svg class="svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.500-4A8 8 0 1 1 12 20a8 8 0 0 1-4-1z"/></svg>')}</span><span class="ba-t">Cuéntame</span></button>`;
+  return H`<button type="button" class="btn-asistente" data-accion="asistente-abrir" aria-label="Cuéntame" title="Cuéntame: escribe lo que ha pasado («Marta libra el viernes») y Vardia lo traduce a cambios, que podrás revisar antes"><span class="ba-ic" aria-hidden="true">${crudo('<svg class="svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.500-4A8 8 0 1 1 12 20a8 8 0 0 1-4-1z"/></svg>')}</span><span class="ba-t">Cuéntame</span></button>`;
 }
 
 function ctxActual() {
@@ -16095,7 +16097,7 @@ function htmlEscribir() {
   if (esMovil()) return htmlEscribirMovil();
   const vista = app.vista;
   return H`<h3 id="asist-titulo">Cuéntame qué ha pasado</h3>
-    <p class="peq gris">Escribe en una o varias frases; Partida las traduce, te las enseña y tú confirmas. Todo se puede deshacer.</p>
+    <p class="peq gris">Escribe en una o varias frases; Vardia las traduce, te las enseña y tú confirmas. Todo se puede deshacer.</p>
     <label for="asist-texto" class="peq"><b>¿Qué ha pasado?</b></label>
     <textarea id="asist-texto" rows="3" maxlength="600" placeholder="Por ejemplo: Marta libra el viernes" ${est.voz ? crudo('readonly') : ''}>${est.texto}</textarea>
     ${htmlVoz()}
@@ -16186,7 +16188,7 @@ function htmlPrevia() {
     ${est.notaIA ? H`<p class="av" role="status" id="asist-nota-ia">${est.notaIA}</p>` : ''}
     ${est.acciones.length ? H`<ul class="previa">${est.acciones.map(htmlAccion)}</ul>` : ''}
     ${est.acciones.length ? H`<div class="botones">${H`<button type="button" class="accion" data-accion="asistente-hacer" ${n ? '' : crudo('disabled')}>${n === 1 ? 'Hacer este cambio' : `Hacer ${n} cambios`}</button>`}</div>${H`<p class="peq gris">No se cambia nada hasta que ${esMovil() ? 'toques' : 'pulses'} el botón. Después podrás deshacerlo${esMovil() ? ' con la flecha de arriba' : ' (también con Ctrl+Z)'}.</p>`}` : ''}
-    ${aunNo && !soloQuien ? H`${est.acciones.length ? H`<h3 style="margin-top:14px">Esto aún no lo sé hacer</h3>` : ''}<p class="peq gris">Partida no entiende todo lo que se le cuenta. Lo que sigue puedes pedirlo como mejora: queda apuntado con tu frase y, si quieres, lo mandas en «Enviar comentarios».</p>` : ''}
+    ${aunNo && !soloQuien ? H`${est.acciones.length ? H`<h3 style="margin-top:14px">Esto aún no lo sé hacer</h3>` : ''}<p class="peq gris">Vardia no entiende todo lo que se le cuenta. Lo que sigue puedes pedirlo como mejora: queda apuntado con tu frase y, si quieres, lo mandas en «Enviar comentarios».</p>` : ''}
     ${r.colectivo && est.acciones.length ? H`<p class="av" role="note">Esto se aplica a ${plural(r.colectivo.n, 'persona')}${r.colectivo.puesto ? ' de ' + r.colectivo.puesto.toLowerCase() : ' del equipo'} («${r.colectivo.texto}»). Desmarca a quien no.</p>` : ''}
     ${r.noEntendido.map(sug)}
     ${r.noEntendido.length && !r.noEntendido.every((x) => x.desconocido) ? htmlAyudaFrases() : ''}
@@ -17281,7 +17283,7 @@ function construir(an, previo, c, textoTrozo, frase) {
         else if (/\b(?:sube|subir|aumenta|amplia|dale|le\s+damos|subimos|aumentamos|ampliamos)\b/.test(antes)) a.delta = n;
         else if (/\b(?:baja|bajar|reduce|bajamos|reducimos|quita|quitale|quitarle|resta|restale|descuenta)\b/.test(antes)) a.delta = -n;
         else a.horas = n;
-        if (/\ba\s+partir\s+d/.test(t) || (fechas.length && !(fechas.every((x) => x.k === 'dia' && x.deNombre)))) a.avisos.push('Partida no guarda desde qué día cambian las horas: el cambio vale desde ya.');
+        if (/\ba\s+partir\s+d/.test(t) || (fechas.length && !(fechas.every((x) => x.k === 'dia' && x.deNombre)))) a.avisos.push('Vardia no guarda desde qué día cambian las horas: el cambio vale desde ya.');
       } else if (hay(RE.mediaJornada)) a.horas = Math.round(c.jornada / 2);
       else if (hay(RE.jornadaCompleta)) a.horas = c.jornada;
       res.acciones.push(a);
@@ -17359,7 +17361,7 @@ function construir(an, previo, c, textoTrozo, frase) {
       sujeto(a, 'personaId', m, c);
       a.avisos.push(enfermo ? 'Lo guardo como baja médica.' : 'Lo guardo como «permiso o falta» (ese día no se le pone turno).');
       if (enfermo && r.it && r.it.desdeAbierto && r.desde === r.hasta) { a.abierta = true; a.hasta = sumarDias(r.desde, 365); a.avisos.push('Sin fecha de fin: la dejo abierta (podrás decir «vuelve el…»).'); }
-      if (tIds) a.avisos.push('Partida no tiene medios días: se marca el día entero.');
+      if (tIds) a.avisos.push('Vardia no tiene medios días: se marca el día entero.');
       pasadoAviso(a, r.desde, c); avisosFecha(a, r);
       res.acciones.push(a);
     }
@@ -17413,7 +17415,7 @@ function construir(an, previo, c, textoTrozo, frase) {
       if (intent === 'baja' && !hay(/\b(?:de\s+baja|esta\s+de\s+baja|baja\s+medica|enferm|lesion|operacion|accidente|ingresad|hospital|incapacidad)\b/)) penalizar(a, 0.15, 'Entiendo «baja» como baja médica.');
       if (abierta && (tipo === 'baja' || tipo === 'permiso')) { a.abierta = true; a.hasta = sumarDias(r.desde, 365); }
       if (r.it && r.it.desdeAbierto && !abierta && r.desde === r.hasta && (tipo === 'baja' || tipo === 'permiso')) { a.abierta = true; a.hasta = sumarDias(r.desde, 365); a.avisos.push('Sin fecha de fin: la dejo abierta (podrás decir «vuelve el…»).'); }
-      if (turnos.length || servicios.length) a.avisos.push('Partida no tiene medios días: se marca el día entero.');
+      if (turnos.length || servicios.length) a.avisos.push('Vardia no tiene medios días: se marca el día entero.');
       for (const s of supuestos) a.avisos.push(s);
       pasadoAviso(a, r.desde, c); avisosFecha(a, r);
       if (intent === 'baja' && !hay(/\bbaja\b/)) a.confianza = Math.min(a.confianza, 0.85);
@@ -18537,7 +18539,7 @@ function ejemplosReales(estado, vista = '') {
 Object.defineProperty(__exp, "ejemplosReales", { enumerable: true, get: () => ejemplosReales });
 });
 
-window.PARTIDA_VERSION = "2026-12-29 17:10";
+window.PARTIDA_VERSION = "2026-12-31 06:55";
 window.PARTIDA_EDICION = "base";
 __req("app/principal.js");
 </script>

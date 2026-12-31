@@ -7,14 +7,14 @@
 <meta name="color-scheme" content="light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Partida">
+<meta name="apple-mobile-web-app-title" content="Vardia">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-hsHaUeUNVSCBwLl4msqY28iv3t/LrROIOYq0obVm1fM=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-3M0bph/1tmLe47GQDQriz3gBcXCIfdNvlEvUbiLzqY0=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
-<title>Partida · cuadrante de turnos</title>
+<title>Vardia · cuadrante de turnos</title>
 <style>
-/* Partida · hoja de estilo. La base (arriba) es la que sale impresa, en blanco y negro; el diseño de pantalla
+/* Vardia · hoja de estilo. La base (arriba) es la que sale impresa, en blanco y negro; el diseño de pantalla
    (docs/diseno/DISENO.md) va al final, todo dentro de @media screen, y no toca la impresión. */
 :root{--tinta:#16181d;--gris:#545b69;--linea:#c9cdd4;--suave:#e6e8ec;--finde:#f0f1f3;--rojo:#b42318;--rojo-f:#fdeceb;--ocre:#7a4a00;--ocre-f:#fbf1dc;--marca:#ffe98a;--azul:#1b4f9c;--azul-f:#e6eef9;--verde:#1c6b3a;--des:#9aa0aa;--fondo:#fff;
 --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -2044,6 +2044,56 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
   .nec.efectiva.ancha tbody td:nth-child(2n+2){border-left:2px solid var(--linea)}
 }
 
+/*COM-INICIO*/
+/* «Guía de inicio» (solo edición comercial): panel flotante con los primeros pasos y globo que explica uno cada vez */
+.guia{position:fixed;right:16px;bottom:16px;z-index:35;width:min(340px,calc(100vw - 32px));background:var(--sup,var(--fondo));color:var(--tinta);border:1px solid var(--borde,var(--tinta));border-radius:16px;box-shadow:0 12px 40px rgb(10 14 20/.28);font-size:14px;line-height:20px;overflow:hidden}
+.guia-cab{display:flex;align-items:stretch}
+.guia-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:left;padding:10px 6px 10px 14px;min-height:48px;background:none;border:0;color:var(--tinta);font-weight:700;font-size:14px;line-height:20px}
+.guia-t:hover{background:var(--sup2,var(--suave))}
+.guia-barra{display:block;height:6px;border-radius:3px;background:var(--suave);overflow:hidden}
+.guia-barra i{display:block;height:100%;background:var(--azul)}
+.guia-x{flex:none;width:44px;min-height:48px;background:none;border:0;color:var(--gris);font-size:24px;line-height:24px}
+.guia-x:hover{background:var(--sup2,var(--suave));color:var(--tinta)}
+.guia-cuerpo{padding:0 14px 12px;max-height:min(60vh,440px);overflow:auto}
+.guia-cuerpo[hidden]{display:none}
+.guia-cuerpo p{margin:8px 0}
+.guia-lista{list-style:none;margin:8px 0 0;padding:0}
+.guia-lista li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--linea)}
+.guia-lista li:first-child{border-top:0}
+.guia-c{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--borde,var(--gris));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gris);margin-top:1px}
+.guia-lista li.ahora .guia-c{border-color:var(--azul);color:var(--azul)}
+.guia-lista li.hecho .guia-c{background:var(--azul);border-color:var(--azul);color:var(--sobre-azul,#fff);font-size:14px}
+.guia-p{flex:1;min-width:0;display:flex;flex-direction:column}
+.guia-p small{color:var(--gris);font-size:12px;line-height:16px}
+.guia-lista li.hecho .guia-p b{color:var(--gris);font-weight:600}
+.guia .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.guia .accion.peq-g{height:32px;padding:0 12px;flex:none}
+.guia .guia-ej,.guia .guia-rec .enlace,.guia .guia-pie .enlace{margin-top:4px;font-size:13px}
+.guia-pie{margin:6px 0 0!important}
+.guia-rec{margin:8px 0 0!important}
+.guia-bien{font-size:15px}
+.guia .botones{margin:8px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.guia-globo{position:fixed;z-index:36;width:min(340px,calc(100vw - 24px));background:var(--sup,var(--fondo));color:var(--tinta);border:2px solid var(--azul);border-radius:16px;box-shadow:0 12px 40px rgb(10 14 20/.3);padding:12px 16px 12px;font-size:14px;line-height:20px}
+.guia-globo:focus{outline:none}
+.guia-globo:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.guia-globo .gg-n{margin:0;font-size:12px;font-weight:700;color:var(--azul)}
+.guia-globo h2{margin:2px 0 6px!important;font-size:17px;line-height:22px;border:0;padding:0}
+.guia-globo p{margin:0 0 8px}
+.guia-globo .botones{margin:10px 0 6px;display:flex;gap:8px;flex-wrap:wrap}
+.guia-globo .gg-pie{margin:0;font-size:13px;color:var(--gris)}
+.guia-resalte{outline:3px solid var(--azul)!important;outline-offset:3px;border-radius:6px}
+@media (max-width:760px){
+  .guia{left:8px;right:8px;width:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .guia.sin-nav{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  .guia-globo[data-modo=hoja]{left:8px;right:8px;width:auto;top:auto!important;bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  body.guia-con-globo .guia{display:none}
+  .guia-lista li{padding:10px 0}
+  .guia .accion.peq-g{height:44px}
+  .guia-cuerpo{max-height:46vh}
+}
+@media print{.guia,.guia-globo{display:none!important}.guia-resalte{outline:0!important}}
+/*COM-FIN*/
+
 </style>
 </head>
 <body>
@@ -2054,7 +2104,7 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
   <div id="inferior"></div>
   <div id="dialogo" class="dialogo" role="alertdialog" aria-modal="true" hidden></div>
 </div>
-<noscript><p style="padding:16px">Partida necesita JavaScript activado.</p></noscript>
+<noscript><p style="padding:16px">Vardia necesita JavaScript activado.</p></noscript>
 <script id="partida-base">
 var __defs = Object.create(null), __hechos = Object.create(null);
 function __def(id, f) { __defs[id] = f; }
@@ -5582,6 +5632,10 @@ const { htmlBotonAsistente, accionesAsistente } = __req("app/asistente.js");
 const { htmlBotonFeedback } = __req("app/feedback.js");
 //COM-INICIO
 const { abrirPlanes } = __req("app/planes.js"); // registra «Elige tu cuenta» (solo edición comercial)
+const { pintarGuia } = __req("app/guia.js"); // «Guía de inicio»: lista de primeros pasos y globos (solo edición comercial)
+const { empezarEnBlanco, estadoEnBlanco } = __req("app/inicio.js"); // cuenta nueva = todo en blanco (solo edición comercial)
+const { PFX } = __req("app/edicion.js");
+const { leerIlegible } = __req("app/almacen.js");
 //COM-FIN
 const { leerForm } = __req("app/formulario.js");
 const { localesDe } = __req("app/locales.js");
@@ -5695,7 +5749,7 @@ function htmlSecciones() {
     const t = SECCIONES.find((s) => s[0] === id)[1];
     return H`<button type="button" data-accion="ir" data-vista="${id}" ${app.vista === id ? crudo('aria-current="page"') : ''}>${icono(ICONO_SECCION[id] || id)}<span>${t}</span></button>`;
   };
-  return H`<nav class="secciones" aria-label="Secciones"><span class="logo" aria-hidden="true">P</span>${DESTINOS.map(boton)}<p class="ajustes-rot">Ajustes</p>${AJUSTES.map(boton)}<span class="hueco-carril"></span>
+  return H`<nav class="secciones" aria-label="Secciones"><span class="logo" aria-hidden="true">V</span>${DESTINOS.map(boton)}<p class="ajustes-rot">Ajustes</p>${AJUSTES.map(boton)}<span class="hueco-carril"></span>
     ${htmlBotonFeedback()}</nav>`;
 }
 /** Estado del mes en chips, pocos y pequeños. El del análisis (completo, faltas, obligatorias, preferencias) es uno solo y abre el resumen. */
@@ -5732,14 +5786,14 @@ function htmlMenuAcciones() {
 }
 function htmlCabecera() {
   const { estado, mes } = app;
-  if (!estado || estado.asistente) return H`<span class="marca">Partida</span><h1>${estado && estado.asistente ? 'Empezar el mío' : 'Cuadrantes de turnos'}</h1><div class="estado">${esMovil() ? '' : htmlBotonFeedback()}</div>${estado && estado.asistente ? '' : htmlNotaCabecera()}`;
+  if (!estado || estado.asistente) return H`<span class="marca">Vardia</span><h1>${estado && estado.asistente ? 'Empezar el mío' : 'Cuadrantes de turnos'}</h1><div class="estado">${esMovil() ? '' : htmlBotonFeedback()}</div>${estado && estado.asistente ? '' : htmlNotaCabecera()}`;
   const pub = publicacionVigente(estado, mes);
   const hay = hayCuadrante(estado, mes);
   const difs = pub && hay ? diferencias(pub, (estado.meses[mes] && estado.meses[mes].asignaciones) || {}, estado).length : 0;
   const publicar = app.vista === 'cuadrante' && hay && (!pub || difs) && !app.verVersion ? H`<button type="button" class="accion" data-accion="abrir-publicar">${pub ? 'Publicar cambios' : `Publicar ${nombreMes(mes, false)}`}</button>` : '';
   const ultimo = app.deshacer[app.deshacer.length - 1];
   const cuad = app.vista === 'cuadrante';
-  return H`<span class="marca">Partida</span>
+  return H`<span class="marca">Vardia</span>
     <div class="cab-izq"><nav class="mesnav" aria-label="Cambiar de mes"><button type="button" class="ic-b" data-accion="mes-ant" aria-label="Mes anterior, ${nombreMes(mesAnterior(mes), false)}" title="${cap(nombreMes(mesAnterior(mes), false))}">${icono('atras')}</button>
     <h1 title="${nombreCabecera(estado)}">${cap(nombreMes(mes))} <small>${nombreCabecera(estado)}</small></h1><button type="button" class="ic-b" data-accion="mes-sig" aria-label="Mes siguiente, ${nombreMes(mesSiguiente(mes), false)}" title="${cap(nombreMes(mesSiguiente(mes), false))}">${icono('adelante')}</button></nav>
     ${cuad ? H`<div class="vista-pc" role="group" aria-label="Ver el cuadrante por"><span class="vp-et" aria-hidden="true">Ver</span>${[['ver-dia-pc', 'Día', app.vistaExtra === 'dia'], ['ver-mes-pc', 'Mes', !app.verSemana && !app.vistaExtra], ['ver-semana-pc', 'Semana', app.verSemana && !app.vistaExtra], ['ver-puesto-pc', 'Por puesto', app.vistaExtra === 'puesto'], ['ver-cobertura-pc', 'Cobertura', app.vistaExtra === 'cobertura']].map(([a, t, on]) => H`<button type="button" data-accion="${a}" aria-pressed="${on ? 'true' : 'false'}">${t}</button>`)}</div>${hay ? htmlFiltrosBarra() : ''}${hay ? htmlLeyendaBarra() : ''}` : ''}</div>
@@ -5864,7 +5918,7 @@ function restaurarFoco(sel) {
   if (!sel || (document.activeElement && document.activeElement !== document.body)) return;
   try { const el = document.querySelector(sel); if (el) el.focus({ preventScroll: true }); } catch { /* selector raro */ }
 }
-alPintar(pintarTodo);
+alPintar(() => { pintarTodo(); /*COM*/pintarGuia();/*FINCOM*/ });
 
 // Ronda 9: ajustes de móvil que se aplican a lo ya pintado. Fechas «dd/mm/aaaa»: teclado solo de cifras
 // (las barras se ponen solas al escribir; el lector acepta 3.1.2027, 3/1 y 15012027); tablas que en móvil pasan a bloques: cada dato lleva el rótulo de su columna.
@@ -5948,6 +6002,16 @@ const generales = {
   },
 };
 const acciones = { ...generales, ...accionesCuadrante, ...accionesEquipo, ...accionesLocal, ...accionesNecesidades, ...accionesReglas, ...accionesAusencias, ...accionesSalidas, ...accionesCopias, ...accionesInicio, ...accionesPreparar, ...accionesAsistente };
+//COM-INICIO
+// Edición comercial: la «Guía de inicio» sustituye al asistente de cuatro pasos. «Empezar» deja la app en blanco y la guía lleva de pantalla en pantalla.
+acciones['empezar'] = () => empezarEnBlanco();
+acciones['borrar-ejemplo'] = async () => {
+  const r = await confirmar({ titulo: '¿Empezar de cero?', texto: 'Se quita el restaurante de ejemplo (es inventado) y empiezas el tuyo en blanco, con la guía de inicio. Antes se guarda una copia automática por si quieres volver a verlo.', si: 'Quitar el ejemplo y empezar de cero' });
+  if (!r) return;
+  copiaAntes('Antes de borrar el ejemplo');
+  empezarEnBlanco();
+};
+//COM-FIN
 const SEGURAS = new Set(['tema', 'tema-elegir', 'reglas-tab','panel-mes', 'ver-prev', 'ir', 'volver-preparar', 'mes-ant', 'mes-sig', 'cerrar-mensaje', 'volver', 'ver-prefs', 'ver-decididas', 'otros-dia', 'abrir-calendario']);
 
 alSalirAsistente(() => { borrarEstadoGuardado(); app.estado = null; app.deshacer = []; app.rehacer = []; app.panel = null; app.sel = null; });
@@ -6155,7 +6219,17 @@ window.addEventListener('beforeprint', () => { if (app.vista !== 'cuadrante' && 
 
 function arrancar() {
   const ui = leerUI();
-  const { estado, error } = leerEstadoGuardado();
+  let { estado, error } = leerEstadoGuardado();
+  //COM-INICIO
+  // Primera vez que se abre (cuenta nueva): la app empieza en blanco, sin portada ni datos de ejemplo. Después, «Volver a la portada» sigue existiendo.
+  try {
+    if (!estado && !error && !leerIlegible() && window.localStorage.getItem(PFX + 'inicio') == null) {
+      window.localStorage.setItem(PFX + 'inicio', '1');
+      estado = estadoEnBlanco();
+      ponerEstado(estado);
+    }
+  } catch { /* sin almacén: se ve la portada de siempre */ }
+  //COM-FIN
   app.estado = estado;
   const meses = estado ? Object.keys(estado.meses || {}).sort() : [];
   app.mes = (ui.mes && /^\d{4}-\d{2}$/.test(ui.mes) ? ui.mes : null) || meses[meses.length - 1] || mesSiguiente(mesDeHoy());
@@ -6421,7 +6495,7 @@ const saludCopias = { ok: true, motivo: '' };
 
 function explicar(e) {
   const n = e && e.name;
-  if (n === 'QuotaExceededError' || n === 'NS_ERROR_DOM_QUOTA_REACHED') return 'el espacio de este navegador para Partida está lleno';
+  if (n === 'QuotaExceededError' || n === 'NS_ERROR_DOM_QUOTA_REACHED') return 'el espacio de este navegador para Vardia está lleno';
   if (n === 'SecurityError') return 'este navegador no deja guardar datos aquí (página dentro de un marco aislado o navegación privada estricta)';
   return 'el navegador no deja guardar (' + (e && e.message ? e.message : 'motivo desconocido') + ')';
 }
@@ -6531,7 +6605,7 @@ function recortar(lista) {
 /** ¿Los datos ilegibles están de verdad apartados en su clave? */
 function ilegibleApartado() { try { return !!window.localStorage.getItem(K.ilegible); } catch { return false; } }
 
-/** R3K-07: espacio que ocupa Partida en el navegador (caracteres) frente al límite habitual (~5 M en Chrome y Firefox). */
+/** R3K-07: espacio que ocupa Vardia en el navegador (caracteres) frente al límite habitual (~5 M en Chrome y Firefox). */
 const LIMITE_ESPACIO = 5000000;
 function espacioUsado() {
   let n = 0;
@@ -6634,7 +6708,7 @@ function limpiarAsignaciones(a) {
 
 /**
  * Comprueba y completa un estado leído de fuera. Lanza Error con un texto para el usuario
- * si no es una copia de Partida o trae identificadores peligrosos. Migra la versión 1
+ * si no es una copia de Vardia o trae identificadores peligrosos. Migra la versión 1
  * (publicado → publicaciones, complementarias: 0).
  */
 /** R3K-06: ninguna clave del fichero puede llamarse como las propiedades internas de los objetos (__proto__, constructor…). */
@@ -6654,7 +6728,7 @@ function contextoNormal(ctx) {
 function normalizarEstado(e) {
   if (!esObj(e)) throw new Error('no contiene los datos de un restaurante');
   claveReservada(e);
-  if (![1, 2, 3].includes(e.version)) throw new Error(e.version ? `es de una versión que esta Partida no conoce (${texto(e.version, 20)})` : 'no lleva la marca de versión de Partida');
+  if (![1, 2, 3].includes(e.version)) throw new Error(e.version ? `es de una versión que Vardia no conoce (${texto(e.version, 20)})` : 'no lleva la marca de versión de Vardia');
   for (const k of ['puestos', 'servicios', 'turnos', 'personas']) if (e[k] != null && !Array.isArray(e[k])) throw new Error(`la lista «${k}» está estropeada`);
   const L = esObj(e.local) ? e.local : {};
   const out = {
@@ -6935,7 +7009,7 @@ function plural(n, uno, varios) { return `${num(n, 1)} ${n === 1 ? uno : varios 
 function clave(s) { return String(s ?? '').trim().replace(/\s+/g, ' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
 /** Aviso de «Sin convenio»: se enseña al elegirlo (asistente, Local), en Reglas y en la cabecera mientras esté activo. */
-const AVISO_SIN_CONVENIO = 'Partida NO comprueba descansos, horas, pausas ni libres del convenio ni del Estatuto de los Trabajadores: solo respeta lo que pongas tú en «Reglas». Cumplir la ley es responsabilidad tuya. Siguen aplicándose siempre las protecciones de menores, las ausencias, los puestos y los límites de cada persona.';
+const AVISO_SIN_CONVENIO = 'Vardia NO comprueba descansos, horas, pausas ni libres del convenio ni del Estatuto de los Trabajadores: solo respeta lo que pongas tú en «Reglas». Cumplir la ley es responsabilidad tuya. Siguen aplicándose siempre las protecciones de menores, las ausencias, los puestos y los límites de cada persona.';
 const htmlAvisoSinConvenio = (visible, id = 'aviso-sinconv') => H`<div class="aviso" id="${id}" role="note" ${visible ? '' : crudo('hidden')}><b>Sin convenio.</b> ${AVISO_SIN_CONVENIO}</div>`;
 
 /**
@@ -7389,7 +7463,7 @@ Object.defineProperty(__exp, "enviosDe", { enumerable: true, get: () => enviosDe
 });
 
 __def("util/feedback.js", function (__exp) {
-// Comentarios para quien da Partida. La aplicación no tiene red: solo construye un texto que la persona copia, descarga o
+// Comentarios para quien da Vardia. La aplicación no tiene red: solo construye un texto que la persona copia, descarga o
 // manda con su programa de correo (mailto:). Aquí solo hay funciones puras, sin DOM, para poder probarlas.
 const { diasDelMes } = __req("motor/tiempo.js");
 
@@ -7437,7 +7511,7 @@ function resumenSinNombres(estado, mes) {
  * Lo que no se rellena se dice («sin decir»): así el que lo lee sabe que no es un olvido suyo.
  */
 function textoFeedback({ mensaje = '', correo = '', local = '', items = [], adjunto = '', version = '', fecha = '' }) {
-  const L = [`Comentarios sobre Partida${version ? ' · versión ' + version : ''}${fecha ? ' · ' + fecha : ''}`, ''];
+  const L = [`Comentarios sobre Vardia${version ? ' · versión ' + version : ''}${fecha ? ' · ' + fecha : ''}`, ''];
   L.push('Qué me falta o qué falla:', mensaje.trim() || '(sin escribir)', '');
   L.push(`Mi correo (para contestarme): ${correo.trim() || '(sin decir)'}`);
   L.push(`Mi local: ${local.trim() || '(sin decir)'}`);
@@ -7828,7 +7902,7 @@ function htmlCabeceraMovil(hay) {
   }
   const atras = app.panel ? H`<button type="button" class="ib" data-accion="cerrar-panel" aria-label="Volver">${icono('atras')}</button>`
     : EN_MAS.includes(vista) ? H`<button type="button" class="atras-mas" data-accion="atras-mas" aria-label="Volver a Más">${icono('atras')}<span>Más</span></button>` : '';
-  return H`<div class="mtop ${atras ? '' : 'sin-atras'}">${atras}<h1>${TITULOS[vista] || 'Partida'}</h1>${btnHistoria()}</div>`;
+  return H`<div class="mtop ${atras ? '' : 'sin-atras'}">${atras}<h1>${TITULOS[vista] || 'Vardia'}</h1>${btnHistoria()}</div>`;
 }
 
 /** Cinco pestañas abajo y, encima, la hoja «Más» por grupos. */
@@ -7847,7 +7921,7 @@ function htmlInferiorMovil() {
     ${grupo('Mi local', [ir('equipo', 'Equipo', plural(estado.personas.length, 'persona')), ir('local', 'Local y turnos'), ir('necesidades', 'Necesidades'), ir('reglas', 'Reglas')])}
     ${grupo('Este mes', [ir('reparto', 'Reparto de horas'), fila('Imprevistos', 'data-accion="algo"')])}
     ${grupo('Datos', [ir('copias', 'Copias y datos')])}
-    ${grupo('Ayuda', [/*COM*/fila('Elige tu cuenta', 'data-accion="planes-abrir"'), fila('Solicitar auditoría gratuita', 'data-accion="feedback-auditoria"'), /*FINCOM*/fila('Enviar comentarios', 'data-accion="feedback-abrir"'), estado.ejemplo ? fila('Volver a la portada', 'data-accion="portada"') : '', estado.ejemplo ? fila('Borrar el ejemplo y empezar el mío', 'data-accion="borrar-ejemplo"') : ''])}
+    ${grupo('Ayuda', [/*COM*/fila('Guía de inicio', 'data-accion="guia-abrir"'), fila('Elige tu cuenta', 'data-accion="planes-abrir"'), fila('Solicitar auditoría gratuita', 'data-accion="feedback-auditoria"'), /*FINCOM*/fila('Enviar comentarios', 'data-accion="feedback-abrir"'), estado.ejemplo ? fila('Volver a la portada', 'data-accion="portada"') : '', estado.ejemplo ? fila('Borrar el ejemplo y empezar el mío', 'data-accion="borrar-ejemplo"') : ''])}
   </div>`;
   return H`${menu}<nav class="inferior" aria-label="Navegación principal">${nav}</nav>`;
 }
@@ -8918,7 +8992,7 @@ function htmlResumen(A) {
   if (!hay) {
     return H`<div class="botones"><button type="button" class="accion" data-accion="generar" ${app.generando ? crudo('disabled') : ''}>Generar ${nombreMes(mes, false)}</button></div>${generando}
       <h2>Antes de generar</h2>
-      <p>Partida reparte los turnos de ${nombreMes(mes)} con tu equipo (${plural(estado.personas.length, 'persona')}), las necesidades de cada servicio y las reglas de ${convenioCorto(estado)}. Nunca rompe una regla obligatoria: si no llega, deja la falta marcada y te dice por qué.</p>
+      <p>Vardia reparte los turnos de ${nombreMes(mes)} con tu equipo (${plural(estado.personas.length, 'persona')}), las necesidades de cada servicio y las reglas de ${convenioCorto(estado)}. Nunca rompe una regla obligatoria: si no llega, deja la falta marcada y te dice por qué.</p>
       <p class="gris">Si ya sabes algún turno, ponlo a mano en la rejilla y fíjalo: se respetará. Los días del mes anterior (a la izquierda) sirven para comprobar el descanso y los libres de la primera semana.</p>`;
   }
   // Un solo recuento de faltas (PC-06, UR-10): plazas sin cubrir (personas) y servicios sin responsable, por separado.
@@ -9302,7 +9376,7 @@ function lineaVersion(mm, mes, A) {
   const ult = pubs[pubs.length - 1];
   const [yy, mo, dd] = hoy().split('-');
   const hoyTxt = `${+dd}/${+mo}/${yy}`;
-  const sc = app.estado.local && app.estado.local.convenio === 'ninguno' ? ' · Sin convenio: no se ha comprobado el Estatuto de los Trabajadores, solo las reglas puestas en Partida' : '';
+  const sc = app.estado.local && app.estado.local.convenio === 'ninguno' ? ' · Sin convenio: no se ha comprobado el Estatuto de los Trabajadores, solo las reglas puestas en Vardia' : '';
   if (!ult) return `${cap(nombreMes(mes))} · borrador sin publicar · impreso el ${hoyTxt}${sc}`;
   return `${cap(nombreMes(mes))} · versión ${pubs.length}, publicada el ${momentoES(ult.en)}${A.difs && A.difs.length ? ' (con cambios posteriores sin publicar)' : ''} · impreso el ${hoyTxt}${sc}`;
 }
@@ -10546,7 +10620,7 @@ function avisosPorPersona(difs, copiaAntes, copiaDespues, estado, mes) {
 }
 function htmlAvisosPersonas(lista) {
   if (!lista.length) return '';
-  return H`<details class="aviso-personas"><summary>Texto para avisar a cada persona (${lista.length})</summary>${lista.map((x) => H`<div class="ap"><b>${x.nombre}</b> <button type="button" class="mini" data-accion="copiar-aviso" data-texto="${x.texto}">Copiar</button><pre class="peq">${x.texto}</pre></div>`)}<p class="peq gris">Partida no envía mensajes: copia el texto y mándalo por donde habláis. Cambiar un libre ya publicado exige avisar por escrito.</p></details>`;
+  return H`<details class="aviso-personas"><summary>Texto para avisar a cada persona (${lista.length})</summary>${lista.map((x) => H`<div class="ap"><b>${x.nombre}</b> <button type="button" class="mini" data-accion="copiar-aviso" data-texto="${x.texto}">Copiar</button><pre class="peq">${x.texto}</pre></div>`)}<p class="peq gris">Vardia no envía mensajes: copia el texto y mándalo por donde habláis. Cambiar un libre ya publicado exige avisar por escrito.</p></details>`;
 }
 
 function htmlPublicar(A, detalle = false) {
@@ -10796,7 +10870,7 @@ function htmlAlgo() {
   if (paso === 'elegir') {
     const op = (p, cod, que, peq) => H`<button type="button" class="op" data-accion="algo-paso" data-paso="${p}"><span class="cod">${cod}</span><span><span class="que">${que}</span><small>${peq}</small></span></button>`;
     return H`${volver}<h3>Imprevistos</h3>
-      <p>¿Qué ha pasado? Partida repara ${nombreMes(mes)} cambiando lo mínimo y sin tocar los días anteriores a la fecha. Antes de aceptar verás la lista de cambios.</p>
+      <p>¿Qué ha pasado? Vardia repara ${nombreMes(mes)} cambiando lo mínimo y sin tocar los días anteriores a la fecha. Antes de aceptar verás la lista de cambios.</p>
       ${op('ausencia', 'A', 'Alguien no puede venir o pide un día', 'Motivos: baja médica, día pedido, permiso o falta, vacaciones u «Otros».')}
       ${op('evento', 'B', 'Hay un evento o cambia lo que hace falta', 'Reserva grande, más o menos gente un día, o el local cierra.')}
       ${op('fin', 'C', 'Alguien deja el restaurante', 'Fin de contrato desde una fecha.')}
@@ -10807,7 +10881,7 @@ function htmlAlgo() {
       ${op('vuelta', 'H', 'Alguien vuelve antes o se alarga su ausencia', 'Cambia el último día de una baja, unas vacaciones o un permiso que ya está apuntado.')}
       ${op('refuerzo', 'I', 'Llega una persona de refuerzo unos días', 'Alta con fecha de fin. Solo se la pone a trabajar si hace falta cubrir algo.')}
       ${op('cierre', 'J', 'Un servicio (o el local) no abre uno o varios días', 'Por ejemplo, solo la cena por una avería, un evento privado o lluvia en la terraza.')}
-      ${op('falta', 'K', 'Falta alguien de un puesto y no sé quién', 'Dices el día, el servicio y el puesto; Partida propone quién puede ir.')}
+      ${op('falta', 'K', 'Falta alguien de un puesto y no sé quién', 'Dices el día, el servicio y el puesto; Vardia propone quién puede ir.')}
       ${op('anula', 'L', 'Se anula una reserva grande o un evento', 'Ese día vuelve a las necesidades normales.')}
       <p class="peq gris">Para una sola plaza sin cubrir, toca la falta (amarilla) en la rejilla: verás quién puede sin romper nada.</p>`;
   }
@@ -10899,7 +10973,7 @@ function htmlAlgo() {
   if (paso === 'refuerzo') {
     return H`${volver}<h3>Llega una persona de refuerzo unos días</h3>
       <form id="form-algo" data-tipo="refuerzo" novalidate>
-      <p class="peq gris">Se da de alta con fecha de fin, como persona «extra». Partida solo la pone a trabajar si hace falta cubrir algo en esas fechas; al acabar deja de salir sola.</p>
+      <p class="peq gris">Se da de alta con fecha de fin, como persona «extra». Vardia solo la pone a trabajar si hace falta cubrir algo en esas fechas; al acabar deja de salir sola.</p>
       ${campo('nombre', 'Nombre', texto('nombre', datos.nombre, 'maxlength="60" autocomplete="off"'))}
       ${campo('puestoId', 'Puesto', lista('puestoId', [['', 'Elige…'], ...estado.puestos.map((q) => [q.id, q.nombre])], datos.puestoId))}
       <div class="fila2">${campo('desde', 'Primer día', texto('desde', datos.desde ?? fechaES(fechaInicial(mes)), 'placeholder="dd/mm/aaaa" inputmode="numeric"'))}
@@ -10924,7 +10998,7 @@ function htmlAlgo() {
     const ya = (nec[sid] && nec[sid][qid]) || 0;
     return H`${volver}<h3>Falta alguien de un puesto</h3>
       <form id="form-algo" data-tipo="falta" novalidate>
-      <p class="peq gris">Partida sube en uno lo que hace falta de ese puesto ese día y busca quién puede ir cambiando lo menos posible. Verás a quién propone antes de aceptar.</p>
+      <p class="peq gris">Vardia sube en uno lo que hace falta de ese puesto ese día y busca quién puede ir cambiando lo menos posible. Verás a quién propone antes de aceptar.</p>
       <div class="fila2">${campo('fecha', 'Día', texto('fecha', datos.fecha ?? fechaES(f), 'placeholder="dd/mm/aaaa" inputmode="numeric" data-recargar="1"'))}
       ${campo('servicioId', 'Servicio', lista('servicioId', estado.servicios.map((s) => [s.id, s.nombre]), sid, 'data-recargar="1"'))}</div>
       ${campo('puestoId', 'Puesto', lista('puestoId', estado.puestos.map((q) => [q.id, q.nombre]), qid, 'data-recargar="1"'), `Ese día hacen falta ahora ${ya} (se pasaría a ${ya + 1}).`)}
@@ -11254,7 +11328,7 @@ function leerContrato(d, estado, mes, anio) {
     desde: f,
     modificar: (e) => { const x = e.personas.find((y) => y.id === p.id); if (x) { x.contrato = v.contrato; x.horasSemana = v.horasSemana; x.complementarias = v.complementarias || 0; } },
     decision: `Imprevisto: ${p.nombre} pasa a ${NOMBRE_CONTRATO[v.contrato].toLowerCase()}, ${num(v.horasSemana)} h por semana, desde el ${fechaES(f)}.`,
-    notaExtra: 'El contrato nuevo se guarda para toda la persona (Partida no guarda un historial de contratos): los días anteriores a la fecha no cambian de turno, pero los avisos del mes los medirán con las horas nuevas.',
+    notaExtra: 'El contrato nuevo se guarda para toda la persona (Vardia no guarda un historial de contratos): los días anteriores a la fecha no cambian de turno, pero los avisos del mes los medirán con las horas nuevas.',
   };
 }
 
@@ -13223,7 +13297,7 @@ const NOMBRES_DIA = ['', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', '
 const LOS_DIA = (d) => (d >= 6 ? NOMBRES_DIA[d] + 's' : NOMBRES_DIA[d]); // «los sábados», «los lunes»
 
 function textoSolicitud(e, s, n = null) {
-  return [`${n ? `Solicitud ${n}` : 'Solicitud de regla'} para Partida · ${s.estado === 'pendiente' ? 'pendiente de implementar' : s.estado}`,
+  return [`${n ? `Solicitud ${n}` : 'Solicitud de regla'} para Vardia · ${s.estado === 'pendiente' ? 'pendiente de implementar' : s.estado}`,
     `Restaurante: ${(e.local && e.local.nombre) || '(sin nombre)'}`,
     `Fecha: ${fechaES(String(s.creada || '').slice(0, 10)) || ''}`,
     `1. Qué regla quiero: ${s.que}`,
@@ -13235,7 +13309,7 @@ const soloReglas = (e) => (e.solicitudesRegla || []).filter((x) => !x.tipo);
 const textoTodas = (e) => soloReglas(e).map((s, i) => textoSolicitud(e, s, i + 1)).join('\n\n---\n\n') + '\n';
 const nombreTxt = (e, sufijo) => `solicitud-de-regla-${hoy()}${sufijo || ''}.txt`;
 
-// Tipos de regla que Partida aplica YA (cada uno con su formulario guiado). tipo: 'persona' (una persona),
+// Tipos de regla que Vardia aplica YA (cada uno con su formulario guiado). tipo: 'persona' (una persona),
 // 'equipo' (valor general de Reglas). dura = obligatoria; blanda = preferencia (se cumple si se puede).
 const TIPOS_REGLA = [
   { id: 'dia', ambito: 'persona', dura: true, ejemplo: (n) => `${n[0]} no trabaja los viernes` },
@@ -13340,7 +13414,7 @@ function htmlReglasAMedida(estado) {
   const boton = (t) => H`<button type="button" class="ej-b ${tipoRegla === t.id ? 'sel' : ''}" data-accion="regla-tipo" data-tipo="${t.id}" aria-pressed="${tipoRegla === t.id ? 'true' : 'false'}"><b>${t.ejemplo(nom)}</b><small>${t.dura ? 'obligatoria' : 'preferencia'}</small></button>`;
   return H`<h2 id="anadir-regla">Añadir una regla</h2>
     ${okRegla ? H`<p class="nota-ok" role="status"><b>Hecho.</b> ${okRegla} Para que el cuadrante la tenga en cuenta, pulsa «Rehacer el mes» en el <button type="button" class="enlace" data-accion="ir" data-vista="cuadrante">Cuadrante</button>.</p>` : ''}
-    <p class="intro">Elige un ejemplo de lo que Partida sabe hacer: se aplica ya, sin pedirle nada a nadie. Al elegirlo se abre un formulario para ponerle los nombres, los días o el número que quieras. Después, «Rehacer el mes» en el cuadrante para que la tenga en cuenta.</p>
+    <p class="intro">Elige un ejemplo de lo que Vardia sabe hacer: se aplica ya, sin pedirle nada a nadie. Al elegirlo se abre un formulario para ponerle los nombres, los días o el número que quieras. Después, «Rehacer el mes» en el cuadrante para que la tenga en cuenta.</p>
     ${estado.personas.length ? H`<p class="rot">Para una persona</p><div class="ej-lista">${tiposVisibles.filter((t) => t.ambito === 'persona').map(boton)}</div>` : H`<p class="gris">Para reglas de una persona, primero da de alta al equipo.</p>`}
     <p class="rot">Para todo el equipo</p><div class="ej-lista">${tiposVisibles.filter((t) => t.ambito === 'equipo').map(boton)}</div>
     ${formularioRegla(estado)}
@@ -13361,10 +13435,10 @@ function htmlReglasAMedida(estado) {
         <li>«Ana solo trabaja si hay otra persona de su puesto en el servicio»</li>
         <li>Mínimos por idioma, carnet o experiencia dentro de un servicio</li>
         <li>Horarios distintos para una persona según la temporada</li>
-        <li>Pagos, extras o compensaciones de horas (Partida no hace nómina)</li></ul></div>
+        <li>Pagos, extras o compensaciones de horas (Vardia no hace nómina)</li></ul></div>
     </div>
     <h2 id="pedir-regla">No encuentro mi regla</h2>
-    <p class="intro">Si lo que quieres no está en la lista de arriba, cuéntalo aquí con tus palabras. <b>Qué pasa al guardarla:</b> se queda apuntada en este navegador, como «pendiente de implementar»; no se envía a ningún sitio por sí sola. Tú la <b>copias o la descargas como texto</b> y se la mandas a quien te da Partida. Nosotros la programamos y <b>sale en la siguiente versión</b>. Hasta entonces el cuadrante no la tiene en cuenta: vigílala tú a mano. No pongas datos personales de nadie.</p>
+    <p class="intro">Si lo que quieres no está en la lista de arriba, cuéntalo aquí con tus palabras. <b>Qué pasa al guardarla:</b> se queda apuntada en este navegador, como «pendiente de implementar»; no se envía a ningún sitio por sí sola. Tú la <b>copias o la descargas como texto</b> y se la mandas a quien te da Vardia. Nosotros la programamos y <b>sale en la siguiente versión</b>. Hasta entonces el cuadrante no la tiene en cuenta: vigílala tú a mano. No pongas datos personales de nadie.</p>
     <form id="form-regla-pedir" novalidate style="max-width:720px">
       <div class="campo"><label for="sr-que">¿Qué regla quieres?</label><textarea id="sr-que" name="que" rows="2" maxlength="600" class="${errorSol ? 'con-error' : ''}" ${errorSol ? crudo('aria-invalid="true"') : ''} placeholder="Por ejemplo: nadie hace dos partidos seguidos en fin de semana">${borradorSol.que}</textarea>${errorSol ? H`<p class="error">${errorSol}</p>` : ''}</div>
       <div class="campo"><label for="sr-quien">¿A quién afecta?</label><input type="text" id="sr-quien" name="quien" maxlength="300" value="${borradorSol.quien}" placeholder="A todo el equipo / a los de cocina / a una persona concreta"></div>
@@ -13540,7 +13614,7 @@ function htmlReglas() {
       <p>Antes de fiarte, consúltalo con tu gestoría.</p>
     </div>`;
   const tablaFijas = H`<h2>Siempre activas</h2>
-    <p class="intro">Lo que Partida vigila siempre por ley o convenio: no se puede apagar.</p>
+    <p class="intro">Lo que Vardia vigila siempre por ley o convenio: no se puede apagar.</p>
     <table class="lista"><thead><tr><th>Regla</th><th>Qué hace</th><th>Tipo</th><th>Fuente</th></tr></thead><tbody>
       ${fijas.map((c) => H`<tr><td><b>${c.nombre}</b></td><td class="peq">${c.id === 'diaPedido' ? 'Un día pedido concedido es obligatorio: no se pone turno ese día. Si no está concedido, es una preferencia fuerte: se respeta salvo que deje una falta.' : c.descripcion}</td><td class="peq">${c.comprueba === 'no' ? 'no se comprueba' : c.id === 'diaPedido' ? 'obligatoria si está concedido; si no, preferencia' : c.tipo === 'dura' ? 'obligatoria' : c.tipo === 'blanda' ? 'preferencia' : 'falta'}</td><td class="peq gris">${fuenteLimpia(c.fuente)}</td></tr>`)}
     </tbody></table>
@@ -13903,7 +13977,7 @@ function htmlReparto() {
       <li><b>Se queda corta</b> (en negativo): ponle un turno en un día libre, o dale un turno que ahora hace alguien que se pasa.</li>
       <li><b>Acumula fines de semana, cierres o partidos</b>: reparte esos turnos con quien tiene menos. El editor de cada turno dice qué arregla y qué rompe.</li>
       <li><b>El objetivo no es el que esperabas</b>: las horas del contrato se cambian en <button type="button" class="enlace" data-accion="ir" data-vista="equipo">Equipo</button>.</li></ul>
-    <p class="gris">Si prefieres que Partida lo vuelva a repartir todo, pulsa «Rehacer el mes» en el <button type="button" class="enlace" data-accion="ir" data-vista="cuadrante">Cuadrante</button>: respeta lo que hayas fijado.</p>`;
+    <p class="gris">Si prefieres que Vardia lo vuelva a repartir todo, pulsa «Rehacer el mes» en el <button type="button" class="enlace" data-accion="ir" data-vista="cuadrante">Cuadrante</button>: respeta lo que hayas fijado.</p>`;
   return { principal, lado };
 }
 
@@ -14071,7 +14145,7 @@ function htmlCompartir({ estado, mes, hay, ps, texto }) {
       <button type="button" class="enlace" data-accion="copiar-todos" ${no}>Ver el texto de todos (${plural(ps.length, 'persona')})</button></section>
     <section class="tarjeta publicar" aria-label="Publicar">
       <div><b>${!hay ? 'Sin cuadrante' : !pub ? 'Borrador: todavía sin publicar' : n ? `${plural(n, 'cambio')} sin publicar desde el ${momentoES(pub.en)}` : `Publicado el ${momentoES(pub.en)}`}</b>
-        <p class="peq gris">${!hay ? GENERA + '.' : !pub ? 'Publicar es dar por buena esta versión: la que mandas a tu equipo. Desde entonces Partida te dice qué cambia respecto a ella y si hay que avisar con antelación, según el convenio.' : n ? 'Lo publicado sigue siendo la versión anterior. Publica de nuevo para dar por buena la actual y comunicar los cambios.' : 'No hay nada pendiente: lo que ves es lo que ya diste por bueno.'}</p></div>
+        <p class="peq gris">${!hay ? GENERA + '.' : !pub ? 'Publicar es dar por buena esta versión: la que mandas a tu equipo. Desde entonces Vardia te dice qué cambia respecto a ella y si hay que avisar con antelación, según el convenio.' : n ? 'Lo publicado sigue siendo la versión anterior. Publica de nuevo para dar por buena la actual y comunicar los cambios.' : 'No hay nada pendiente: lo que ves es lo que ya diste por bueno.'}</p></div>
       ${hay && !(pub && !n) ? H`<button type="button" class="accion sec" data-accion="compartir-publicar">${pub ? 'Publicar los cambios' : `Publicar ${nombreMes(mes, false)}`}</button>` : ''}</section>
     <section class="tarjeta opciones" aria-label="Imprimir y calendario">
       ${fila('imprimir', 'Imprimir o PDF', 'Una hoja A4. Para tener un PDF, en el diálogo de impresión abre la lista de impresoras (en el móvil: «Seleccionar impresora», arriba) y elige «Guardar como PDF»', 'data-accion="imprimir"')}
@@ -14206,7 +14280,7 @@ function estadoPublicado(estado, pub) {
   return { ...estado, turnos, puestos, personas };
 }
 /** RC-07: si el mes está publicado y no ha cambiado, el Excel no dice «borrador». */
-const NOTA_SIN_CONVENIO = 'sin convenio: no se ha comprobado el Estatuto de los Trabajadores, solo las reglas puestas en Partida';
+const NOTA_SIN_CONVENIO = 'sin convenio: no se ha comprobado el Estatuto de los Trabajadores, solo las reglas puestas en Vardia';
 const sinConv = (estado) => (estado.local && estado.local.convenio === 'ninguno' ? ' · ' + NOTA_SIN_CONVENIO : '');
 function tituloBorrador(estado, mes, conNota = true) {
   const v = publicacionVigente(estado, mes);
@@ -14896,7 +14970,7 @@ const COLUMNAS_CSV_LARGO = [
   ['persona', 'Nombre de la persona tal como está en Equipo.', 'Marta Ferrer'],
   ['puesto', 'Puesto con el que trabaja ese día (el de la celda).', 'Sala'],
   ['local', 'Restaurante donde trabaja ese día.', 'Es Mar'],
-  ['turno', 'Código del turno en Partida.', 'P'],
+  ['turno', 'Código del turno en Vardia.', 'P'],
   ['tramo', 'Número del tramo dentro del turno: un turno partido tiene 1 y 2.', '1'],
   ['inicio', 'Hora de inicio, HH:MM (24 h).', '12:00'],
   ['fin', 'Hora de fin, HH:MM (24 h).', '16:00'],
@@ -14981,7 +15055,7 @@ const sello = (d) => `${d.getUTCFullYear()}${dos(d.getUTCMonth() + 1)}${dos(d.ge
 function icsCalendario(estado, mes, { personaId = null, ahora = new Date(), nombre = null } = {}) {
   const tramos = tramosDelMes(estado, mes, { personaId });
   const titulo = nombre || (personaId ? `Turnos de ${(estado.personas.find((p) => p.id === personaId) || {}).nombre || ''}` : `Turnos del equipo ${(estado.local && estado.local.nombre) || ''}`.trim());
-  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Partida//Cuadrante de turnos//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${escICS(`${titulo} · ${mes}`)}`];
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vardia//Cuadrante de turnos//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${escICS(`${titulo} · ${mes}`)}`];
   const stamp = sello(ahora);
   for (const x of tramos) {
     const tr = x.tramos > 1 ? ` (${x.tramo}/${x.tramos})` : '';
@@ -15066,7 +15140,7 @@ function htmlComentarios() {
   const items = solicitudesApuntadas();
   const rotulo = (s) => ({ mejora: 'Mejora', herramienta: 'Programa que pide' }[s.tipo] || 'Regla');
   return H`<h3 id="fb-titulo">Enviar comentarios</h3>
-    <p class="peq">Cuéntanos qué te falta o qué falla. Es lo que más nos ayuda a mejorar Partida.</p>
+    <p class="peq">Cuéntanos qué te falta o qué falla. Es lo que más nos ayuda a mejorar Vardia.</p>
     <div class="campo"><label for="fb-mensaje">¿Qué te falta o qué falla?</label><textarea id="fb-mensaje" rows="4" maxlength="2000" placeholder="Por ejemplo: no encuentro cómo cambiar el horario de un turno">${est.mensaje}</textarea></div>
     <div class="fila2"><div class="campo"><label for="fb-correo">Tu correo (opcional, para contestarte)</label><input type="text" id="fb-correo" maxlength="120" value="${est.correo}" autocomplete="off"></div>
     <div class="campo"><label for="fb-local">Nombre de tu local (opcional)</label><input type="text" id="fb-local" maxlength="80" value="${est.local}" autocomplete="off"></div></div>
@@ -15081,7 +15155,7 @@ function htmlAuditoria() {
   const campo = (id, rotulo, extra = '') => H`<div class="campo"><label for="au-${id}">${rotulo}</label><input type="text" id="au-${id}" data-au="${id}" value="${a[id]}" autocomplete="off" ${crudo(extra)}></div>`;
   const opcion = (id, valor, texto) => H`<option value="${valor}" ${a[id] === valor ? crudo('selected') : ''}>${texto}</option>`;
   return H`<h3 id="fb-titulo">Solicitar una auditoría gratuita</h3>
-    <p class="aud-texto">Revisamos cómo haces hoy el cuadrante y, si te interesa, te dejamos Partida configurada a tu medida. La auditoría no cuesta nada ni te compromete a nada.</p>
+    <p class="aud-texto">Revisamos cómo haces hoy el cuadrante y, si te interesa, te dejamos Vardia configurada a tu medida. La auditoría no cuesta nada ni te compromete a nada.</p>
     <div class="fila2">${campo('local', 'Nombre del restaurante', 'maxlength="80"')}${campo('nombre', 'Tu nombre', 'maxlength="80"')}</div>
     <div class="fila2">${campo('correo', 'Tu correo (para contestarte)', 'maxlength="120" inputmode="email"')}${campo('telefono', 'Teléfono (opcional)', 'maxlength="30" inputmode="tel"')}</div>
     <div class="fila2">${campo('ciudad', 'Ciudad', 'maxlength="60"')}${campo('empleados', 'Cuántas personas trabajan', 'maxlength="4" inputmode="numeric"')}</div>
@@ -15165,7 +15239,7 @@ async function enviarTexto(asunto, texto, correo, nombre) {
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const reloj = setTimeout(() => ctl && ctl.abort(), 15000);
   try {
-    const cuerpo = { access_key: clave, subject: asunto, from_name: 'Partida', message: texto, botcheck: '' };
+    const cuerpo = { access_key: clave, subject: asunto, from_name: 'Vardia', message: texto, botcheck: '' };
     if (nombre) cuerpo.name = nombre;
     if (correo && correoValido(correo)) cuerpo.email = correo.trim();
     const r = await fetch(FEEDBACK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(cuerpo), signal: ctl ? ctl.signal : undefined });
@@ -15189,7 +15263,7 @@ const acciones = {
     document.body.appendChild(ta);
     const ok = await copiar(textoActual(), ta);
     ta.remove();
-    aviso(ok ? 'Copiado. Pégalo en un mensaje y mándalo a quien te dio Partida.' : 'Este navegador no deja copiar desde aquí.');
+    aviso(ok ? 'Copiado. Pégalo en un mensaje y mándalo a quien te dio Vardia.' : 'Este navegador no deja copiar desde aquí.');
   },
   'feedback-enviar': async () => {
     if (est.enviando || est.enviado) return;
@@ -15198,7 +15272,7 @@ const acciones = {
     render();
     const aud = false /*COM*/|| est.modo === 'auditoria'/*FINCOM*/;
     try {
-      await enviarTexto(/*COM*/aud ? 'Solicitud de auditoría gratuita de Partida' : /*FINCOM*/'Comentarios sobre Partida', textoActual(), /*COM*/aud ? est.aud.correo : /*FINCOM*/est.correo, /*COM*/aud ? est.aud.nombre : /*FINCOM*/'');
+      await enviarTexto(/*COM*/aud ? 'Solicitud de auditoría gratuita de Vardia' : /*FINCOM*/'Comentarios sobre Vardia', textoActual(), /*COM*/aud ? est.aud.correo : /*FINCOM*/est.correo, /*COM*/aud ? est.aud.nombre : /*FINCOM*/'');
       est.enviado = true; est.enviando = false;
       /*COM*/if (aud) est.aud = { ...AUD0 }; else /*FINCOM*/{ est.mensaje = ''; est.desmarcadas = new Set(); }
       est.aviso = /*COM*/aud ? 'Enviado. Gracias: te contestaremos por correo lo antes posible.' : /*FINCOM*/'Enviado. Gracias por contárnoslo.';
@@ -15247,7 +15321,7 @@ document.addEventListener('keydown', (ev) => {
 }, true);
 
 function htmlBotonFeedback() {
-  return H`${/*COM*/H`<button type="button" class="btn-feedback" data-accion="planes-abrir" title="Compara las cuentas y elige la tuya">Elige tu cuenta</button><button type="button" class="btn-feedback" data-accion="feedback-auditoria" title="Pide una auditoría gratuita de tus turnos">Auditoría gratuita</button>` || /*FINCOM*/''}<button type="button" class="btn-feedback" data-accion="feedback-abrir" title="Dinos qué te falta o qué falla">Enviar comentarios</button>`;
+  return H`${/*COM*/H`<button type="button" class="btn-feedback" data-accion="guia-abrir" title="Abre la lista de primeros pasos y el recorrido">Guía de inicio</button><button type="button" class="btn-feedback" data-accion="planes-abrir" title="Compara las cuentas y elige la tuya">Elige tu cuenta</button><button type="button" class="btn-feedback" data-accion="feedback-auditoria" title="Pide una auditoría gratuita de tus turnos">Auditoría gratuita</button>` || /*FINCOM*/''}<button type="button" class="btn-feedback" data-accion="feedback-abrir" title="Dinos qué te falta o qué falla">Enviar comentarios</button>`;
 }
 
 //COM-INICIO
@@ -15364,31 +15438,31 @@ function htmlCopias() {
     ${copias.length ? H`<table class="lista"><thead><tr><th>Cuándo</th><th>Por qué</th><th>Restaurante</th><th class="num">Personas</th><th></th></tr></thead><tbody>
       ${copias.map((c, i) => H`<tr><td>${momentoES(c.en)}</td><td>${c.motivo}</td><td>${c.nombre}</td><td class="num">${c.personas}</td><td><button type="button" class="mini" data-accion="restaurar" data-i="${copias.length - 1 - i}">Restaurar</button></td></tr>`)}
     </tbody></table>` : H`<p class="gris">Aún ninguna.</p>`}
-    ${leerIlegible() ? H`<h2>Datos que no se pudieron leer</h2><p>Al abrir Partida había datos guardados que no se pudieron leer. Están apartados, no borrados.</p><div class="botones"><button type="button" class="accion sec" data-accion="bajar-ilegible">Descargarlos</button><button type="button" class="enlace" data-accion="ver-ilegible">Ver el texto</button><button type="button" class="enlace rom" data-accion="borrar-ilegible">Borrarlos…</button></div>` : ''}
+    ${leerIlegible() ? H`<h2>Datos que no se pudieron leer</h2><p>Al abrir Vardia había datos guardados que no se pudieron leer. Están apartados, no borrados.</p><div class="botones"><button type="button" class="accion sec" data-accion="bajar-ilegible">Descargarlos</button><button type="button" class="enlace" data-accion="ver-ilegible">Ver el texto</button><button type="button" class="enlace rom" data-accion="borrar-ilegible">Borrarlos…</button></div>` : ''}
     <h2>Borrar todos los datos</h2>
     <p>Quita de este navegador el restaurante, el equipo, los cuadrantes y lo publicado. Antes se guarda una copia automática, salvo que marques borrar también las copias; en ese caso no se puede deshacer: exporta antes si lo vas a necesitar.</p>
     <div class="botones"><button type="button" class="accion peligro" data-accion="borrar-todo">Borrar todos los datos…</button></div>
   </div>`;
-  const lado = H`<h2>Privacidad</h2><p class="gris">Partida no envía nada a ningún sitio: no carga nada de internet y los datos no salen del navegador salvo en las copias y salidas que tú descargues o copies.</p>
+  const lado = H`<h2>Privacidad</h2><p class="gris">Vardia no envía nada a ningún sitio: no carga nada de internet y los datos no salen del navegador salvo en las copias y salidas que tú descargues o copies.</p>
     <p class="peq gris">Versión ${window.PARTIDA_VERSION || 'de desarrollo'}.</p>`;
   return { principal, lado };
 }
 
-function nombreFichero() { return `partida-copia-${clave(((e) => (Array.isArray(e.locales) && e.locales.length > 1 ? e.locales.map((l) => l.nombre).join(' y ') : (e.local && e.local.nombre) || ''))(app.estado) || 'restaurante').replace(/[^a-z0-9]+/g, '-')}-${hoy()}.json`; }
+function nombreFichero() { return `vardia-copia-${clave(((e) => (Array.isArray(e.locales) && e.locales.length > 1 ? e.locales.map((l) => l.nombre).join(' y ') : (e.local && e.local.nombre) || ''))(app.estado) || 'restaurante').replace(/[^a-z0-9]+/g, '-')}-${hoy()}.json`; }
 
 async function importarTexto(texto, origen) {
   errorImportar = '';
   if (!String(texto || '').trim()) { errorImportar = `${origen} está vacío.`; pintar(); return false; }
   let datos;
-  try { datos = JSON.parse(texto); } catch { errorImportar = `${origen} no es una copia de Partida: no tiene el formato esperado (JSON).`; pintar(); return false; }
+  try { datos = JSON.parse(texto); } catch { errorImportar = `${origen} no es una copia de Vardia: no tiene el formato esperado (JSON).`; pintar(); return false; }
   // RA-07: una copia de verdad trae el local y las cuatro listas; si no, no se ofrece importarla
   const faltaLista = datos && typeof datos === 'object' && !Array.isArray(datos) ? ['puestos', 'servicios', 'turnos', 'personas'].filter((k) => !Array.isArray(datos[k])) : ['todo'];
-  if (datos && typeof datos === 'object' && (!datos.local || typeof datos.local !== 'object' || faltaLista.length)) { errorImportar = `${origen} no es una copia de Partida: le falta ${!datos.local || typeof datos.local !== 'object' ? 'el restaurante' : `la lista de ${faltaLista.join(', ')}`}.`; pintar(); return false; }
+  if (datos && typeof datos === 'object' && (!datos.local || typeof datos.local !== 'object' || faltaLista.length)) { errorImportar = `${origen} no es una copia de Vardia: le falta ${!datos.local || typeof datos.local !== 'object' ? 'el restaurante' : `la lista de ${faltaLista.join(', ')}`}.`; pintar(); return false; }
   // R3K-12: ids repetidos en cualquier lista: lo que se vería no sería lo que se calcula
   const rep = idsRepetidos(datos);
   if (rep.length) { errorImportar = `${origen} no se puede importar: tiene identificadores repetidos (${rep.slice(0, 4).map((x) => `«${String(x.id).slice(0, 30)}» ${x.veces} veces en ${x.lista}`).join('; ')}${rep.length > 4 ? '…' : ''}).`; pintar(); return false; }
   let estado;
-  try { estado = normalizarEstado(datos); } catch (e) { errorImportar = `${origen} no es una copia de Partida: ${e.message}.`; pintar(); return false; }
+  try { estado = normalizarEstado(datos); } catch (e) { errorImportar = `${origen} no es una copia de Vardia: ${e.message}.`; pintar(); return false; }
   const ok = await confirmar({ titulo: 'Importar esta copia', texto: `Trae «${((e) => (Array.isArray(e.locales) && e.locales.length > 1 ? e.locales.map((l) => l.nombre).join(' y ') : (e.local && e.local.nombre) || ''))(estado) || 'sin nombre'}» con ${plural(estado.personas.length, 'persona')} y ${plural(Object.keys(estado.meses).length, 'mes', 'meses')} de cuadrante. Sustituye todo lo actual (antes se guarda una copia automática).`, si: 'Importar' });
   if (!ok) return false;
   if (!(await seguirSinCopia('Antes de importar'))) return false;
@@ -15413,7 +15487,7 @@ async function enviarImportar(form) {
   const f = form.querySelector('#imp-fichero').files[0];
   const t = form.querySelector('#imp-texto').value;
   if (f) {
-    if (f.size > 20 * 1024 * 1024) { errorImportar = 'El fichero es demasiado grande para ser una copia de Partida.'; pintar(); return; }
+    if (f.size > 20 * 1024 * 1024) { errorImportar = 'El fichero es demasiado grande para ser una copia de Vardia.'; pintar(); return; }
     let texto;
     try { texto = await f.text(); } catch { errorImportar = 'No se pudo leer el fichero.'; pintar(); return; }
     await importarTexto(texto, `El fichero «${f.name}»`);
@@ -15536,7 +15610,7 @@ function htmlBienvenida() {
   const copias = listarCopias();
   const ilegible = leerIlegible();
   return H`<div class="bienvenida">
-    ${ilegible ? H`<div class="aviso" role="alert"><b>Había datos guardados que esta Partida no ha podido leer</b> (${plural(Math.ceil(ilegible.length / 1024), 'KB')}). No se han borrado: ${ilegibleApartado() ? 'están apartados' : 'siguen guardados, pero no caben aparte: mientras no los descargues y descartes, Partida no guarda nada encima'}. Descárgalos antes de nada; si son de otra versión de Partida, ábrelos con ella.
+    ${ilegible ? H`<div class="aviso" role="alert"><b>Había datos guardados que esta versión de Vardia no ha podido leer</b> (${plural(Math.ceil(ilegible.length / 1024), 'KB')}). No se han borrado: ${ilegibleApartado() ? 'están apartados' : 'siguen guardados, pero no caben aparte: mientras no los descargues y descartes, Vardia no guarda nada encima'}. Descárgalos antes de nada; si son de otra versión de Vardia, ábrelos con ella.
       <div class="botones" style="margin:8px 0 0"><button type="button" class="accion sec" data-accion="bajar-ilegible">Descargar esos datos</button><button type="button" class="enlace" data-accion="ver-ilegible">Ver el texto</button></div></div>` : ''}
     <h2>El cuadrante del mes, hecho solo</h2>
     <p>Cumple descansos y convenio. Los datos no salen de ${esMovil() ? 'este móvil' : 'este navegador'}.</p>
@@ -15546,7 +15620,7 @@ function htmlBienvenida() {
       ${estadoEjemploDosLocales ? H`<button type="button" class="menor" data-accion="ejemplo-dos"><span class="que">Ejemplo con dos restaurantes</span><small>Camareros compartidos y temporada alta</small></button>` : ''}
     </div>
     <p class="peq gris" style="margin-top:16px">¿Tienes una copia? <button type="button" class="enlace" data-accion="ir" data-vista="copias">Importarla</button>${copias.length ? H` · <button type="button" class="enlace" data-accion="ir" data-vista="copias">Recuperar una copia automática (la última: ${momentoES(copias[copias.length - 1].en)})</button>` : ''}</p>
-    ${/*COM*/H`<p class="peq gris" style="margin-top:12px"><b>¿Un restaurante grande?</b> <button type="button" class="enlace" data-accion="feedback-auditoria">Solicita una auditoría gratuita</button> y te dejamos Partida configurada a tu medida.</p><p class="peq"><button type="button" class="enlace" data-accion="planes-abrir">Elige tu cuenta</button></p>` || /*FINCOM*/''}
+    ${/*COM*/H`<p class="peq gris" style="margin-top:12px"><b>¿Un restaurante grande?</b> <button type="button" class="enlace" data-accion="feedback-auditoria">Solicita una auditoría gratuita</button> y te dejamos Vardia configurada a tu medida.</p><p class="peq"><button type="button" class="enlace" data-accion="planes-abrir">Elige tu cuenta</button></p>` || /*FINCOM*/''}
     ${esMovil() ? H`<p><button type="button" class="enlace" data-accion="feedback-abrir">Enviar comentarios</button></p>` : ''}
   </div>`;
 }
@@ -15788,7 +15862,7 @@ function enviarAsistente(form) {
 }
 
 const accionesInicio = {
-  'bajar-ilegible': () => { const t = leerIlegible(); if (!t) return; const ok = descargar(`partida-datos-sin-leer-${mesDeHoy()}.json`, t, 'application/json'); mensaje(ok ? 'Descargados los datos que no se pudieron leer.' : 'No se pudo descargar: usa «Ver el texto».', !ok); pintar(); },
+  'bajar-ilegible': () => { const t = leerIlegible(); if (!t) return; const ok = descargar(`vardia-datos-sin-leer-${mesDeHoy()}.json`, t, 'application/json'); mensaje(ok ? 'Descargados los datos que no se pudieron leer.' : 'No se pudo descargar: usa «Ver el texto».', !ok); pintar(); },
   'ver-ilegible': () => { const t = leerIlegible(); if (t) mostrarTexto('Datos que no se pudieron leer', t, 'Cópialo y guárdalo en un fichero .json.'); },
   'ejemplo': () => {
     const e = estadoEjemplo();
@@ -15851,6 +15925,34 @@ const accionesInicio = {
   },
 };
 
+//COM-INICIO
+/**
+ * (edición comercial) El restaurante con el que empieza una cuenta nueva: SIN datos de nadie.
+ * Lleva solo la estructura de siempre (puestos, servicios y turnos habituales, días de cierre y las reglas por defecto);
+ * ni nombre, ni personas, ni cuadrante: eso lo pone quien se registra, guiado por la «Guía de inicio» (que sustituye al asistente de cuatro pasos).
+ */
+function estadoEnBlanco() {
+  const e = { ...estadoVacio(), version: 3 };
+  e.local.diasCierre = [1];
+  e.servicios = SERV_DEF.map((s) => ({ id: s.id, nombre: s.nombre, inicio: s.inicio, fin: s.fin }));
+  e.puestos = PUESTOS_DEF.filter((p) => p.marcado).map((p) => ({ id: p.id, nombre: p.nombre, abrev: p.abrev }));
+  e.turnos = TURNOS_DEF.map((t) => ({ ...t, cubre: cubrePorSolape(e.servicios, t.tramos) })).filter((t) => t.cubre.length);
+  e.reglas = reglasIniciales(e);
+  const semana = {};
+  for (let x = 1; x <= 7; x++) { semana[x] = {}; if (e.local.diasCierre.includes(x)) continue; for (const s of e.servicios) { semana[x][s.id] = {}; for (const q of e.puestos) semana[x][s.id][q.id] = 1; } }
+  e.necesidades = { semana, fechas: {} };
+  return e;
+}
+/** (edición comercial) Empieza en blanco, sin asistente: la guía lleva de pantalla en pantalla. */
+function empezarEnBlanco() {
+  datos1 = null; errores = {}; app.mensaje = null; app.asistenteFilas = null; app.asistenteNec = null; app.asistentePegado = null;
+  app.estado = null; app.asistenteInicio = false;
+  ponerEstado(estadoEnBlanco());
+  app.mes = mesSiguiente(mesDeHoy()); app.vista = 'cuadrante'; app.panel = null; app.sel = null;
+  pintar();
+}
+//COM-FIN
+
 function salirAPortada() {
   datos1 = null; errores = {};
   app.asistenteFilas = null; app.asistenteNec = null; app.asistentePegado = null;
@@ -15875,12 +15977,14 @@ Object.defineProperty(__exp, "htmlBienvenida", { enumerable: true, get: () => ht
 Object.defineProperty(__exp, "htmlAsistente", { enumerable: true, get: () => htmlAsistente });
 Object.defineProperty(__exp, "enviarAsistente", { enumerable: true, get: () => enviarAsistente });
 Object.defineProperty(__exp, "accionesInicio", { enumerable: true, get: () => accionesInicio });
+Object.defineProperty(__exp, "estadoEnBlanco", { enumerable: true, get: () => estadoEnBlanco });
+Object.defineProperty(__exp, "empezarEnBlanco", { enumerable: true, get: () => empezarEnBlanco });
 Object.defineProperty(__exp, "alSalirAsistente", { enumerable: true, get: () => alSalirAsistente });
 });
 
 __def("motor/ejemplo.js", function (__exp) {
 // Restaurante de ejemplo (inventado) y estado vacío.
-// «Ca'n Partida», Ibiza: 18 personas, comida y cena, cierra los lunes.
+// «Ca'n Marí», Ibiza: 18 personas, comida y cena, cierra los lunes.
 const { diasDelMes, diaSemana, mesAnterior, mesSiguiente, sumarDias } = __req("motor/tiempo.js");
 
 function mesQueViene() {
@@ -15933,7 +16037,7 @@ function estadoEjemplo(mes = mesQueViene()) {
     version: 2,
     ejemplo: true,
     local: {
-      nombre: "Ca'n Partida (ejemplo)",
+      nombre: "Ca'n Marí (ejemplo)",
       convenio: 'baleares',
       diasCierre: [1],
       festivos: [],
@@ -16196,7 +16300,7 @@ Object.defineProperty(__exp, "crudo", { enumerable: true, get: () => crudo });
 });
 
 __def("app/asistente.js", function (__exp) {
-// Asistente «Cuéntame qué ha pasado»: escribes una frase («Marta libra el viernes»), Partida la traduce a cambios concretos,
+// Asistente «Cuéntame qué ha pasado»: escribes una frase («Marta libra el viernes»), Vardia la traduce a cambios concretos,
 // te enseña la VISTA PREVIA («Voy a hacer esto: …») y solo al confirmar los aplica, en un único paso que se puede deshacer.
 // Primero el analizador local (src/motor/frases.js). Solo si la página la sirve servidor/ y la IA está activada, lo que no se
 // entiende se consulta a la IA (nombres cambiados por P1…): sus propuestas pasan por la misma comprobación y vista previa.
@@ -16239,7 +16343,7 @@ const CSS = `
 `;
 
 function htmlBotonAsistente() {
-  return H`<button type="button" class="btn-asistente" data-accion="asistente-abrir" aria-label="Cuéntame" title="Cuéntame: escribe lo que ha pasado («Marta libra el viernes») y Partida lo traduce a cambios, que podrás revisar antes"><span class="ba-ic" aria-hidden="true">${crudo('<svg class="svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.500-4A8 8 0 1 1 12 20a8 8 0 0 1-4-1z"/></svg>')}</span><span class="ba-t">Cuéntame</span></button>`;
+  return H`<button type="button" class="btn-asistente" data-accion="asistente-abrir" aria-label="Cuéntame" title="Cuéntame: escribe lo que ha pasado («Marta libra el viernes») y Vardia lo traduce a cambios, que podrás revisar antes"><span class="ba-ic" aria-hidden="true">${crudo('<svg class="svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.500-4A8 8 0 1 1 12 20a8 8 0 0 1-4-1z"/></svg>')}</span><span class="ba-t">Cuéntame</span></button>`;
 }
 
 function ctxActual() {
@@ -16286,7 +16390,7 @@ function htmlEscribir() {
   if (esMovil()) return htmlEscribirMovil();
   const vista = app.vista;
   return H`<h3 id="asist-titulo">Cuéntame qué ha pasado</h3>
-    <p class="peq gris">Escribe en una o varias frases; Partida las traduce, te las enseña y tú confirmas. Todo se puede deshacer.</p>
+    <p class="peq gris">Escribe en una o varias frases; Vardia las traduce, te las enseña y tú confirmas. Todo se puede deshacer.</p>
     <label for="asist-texto" class="peq"><b>¿Qué ha pasado?</b></label>
     <textarea id="asist-texto" rows="3" maxlength="600" placeholder="Por ejemplo: Marta libra el viernes" ${est.voz ? crudo('readonly') : ''}>${est.texto}</textarea>
     ${htmlVoz()}
@@ -16377,7 +16481,7 @@ function htmlPrevia() {
     ${est.notaIA ? H`<p class="av" role="status" id="asist-nota-ia">${est.notaIA}</p>` : ''}
     ${est.acciones.length ? H`<ul class="previa">${est.acciones.map(htmlAccion)}</ul>` : ''}
     ${est.acciones.length ? H`<div class="botones">${H`<button type="button" class="accion" data-accion="asistente-hacer" ${n ? '' : crudo('disabled')}>${n === 1 ? 'Hacer este cambio' : `Hacer ${n} cambios`}</button>`}</div>${H`<p class="peq gris">No se cambia nada hasta que ${esMovil() ? 'toques' : 'pulses'} el botón. Después podrás deshacerlo${esMovil() ? ' con la flecha de arriba' : ' (también con Ctrl+Z)'}.</p>`}` : ''}
-    ${aunNo && !soloQuien ? H`${est.acciones.length ? H`<h3 style="margin-top:14px">Esto aún no lo sé hacer</h3>` : ''}<p class="peq gris">Partida no entiende todo lo que se le cuenta. Lo que sigue puedes pedirlo como mejora: queda apuntado con tu frase y, si quieres, lo mandas en «Enviar comentarios».</p>` : ''}
+    ${aunNo && !soloQuien ? H`${est.acciones.length ? H`<h3 style="margin-top:14px">Esto aún no lo sé hacer</h3>` : ''}<p class="peq gris">Vardia no entiende todo lo que se le cuenta. Lo que sigue puedes pedirlo como mejora: queda apuntado con tu frase y, si quieres, lo mandas en «Enviar comentarios».</p>` : ''}
     ${r.colectivo && est.acciones.length ? H`<p class="av" role="note">Esto se aplica a ${plural(r.colectivo.n, 'persona')}${r.colectivo.puesto ? ' de ' + r.colectivo.puesto.toLowerCase() : ' del equipo'} («${r.colectivo.texto}»). Desmarca a quien no.</p>` : ''}
     ${r.noEntendido.map(sug)}
     ${r.noEntendido.length && !r.noEntendido.every((x) => x.desconocido) ? htmlAyudaFrases() : ''}
@@ -17472,7 +17576,7 @@ function construir(an, previo, c, textoTrozo, frase) {
         else if (/\b(?:sube|subir|aumenta|amplia|dale|le\s+damos|subimos|aumentamos|ampliamos)\b/.test(antes)) a.delta = n;
         else if (/\b(?:baja|bajar|reduce|bajamos|reducimos|quita|quitale|quitarle|resta|restale|descuenta)\b/.test(antes)) a.delta = -n;
         else a.horas = n;
-        if (/\ba\s+partir\s+d/.test(t) || (fechas.length && !(fechas.every((x) => x.k === 'dia' && x.deNombre)))) a.avisos.push('Partida no guarda desde qué día cambian las horas: el cambio vale desde ya.');
+        if (/\ba\s+partir\s+d/.test(t) || (fechas.length && !(fechas.every((x) => x.k === 'dia' && x.deNombre)))) a.avisos.push('Vardia no guarda desde qué día cambian las horas: el cambio vale desde ya.');
       } else if (hay(RE.mediaJornada)) a.horas = Math.round(c.jornada / 2);
       else if (hay(RE.jornadaCompleta)) a.horas = c.jornada;
       res.acciones.push(a);
@@ -17550,7 +17654,7 @@ function construir(an, previo, c, textoTrozo, frase) {
       sujeto(a, 'personaId', m, c);
       a.avisos.push(enfermo ? 'Lo guardo como baja médica.' : 'Lo guardo como «permiso o falta» (ese día no se le pone turno).');
       if (enfermo && r.it && r.it.desdeAbierto && r.desde === r.hasta) { a.abierta = true; a.hasta = sumarDias(r.desde, 365); a.avisos.push('Sin fecha de fin: la dejo abierta (podrás decir «vuelve el…»).'); }
-      if (tIds) a.avisos.push('Partida no tiene medios días: se marca el día entero.');
+      if (tIds) a.avisos.push('Vardia no tiene medios días: se marca el día entero.');
       pasadoAviso(a, r.desde, c); avisosFecha(a, r);
       res.acciones.push(a);
     }
@@ -17604,7 +17708,7 @@ function construir(an, previo, c, textoTrozo, frase) {
       if (intent === 'baja' && !hay(/\b(?:de\s+baja|esta\s+de\s+baja|baja\s+medica|enferm|lesion|operacion|accidente|ingresad|hospital|incapacidad)\b/)) penalizar(a, 0.15, 'Entiendo «baja» como baja médica.');
       if (abierta && (tipo === 'baja' || tipo === 'permiso')) { a.abierta = true; a.hasta = sumarDias(r.desde, 365); }
       if (r.it && r.it.desdeAbierto && !abierta && r.desde === r.hasta && (tipo === 'baja' || tipo === 'permiso')) { a.abierta = true; a.hasta = sumarDias(r.desde, 365); a.avisos.push('Sin fecha de fin: la dejo abierta (podrás decir «vuelve el…»).'); }
-      if (turnos.length || servicios.length) a.avisos.push('Partida no tiene medios días: se marca el día entero.');
+      if (turnos.length || servicios.length) a.avisos.push('Vardia no tiene medios días: se marca el día entero.');
       for (const s of supuestos) a.avisos.push(s);
       pasadoAviso(a, r.desde, c); avisosFecha(a, r);
       if (intent === 'baja' && !hay(/\bbaja\b/)) a.confianza = Math.min(a.confianza, 0.85);
@@ -18742,7 +18846,7 @@ const { COMERCIAL } = __req("app/edicion.js");
 const PLANES = [
   {
     id: 'prueba', nombre: 'Prueba gratuita', precio: '40 días', periodo: 'gratis, desde el alta',
-    lema: 'Pruebas Partida entera, sin tarjeta y sin compromiso.',
+    lema: 'Pruebas Vardia entera, sin tarjeta y sin compromiso.',
     incluye: [
       ['Todo lo de la suscripción, durante 40 días'],
       ['El cuadrante del mes hecho solo, respetando descansos y convenio'],
@@ -18754,9 +18858,9 @@ const PLANES = [
   },
   {
     id: 'suscripcion', nombre: 'Suscripción', precio: '4,99 €', periodo: 'al mes, al acabar la prueba',
-    lema: 'Para seguir usando Partida cuando acabe la prueba.',
+    lema: 'Para seguir usando Vardia cuando acabe la prueba.',
     incluye: [
-      ['Todo Partida: cuadrante, reglas y convenio, ausencias, reparto'],
+      ['Todo Vardia: cuadrante, reglas y convenio, ausencias, reparto'],
       ['Copia de tus datos en la nube', true],
       ['Compartir el cuadrante con tu equipo desde un enlace', true],
       ['Sin permanencia: te das de baja cuando quieras'],
@@ -18851,7 +18955,386 @@ Object.defineProperty(__exp, "abrirPlanes", { enumerable: true, get: () => abrir
 Object.defineProperty(__exp, "cerrarPlanes", { enumerable: true, get: () => cerrarPlanes });
 });
 
-window.PARTIDA_VERSION = "2026-12-29 17:10";
+__def("app/guia.js", function (__exp) {
+// «Guía de inicio» (SOLO edición comercial): una lista de primeros pasos con casillas, en un panel flotante abajo a la derecha,
+// un globo que explica un solo paso cada vez y un recorrido corto por los menús.
+//   · Las casillas se marcan solas a partir de los datos reales del restaurante (ver guiapasos.js).
+//   · «Ir» lleva a la pantalla del paso y abre el globo de esa pantalla; «Siguiente» pasa al paso que sigue; «Saltar guía» la oculta.
+//   · «Guía de inicio» (menú) la vuelve a abrir. Lo que se guarda en el navegador: oculta o no, plegada o no, y qué pasos se dieron por revisados.
+// El texto de cada paso está aquí, en un solo sitio.
+const { app, pintar, mensaje } = __req("app/nucleo.js");
+const { H, crudo, esMovil } = __req("app/util.js");
+const { PFX } = __req("app/edicion.js");
+const { PASOS, guiaNueva, estadoPasos, pasoSiguiente, hayCuadranteEn } = __req("app/guiapasos.js");
+
+const K = PFX + 'guia';
+
+/** Qué se explica en cada paso, y a qué parte de la pantalla señala el globo (el primer selector que exista). */
+const GLOBOS = {
+  local: {
+    titulo: 'Tu local',
+    texto: 'Escribe el nombre de tu restaurante y elige el convenio y los días que cierras. Más abajo están los puestos (sala, cocina…), los servicios (comida, cena) y los turnos: vienen los habituales, cámbialos si tu local es distinto. Con el nombre puesto, este paso queda hecho.',
+    selectores: ['.pagina-local > h2', '.pagina > h2'],
+  },
+  equipo: {
+    titulo: 'Tu equipo',
+    texto: 'Añade a quienes trabajan contigo con «Añadir persona»: nombre, puesto, contrato y horas a la semana. Si son muchos, usa el alta rápida de más abajo y escribe una persona por fila.',
+    selectores: ['[data-accion="nueva-persona"]', '.pagina > h2'],
+  },
+  necesidades: {
+    titulo: 'Lo que hace falta cada día',
+    texto: 'Indica cuántas personas hacen falta en cada puesto, en cada servicio y cada día de la semana. Esto es lo que se intentará cubrir. Cuando lo hayas mirado, pulsa «Hecho».',
+    selectores: ['.pagina > h2'],
+    revisa: true,
+  },
+  reglas: {
+    titulo: 'Las reglas y el convenio',
+    texto: 'Estas son las reglas que se respetan al repartir: las del convenio y tus preferencias. Mira que te sirven; si algo no es como en tu restaurante, se cambia aquí. Cuando lo hayas mirado, pulsa «Hecho».',
+    selectores: ['.pagina > h2'],
+    revisa: true,
+  },
+  cuadrante: {
+    titulo: 'Tu primer cuadrante',
+    texto: 'Elige el mes y pulsa «Generar». En unos segundos tendrás los turnos repartidos. Después los puedes ajustar a mano, deshacer cualquier cambio y, cuando te guste, publicar y compartir.',
+    selectores: ['[data-accion="preparar-generar"]', '.pagina > h2'],
+  },
+};
+
+/** Recorrido de un minuto por los menús. Cada paso lleva a SU pantalla (`vista`) y señala el menú (escritorio) o el título de la página (móvil). */
+const RECORRIDO = [
+  { id: 'cuadrante', vista: 'cuadrante', titulo: 'El cuadrante', texto: 'Aquí ves el mes entero: quién trabaja cada día, dónde falta gente y los avisos. Pulsa una casilla para cambiarla.', pc: '.secciones [data-vista="cuadrante"]', movil: '.inferior [data-vista="cuadrante"]' },
+  { id: 'local', vista: 'local', titulo: 'Local', texto: 'El nombre del restaurante, el convenio, los días que cierras, los puestos (sala, cocina…), los servicios y los turnos.', pc: '.secciones [data-vista="local"]' },
+  { id: 'equipo', vista: 'equipo', titulo: 'Equipo', texto: 'Tu gente, con su puesto, su contrato y sus horas; también lo que no pueden y lo que prefieren.', pc: '.secciones [data-vista="equipo"]' },
+  { id: 'necesidades', vista: 'necesidades', titulo: 'Necesidades', texto: 'Cuántas personas hacen falta en cada puesto y servicio, día por día.', pc: '.secciones [data-vista="necesidades"]' },
+  { id: 'reglas', vista: 'reglas', titulo: 'Reglas', texto: 'Los descansos, las horas y tus preferencias de reparto. Salen del convenio y se pueden cambiar.', pc: '.secciones [data-vista="reglas"]' },
+  { id: 'preparar', vista: 'preparar', titulo: 'Preparar el mes', texto: 'Antes de generar, anota lo que cambia ese mes: vacaciones, bajas, eventos. Desde aquí también se genera el cuadrante.', pc: '.secciones [data-vista="preparar"]', movil: '.inferior [data-vista="preparar"]' },
+  { id: 'reparto', vista: 'reparto', titulo: 'Reparto', texto: 'Las horas de cada persona frente a las de su contrato, y cómo se reparten cierres y fines de semana.', pc: '.secciones [data-vista="reparto"]' },
+  { id: 'cuentame', vista: 'cuadrante', titulo: 'Cuéntame', texto: 'Escribe lo que ha pasado («Marta libra el viernes») y se traduce a cambios que revisas antes de aplicarlos.', pc: '.btn-asistente', movil: '.inferior .central' },
+  { id: 'salidas', vista: 'salidas', titulo: 'Compartir', texto: 'Manda a cada persona sus turnos por WhatsApp o correo, imprime el cuadrante o expórtalo para la gestoría.', pc: '.secciones [data-vista="salidas"]', movil: '.inferior [data-vista="salidas"]' },
+  { id: 'mas', vista: 'salidas', titulo: 'Más', texto: 'Aquí están el equipo, el local, las necesidades, las reglas, el reparto y las copias.', movil: '.inferior [data-accion="menu-mas"]', solo: 'movil' },
+];
+const recorridoAhora = () => RECORRIDO.filter((r) => !r.solo || r.solo === (esMovil() ? 'movil' : 'pc'));
+
+// ---------------------------------------------------------------- lo guardado
+
+let g = null;
+function leer() {
+  if (g) return g;
+  g = guiaNueva();
+  try {
+    const t = window.localStorage.getItem(K);
+    if (t) { const x = JSON.parse(t); if (x && typeof x === 'object') g = { ...g, ...x, revisado: { ...(x.revisado || {}) } }; }
+  } catch { /* sin almacén o datos ilegibles: se empieza de cero */ }
+  return g;
+}
+function guardar() { try { window.localStorage.setItem(K, JSON.stringify(g)); } catch { /* sin almacén: dura la sesión */ } }
+
+// ---------------------------------------------------------------- estado de pantalla (no se guarda)
+
+let globo = null;        // { tipo: 'paso', id } | { tipo: 'tour', i }
+let globoMostrado = '';  // para enfocar el globo solo cuando se abre uno nuevo
+let ultimoPanel = '';
+let ultimoGlobo = '';
+
+const errores = (e) => { try { window.__partidaErrores && window.__partidaErrores.push(String((e && e.stack) || e)); } catch { /* nada */ } };
+
+/** Lleva a una pantalla igual que lo haría el menú (sin duplicar su código: mismas variables). */
+function irA(v) {
+  if (app.generando) return;
+  if (app.verVersion) app.verVersion = null;
+  if (app.panel && app.panel.sucio && v !== app.vista) app.borrador = { vista: app.vista, panel: app.panel };
+  app.volverA = null; app.vista = v; app.panel = null; app.sel = null; app.mensaje = null;
+  app.revisar = false; app.hojaFiltros = false; app.mesPersona = null; app.menuMas = false; app.menuAcc = false;
+  pintar();
+  window.scrollTo(0, 0);
+}
+
+// ---------------------------------------------------------------- panel de pasos
+
+function htmlPaso(p, info, i) {
+  const portada = info.modo === 'portada';
+  const enAsistente = info.modo === 'asistente';
+  const ahora = !p.hecho && info.siguiente === p.id;
+  let boton = '';
+  if (portada && p.id === 'local') boton = H`<button type="button" class="accion peq-g" data-accion="empezar">Empezar</button>`;
+  else if (!portada && !enAsistente) boton = H`<button type="button" class="${p.hecho ? 'enlace' : 'accion sec peq-g'}" data-accion="guia-ir" data-paso="${p.id}" aria-label="${p.hecho ? 'Ver' : 'Ir a'}: ${p.titulo}">${p.hecho ? 'Ver' : 'Ir'}</button>`;
+  // «Cargar un ejemplo» solo en la portada (todavía no hay datos que pisar): es la acción «ejemplo» de siempre
+  const ejemplo = portada && p.id === 'local' ? H`<button type="button" class="enlace guia-ej" data-accion="ejemplo">Cargar un ejemplo</button>` : '';
+  return H`<li class="${p.hecho ? 'hecho' : ahora ? 'ahora' : ''}"><span class="guia-c" aria-hidden="true">${p.hecho ? crudo('&#10003;') : i + 1}</span>
+    <span class="guia-p"><b>${p.titulo}</b><span class="vh">${p.hecho ? ' (hecho)' : ahora ? ' (el siguiente)' : ' (pendiente)'}</span><small>${p.corto}</small>${ejemplo}</span>${boton}</li>`;
+}
+
+function htmlPanel(info, plegada) {
+  const pct = Math.round((info.hechos / info.total) * 100);
+  const titulo = info.completa && info.modo === 'normal' ? '¡Guía completada!' : `Guía de inicio · ${info.hechos} de ${info.total}`;
+  const cab = H`<div class="guia-cab"><button type="button" class="guia-t" data-accion="guia-plegar" aria-expanded="${plegada ? 'false' : 'true'}" aria-controls="guia-cuerpo"><span>${titulo}</span><span class="guia-barra" role="progressbar" aria-label="Pasos hechos" aria-valuemin="0" aria-valuemax="${info.total}" aria-valuenow="${info.hechos}"><i style="width:${pct}%"></i></span></button><button type="button" class="guia-x" data-accion="guia-ocultar" aria-label="Ocultar la guía de inicio" title="Ocultar la guía (se vuelve a abrir desde «Guía de inicio»)">&times;</button></div>`;
+  let cuerpo = '';
+  if (!plegada) {
+    if (info.modo === 'ejemplo') {
+      cuerpo = H`<p>Estás mirando un restaurante de ejemplo, con datos inventados. Mira el recorrido para ver qué hace cada pantalla.</p>
+        ${htmlRecorrido(info)}<p class="guia-pie"><button type="button" class="enlace" data-accion="borrar-ejemplo">Empezar de cero</button></p>`;
+    } else if (info.completa) {
+      cuerpo = H`<p class="guia-bien"><b>¡Enhorabuena!</b> Ya tienes tu primer cuadrante. Ajústalo si hace falta y, cuando te guste, compártelo con tu equipo.</p>
+        <div class="botones"><button type="button" class="accion" data-accion="guia-compartir">Ir a Compartir</button><button type="button" class="accion sec" data-accion="guia-ocultar">Cerrar la guía</button></div>`;
+    } else {
+      const vacio = info.modo === 'normal' && !hayDatos(app.estado);
+      cuerpo = H`${info.modo === 'portada' ? H`<p>Cinco pasos y tendrás tu primer cuadrante. Se marcan solos según lo que vayas haciendo.</p>` : info.modo === 'asistente' ? H`<p>Sigue el asistente: te lleva por los primeros pasos. La lista se marca sola.</p>` : H`<p>Cinco pasos y tendrás tu primer cuadrante. Se marcan solos; «Ir» te lleva a cada pantalla y te explica lo importante.</p>`}
+        ${htmlRecorrido(info)}
+        <ol class="guia-lista">${info.pasos.map((p, i) => htmlPaso(p, info, i))}</ol>
+        <p class="guia-pie">${vacio ? H`<button type="button" class="enlace guia-ej" data-accion="ejemplo">Cargar un ejemplo para verlo lleno</button> · ` : ''}<button type="button" class="enlace" data-accion="guia-ocultar">Saltar la guía</button></p>`;
+    }
+  }
+  return H`${cab}<div class="guia-cuerpo" id="guia-cuerpo" ${plegada ? crudo('hidden') : ''}>${cuerpo}</div>`;
+}
+/** El botón grande de la guía: el recorrido. Señala los menús, que solo existen con un restaurante abierto y fuera del asistente. */
+function htmlRecorrido(info) {
+  if (!app.estado || info.modo === 'asistente') return '';
+  return H`<div class="botones guia-rec"><button type="button" class="accion" data-accion="guia-tour">Ver recorrido de 1 minuto</button></div>`;
+}
+/** ¿Hay algo de la persona en la aplicación? (nombre del local, equipo o algún cuadrante). Con la app en blanco se ofrece el ejemplo. */
+function hayDatos(e) {
+  return !!e && (!!String((e.local && e.local.nombre) || '').trim() || (e.personas || []).length > 0 || hayCuadranteEn(e));
+}
+
+// ---------------------------------------------------------------- globo
+
+/** Qué debe señalar el globo ahora: { titulo, texto, n, de, selector[], botones, vista } o null si no toca mostrarlo. */
+function contenidoGlobo() {
+  if (!globo || !app.estado || app.estado.asistente) return null;
+  if (globo.tipo === 'paso') {
+    const p = PASOS.find((x) => x.id === globo.id), d = GLOBOS[globo.id];
+    if (!p || !d || app.vista !== p.vista) return null;
+    const i = PASOS.indexOf(p);
+    return { clave: 'paso:' + p.id, titulo: d.titulo, texto: d.texto, etiqueta: `Paso ${i + 1} de ${PASOS.length}`, selectores: d.selectores, sig: pasoSiguiente(p.id) ? (d.revisa ? 'Hecho, siguiente' : 'Siguiente') : (d.revisa ? 'Hecho' : 'Entendido') };
+  }
+  const lista = recorridoAhora();
+  const r = lista[globo.i];
+  if (!r) return null;
+  if (r.vista && app.vista !== r.vista) return null; // si la persona se va a otra pantalla, el globo no se queda señalando lo que no es
+  return { clave: 'tour:' + r.id, titulo: r.titulo, texto: r.texto, etiqueta: `Recorrido ${globo.i + 1} de ${lista.length}`, selectores: [esMovil() ? r.movil : r.pc, '.pagina > h2'].filter(Boolean), sig: globo.i < lista.length - 1 ? 'Siguiente' : 'Terminar', ant: globo.i > 0, tour: true };
+}
+function htmlGlobo(c) {
+  return H`<p class="gg-n">${c.etiqueta}</p><h2 id="gg-t">${c.titulo}</h2><p id="gg-d">${c.texto}</p>
+    <div class="botones">${c.tour && c.ant ? H`<button type="button" class="accion sec" data-accion="guia-tour-ant">Anterior</button>` : ''}<button type="button" class="accion" data-accion="${c.tour ? 'guia-tour-sig' : 'guia-sig'}">${c.sig}</button></div>
+    <p class="gg-pie"><button type="button" class="enlace" data-accion="guia-cerrar-globo">Cerrar</button> · <button type="button" class="enlace" data-accion="guia-ocultar">Saltar guía</button></p>`;
+}
+function objetivo(c) {
+  for (const s of c.selectores || []) { try { const el = document.querySelector(s); if (el && el.getClientRects().length) return el; } catch { /* selector inválido */ } }
+  return null;
+}
+function quitarResalte() { for (const el of document.querySelectorAll('.guia-resalte')) el.classList.remove('guia-resalte'); }
+function colocar(el, c, nuevo) {
+  quitarResalte();
+  const t = objetivo(c);
+  if (t) { t.classList.add('guia-resalte'); if (nuevo) { try { t.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch { /* nada */ } } }
+  if (esMovil()) { el.dataset.modo = 'hoja'; el.style.left = el.style.top = ''; return; }
+  el.dataset.modo = 'flotante';
+  const vw = window.innerWidth, vh = window.innerHeight, w = el.offsetWidth, h = el.offsetHeight;
+  let top, left;
+  if (!t) { top = 72; left = Math.round((vw - w) / 2); }
+  else {
+    const r = t.getBoundingClientRect();
+    if (r.right < 140) {
+      // el carril de la izquierda: el globo va a su derecha, para no tapar las demás opciones
+      left = r.right + 14; top = r.top - 8;
+    } else {
+      top = r.bottom + 12;
+      if (top + h > vh - 8) top = r.top - h - 12;
+      if (top < 8) top = Math.min(Math.max(8, r.top + 12), vh - h - 8);
+      left = r.left;
+    }
+  }
+  left = Math.max(8, Math.min(left, vw - w - 8));
+  top = Math.max(8, Math.min(top, vh - h - 8));
+  el.style.left = Math.round(left) + 'px'; el.style.top = Math.round(top) + 'px';
+}
+
+// ---------------------------------------------------------------- pintar
+
+function elemento(id, clase) {
+  let el = document.getElementById(id);
+  if (!el) { el = document.createElement('div'); el.id = id; el.className = clase; document.body.appendChild(el); }
+  return el;
+}
+function quitar(id) { const el = document.getElementById(id); if (el) el.remove(); }
+function enfocarEn(el, sel) { if (!sel) return; try { const x = el.querySelector(sel); if (x) x.focus({ preventScroll: true }); } catch { /* nada */ } }
+
+/** Se llama después de cada repintado de la aplicación. */
+function pintarGuia() {
+  try {
+    const gg = leer();
+    // pasar por el paso 3 del asistente = haber mirado «Lo que hace falta»
+    if (app.estado && Number(app.estado.asistente) >= 4 && !gg.revisado.necesidades) { gg.revisado.necesidades = true; guardar(); }
+    const info = estadoPasos(app.estado, gg);
+    const c = contenidoGlobo();
+    document.body.classList.toggle('guia-con-globo', !!c);
+
+    // el panel
+    if (gg.oculta) { quitar('guia'); ultimoPanel = ''; }
+    else {
+      const plegada = gg.plegada == null ? esMovil() : !!gg.plegada;
+      const html = String(htmlPanel(info, plegada));
+      const el = elemento('guia', 'guia');
+      el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Guía de inicio');
+      el.classList.toggle('sin-nav', !document.querySelector('nav.inferior'));
+      if (html !== ultimoPanel || !el.firstChild) {
+        const foco = document.activeElement && el.contains(document.activeElement) ? (document.activeElement.dataset.accion ? `[data-accion="${document.activeElement.dataset.accion}"]${document.activeElement.dataset.paso ? `[data-paso="${document.activeElement.dataset.paso}"]` : ''}` : null) : null;
+        el.innerHTML = html; ultimoPanel = html;
+        enfocarEn(el, foco);
+      }
+    }
+
+    // el globo
+    if (!c || gg.oculta) { quitar('guia-globo'); quitarResalte(); ultimoGlobo = ''; if (!c) globoMostrado = ''; return; }
+    const el = elemento('guia-globo', 'guia-globo');
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'gg-t'); el.setAttribute('aria-describedby', 'gg-d'); el.tabIndex = -1;
+    const html = String(htmlGlobo(c));
+    const nuevo = globoMostrado !== c.clave;
+    if (html !== ultimoGlobo || !el.firstChild) { el.innerHTML = html; ultimoGlobo = html; }
+    colocar(el, c, nuevo);
+    if (nuevo) { globoMostrado = c.clave; try { el.focus({ preventScroll: true }); } catch { /* nada */ } }
+  } catch (e) { errores(e); }
+}
+
+// ---------------------------------------------------------------- acciones
+
+function cerrarGlobo() { globo = null; globoMostrado = ''; }
+function abrirPaso(id) {
+  const p = PASOS.find((x) => x.id === id);
+  if (!p) return;
+  globo = { tipo: 'paso', id };
+  if (app.vista === p.vista && !app.panel) pintar(); else irA(p.vista);
+}
+/** Un paso del recorrido: la pantalla de la aplicación cambia a la de ese paso (no solo el globo). */
+function irTour(i) {
+  const r = recorridoAhora()[i];
+  globo = { tipo: 'tour', i };
+  if (r && r.vista && (app.vista !== r.vista || app.panel)) irA(r.vista); else pintar();
+}
+const acciones = {
+  'guia-abrir': () => { const gg = leer(); gg.oculta = false; gg.plegada = false; guardar(); ultimoPanel = ''; app.menuMas = false; app.menuAcc = false; pintar(); const b = document.querySelector('#guia .guia-t'); if (b) b.focus(); },
+  'guia-plegar': () => { const gg = leer(); gg.plegada = !(gg.plegada == null ? esMovil() : gg.plegada); guardar(); pintarGuia(); },
+  'guia-ocultar': () => {
+    const gg = leer(); gg.oculta = true; guardar(); cerrarGlobo(); ultimoPanel = '';
+    mensaje('Guía oculta. La vuelves a abrir con «Guía de inicio».');
+    pintar();
+  },
+  'guia-ir': (el) => abrirPaso(el.dataset.paso),
+  'guia-sig': () => {
+    if (!globo || globo.tipo !== 'paso') return;
+    const gg = leer(), d = GLOBOS[globo.id];
+    if (d && d.revisa) { gg.revisado[globo.id] = true; guardar(); }
+    const sig = pasoSiguiente(globo.id);
+    if (sig) abrirPaso(sig.id); else { cerrarGlobo(); pintar(); }
+  },
+  'guia-cerrar-globo': () => { cerrarGlobo(); pintar(); },
+  'guia-compartir': () => { const gg = leer(); gg.oculta = true; guardar(); cerrarGlobo(); ultimoPanel = ''; irA('salidas'); },
+  'guia-tour': () => {
+    if (!app.estado || app.estado.asistente) return;
+    const gg = leer(); gg.tourVisto = true; guardar();
+    irTour(0);
+  },
+  'guia-tour-sig': () => {
+    if (!globo || globo.tipo !== 'tour') return;
+    if (globo.i >= recorridoAhora().length - 1) { cerrarGlobo(); irA('cuadrante'); return; }
+    irTour(globo.i + 1);
+  },
+  'guia-tour-ant': () => { if (!globo || globo.tipo !== 'tour') return; irTour(Math.max(0, globo.i - 1)); },
+};
+
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest && ev.target.closest('[data-accion^="guia-"]');
+  if (!el || el.disabled || ev.detail > 1) return;
+  const f = acciones[el.dataset.accion];
+  if (f) { try { f(el); } catch (e) { errores(e); } }
+});
+document.addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Escape' || !globo) return;
+  const d = document.getElementById('dialogo');
+  if (d && !d.hidden) return; // un diálogo abierto se cierra primero
+  ev.preventDefault(); cerrarGlobo(); pintar();
+});
+window.addEventListener('resize', () => { if (globo) pintarGuia(); });
+
+Object.defineProperty(__exp, "pintarGuia", { enumerable: true, get: () => pintarGuia });
+});
+
+__def("app/guiapasos.js", function (__exp) {
+// «Guía de inicio» (solo edición comercial): qué pasos hay y cuáles están hechos.
+// Esta parte no toca la pantalla: mira los datos reales del restaurante, para poder probarla sin navegador.
+
+/** Los cinco primeros pasos, en orden. `vista` es la pantalla a la que lleva cada uno. */
+const PASOS = [
+  { id: 'local', titulo: 'Los datos de tu local', corto: 'Nombre, convenio y días de cierre', vista: 'local' },
+  { id: 'equipo', titulo: 'Tu equipo', corto: 'Quién trabaja, en qué puesto y cuántas horas', vista: 'equipo' },
+  { id: 'necesidades', titulo: 'Lo que hace falta cada día', corto: 'Cuánta gente por puesto y servicio', vista: 'necesidades' },
+  { id: 'reglas', titulo: 'Las reglas y el convenio', corto: 'Descansos, horas y preferencias', vista: 'reglas' },
+  { id: 'cuadrante', titulo: 'Tu primer cuadrante', corto: 'Elige el mes y genera los turnos', vista: 'preparar' },
+];
+
+/** Estado de la guía por defecto (lo que se guarda en el navegador). */
+function guiaNueva() {
+  return { oculta: false, plegada: null, revisado: {}, tourVisto: false };
+}
+
+/** ¿Hay algún mes con turnos repartidos? (un mes «vecino» no cuenta: solo tiene días escritos a mano). */
+function hayCuadranteEn(estado) {
+  return Object.values((estado && estado.meses) || {}).some((m) => m && !m.vecino
+    && Object.values(m.asignaciones || {}).some((x) => x && Object.keys(x).length));
+}
+
+/** ¿Se ha pedido al menos una persona en algún puesto, servicio y día? */
+function hayNecesidades(estado) {
+  const n = (estado && estado.necesidades) || {};
+  const cuenta = (sem) => Object.values(sem || {}).some((dia) => Object.values(dia || {}).some((serv) => Object.values(serv || {}).some((v) => Number(v) > 0)));
+  if (cuenta(n.semana)) return true;
+  return Object.values(n.locales || {}).some((l) => cuenta(l && l.semana));
+}
+
+/**
+ * Pasos hechos, a partir de los datos reales.
+ * modo: 'portada' (aún no hay restaurante), 'asistente' (el asistente de cuatro pasos está en marcha),
+ *       'ejemplo' (datos inventados) o 'normal'.
+ * El asistente guarda en `estado.asistente` el paso en que va (1 a 4) y lo borra al acabar: pasar del paso N da por hechos los anteriores.
+ * «Necesidades» y «Reglas» no se pueden deducir solo de los datos (siempre hay unos de partida): cuentan como revisados
+ * cuando se ha pasado por el paso 3 del asistente, o cuando la persona lo da por revisado en la guía (g.revisado).
+ */
+function estadoPasos(estado, g = guiaNueva()) {
+  const rev = (g && g.revisado) || {};
+  if (!estado) {
+    return { modo: 'portada', pasos: PASOS.map((p) => ({ ...p, hecho: false })), hechos: 0, total: PASOS.length, siguiente: PASOS[0].id, completa: false };
+  }
+  const asis = estado.asistente ? Number(estado.asistente) : 0;
+  const cuadrante = !asis && hayCuadranteEn(estado);
+  const hecho = {
+    local: !!(estado.local && String(estado.local.nombre || '').trim()) && (estado.servicios || []).length > 0 && (estado.turnos || []).length > 0 && (!asis || asis >= 2),
+    equipo: (estado.personas || []).length > 0 && (!asis || asis >= 3),
+    necesidades: hayNecesidades(estado) && (!asis || asis >= 4) && !!(rev.necesidades || cuadrante || asis >= 4),
+    // quien ya tiene su primer cuadrante hecho ha pasado por las reglas: no se le deja «pendiente» un paso anterior
+    reglas: !asis && !!(rev.reglas || cuadrante),
+    cuadrante,
+  };
+  const pasos = PASOS.map((p) => ({ ...p, hecho: !!hecho[p.id] }));
+  const hechos = pasos.filter((p) => p.hecho).length;
+  const sig = pasos.find((p) => !p.hecho);
+  return { modo: asis ? 'asistente' : estado.ejemplo ? 'ejemplo' : 'normal', pasos, hechos, total: pasos.length, siguiente: sig ? sig.id : null, completa: hechos === pasos.length };
+}
+
+/** El paso que sigue al dado (null si es el último). */
+function pasoSiguiente(id) {
+  const i = PASOS.findIndex((p) => p.id === id);
+  return i >= 0 && i < PASOS.length - 1 ? PASOS[i + 1] : null;
+}
+
+Object.defineProperty(__exp, "PASOS", { enumerable: true, get: () => PASOS });
+Object.defineProperty(__exp, "guiaNueva", { enumerable: true, get: () => guiaNueva });
+Object.defineProperty(__exp, "hayCuadranteEn", { enumerable: true, get: () => hayCuadranteEn });
+Object.defineProperty(__exp, "hayNecesidades", { enumerable: true, get: () => hayNecesidades });
+Object.defineProperty(__exp, "estadoPasos", { enumerable: true, get: () => estadoPasos });
+Object.defineProperty(__exp, "pasoSiguiente", { enumerable: true, get: () => pasoSiguiente });
+});
+
+window.PARTIDA_VERSION = "2026-12-31 06:55";
 window.PARTIDA_EDICION = "comercial";
 __req("app/principal.js");
 </script>
