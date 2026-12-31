@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vardia">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-3rra6aYN9gnQZZ98gZIP928GZ3opQThynqzg+kMGFdU=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-Hov1L/Rr7X5BHF+N6apl4Jp95FtJr8RntHC1bui0T3M=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Vardia · cuadrante de turnos</title>
@@ -710,6 +710,19 @@ button.ed-b:hover{background:var(--azul-f);border-color:var(--azul)}
 .mini-rejilla .d.a{background:var(--marca)}
 .mini-rejilla .d.r{box-shadow:inset 0 0 0 2px var(--rojo);font-weight:700}
 .mini-rejilla .d[aria-current=date]{outline:2px solid var(--tinta);outline-offset:1px}
+.mes-sin-equipo{max-width:980px;margin:0 auto;padding:12px 16px 24px}
+.mse-aviso{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mse-mes{margin:14px 0 8px;font-size:18px}
+.mse-rejilla{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mse-rejilla .dl{text-align:center;font-size:12px;font-weight:700;color:var(--gris)}
+.mse-rejilla .d{min-height:56px;border:1px solid var(--linea,var(--suave));background:var(--fondo);padding:6px 8px;font-size:14px;border-radius:6px}
+.mse-rejilla .d.vacio{border:0;background:none}
+.mse-rejilla .d.fs b{color:var(--gris)}
+.mse-rejilla .d.fest{box-shadow:inset 0 0 0 2px var(--azul)}
+.mse-rejilla .d.cerr{background:repeating-linear-gradient(135deg,#fff 0 3px,#d9dce1 3px 4px);color:var(--gris)}
+.mse-pie{margin:12px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.chip-q{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border:1px solid var(--linea,var(--suave));border-radius:999px;font-size:13px}
+@media (max-width:760px){.mes-sin-equipo{padding:8px 8px 96px}.mse-rejilla .d{min-height:44px;padding:4px 6px}}
 .pt{display:inline-block;width:10px;height:10px;vertical-align:middle;border:1px solid var(--tinta)}
 .pt.r{box-shadow:inset 0 0 0 2px var(--rojo);border-color:var(--rojo)}
 .pt.a{background:var(--marca)}
@@ -9259,6 +9272,27 @@ function pintarCuadrante(cuerpo) {
   if (vv) app.verVersion = null;
   pintarCuadranteReal(cuerpo);
 }
+/**
+ * Sin nadie en el equipo no hay cuadrante que enseñar, pero la pantalla no debe quedar en blanco:
+ * se ve el mes (días, semanas, días de cierre y festivos) y los puestos y servicios del local, con un aviso que lleva a Equipo.
+ */
+function htmlMesSinEquipo(estado, mes) {
+  const dias = diasDelMes(mes);
+  const lead = Math.max(0, diaSemana(dias[0]) - 1);
+  const festivos = new Set((estado.local && estado.local.festivos) || []);
+  const celdas = [...Array.from({ length: lead }, () => H`<span class="d vacio" aria-hidden="true"></span>`), ...dias.map((f) => {
+    const ds = diaSemana(f);
+    return H`<span class="d ${cerradoDia(estado, f) ? 'cerr' : ''} ${ds >= 6 ? 'fs' : ''} ${festivos.has(f) ? 'fest' : ''}" aria-label="${fechaLarga(f)}${cerradoDia(estado, f) ? ', cerrado' : ''}${festivos.has(f) ? ', festivo' : ''}"><b>${diaNumero(f)}</b></span>`;
+  })];
+  const puestos = (estado.puestos || []).map((q) => H`<span class="chip-q"><i class="punto ${clasePuesto(estado, q.id)}"></i>${q.nombre}</span>`);
+  const servicios = (estado.servicios || []).map((s) => H`<span class="chip-q">${s.nombre}</span>`);
+  return H`<div class="mes-sin-equipo">
+    <div class="mensaje mse-aviso"><span><b>Aquí aparecerá tu cuadrante cuando añadas a tu equipo.</b> Con nombre, puesto y contrato de cada persona basta para empezar.</span><button type="button" class="accion" data-accion="ir" data-vista="equipo">Ir a Equipo</button></div>
+    <h2 class="mse-mes">${cap(nombreMes(mes))}</h2>
+    <div class="mse-rejilla" role="group" aria-label="El mes, todavía sin turnos">${DIA_LETRA.slice(1, 8).map((l) => H`<span class="dl" aria-hidden="true">${l}</span>`)}${celdas}</div>
+    ${puestos.length || servicios.length ? H`<p class="mse-pie"><b>Puestos:</b> ${puestos} <b>Servicios:</b> ${servicios}</p>` : ''}
+  </div>`;
+}
 function pintarCuadranteReal(cuerpo) {
   const { estado, mes } = app;
   cacheCierre.clear();
@@ -9269,7 +9303,7 @@ function pintarCuadranteReal(cuerpo) {
   const movil = esMovil();
   if (!estado.personas.length) {
     cuerpo.className = 'cuerpo ancho';
-    cuerpo.innerHTML = String(H`<div class="vacio"><h2>Aún no hay nadie en el equipo</h2><p>Para hacer el cuadrante, primero da de alta a las personas (nombre, puesto y contrato bastan).</p><div class="botones"><button type="button" class="accion" data-accion="ir" data-vista="equipo">Ir a Equipo</button></div></div>`);
+    cuerpo.innerHTML = String(htmlMesSinEquipo(estado, mes));
     return;
   }
   let principal;
@@ -18539,7 +18573,7 @@ function ejemplosReales(estado, vista = '') {
 Object.defineProperty(__exp, "ejemplosReales", { enumerable: true, get: () => ejemplosReales });
 });
 
-window.PARTIDA_VERSION = "2026-12-31 06:55";
+window.PARTIDA_VERSION = "2026-12-31 07:22";
 window.PARTIDA_EDICION = "base";
 __req("app/principal.js");
 </script>

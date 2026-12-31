@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vardia">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-3M0bph/1tmLe47GQDQriz3gBcXCIfdNvlEvUbiLzqY0=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AY9ZP7OpVrX7iWdL2PxBXey8oohNkLgMAR4Eb2FSTaw=' 'sha256-gXx0EwtjZd95EncHCmhokZw1BF+1aE0xDVNui2tXlhA=' 'sha256-UxP/EvdM5LI0rkmS8EbB7AaGhb5gVXVimm12KYgqrWQ=' blob: 'self'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'; manifest-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icono-192.png">
 <title>Vardia · cuadrante de turnos</title>
@@ -710,6 +710,19 @@ button.ed-b:hover{background:var(--azul-f);border-color:var(--azul)}
 .mini-rejilla .d.a{background:var(--marca)}
 .mini-rejilla .d.r{box-shadow:inset 0 0 0 2px var(--rojo);font-weight:700}
 .mini-rejilla .d[aria-current=date]{outline:2px solid var(--tinta);outline-offset:1px}
+.mes-sin-equipo{max-width:980px;margin:0 auto;padding:12px 16px 24px}
+.mse-aviso{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mse-mes{margin:14px 0 8px;font-size:18px}
+.mse-rejilla{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mse-rejilla .dl{text-align:center;font-size:12px;font-weight:700;color:var(--gris)}
+.mse-rejilla .d{min-height:56px;border:1px solid var(--linea,var(--suave));background:var(--fondo);padding:6px 8px;font-size:14px;border-radius:6px}
+.mse-rejilla .d.vacio{border:0;background:none}
+.mse-rejilla .d.fs b{color:var(--gris)}
+.mse-rejilla .d.fest{box-shadow:inset 0 0 0 2px var(--azul)}
+.mse-rejilla .d.cerr{background:repeating-linear-gradient(135deg,#fff 0 3px,#d9dce1 3px 4px);color:var(--gris)}
+.mse-pie{margin:12px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.chip-q{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border:1px solid var(--linea,var(--suave));border-radius:999px;font-size:13px}
+@media (max-width:760px){.mes-sin-equipo{padding:8px 8px 96px}.mse-rejilla .d{min-height:44px;padding:4px 6px}}
 .pt{display:inline-block;width:10px;height:10px;vertical-align:middle;border:1px solid var(--tinta)}
 .pt.r{box-shadow:inset 0 0 0 2px var(--rojo);border-color:var(--rojo)}
 .pt.a{background:var(--marca)}
@@ -1732,7 +1745,7 @@ span.cb-c.sobra{background:var(--sup);border:1px solid var(--linea);color:var(--
 .planes-caja h2{font-size:26px;line-height:32px;font-weight:700;margin:8px 0 4px}
 .planes-caja h2:focus{outline:none}
 .planes-intro{color:var(--gris);margin:0 0 20px;max-width:60ch}
-.planes-rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.planes-rejilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;max-width:760px;margin:0 auto}
 .plan{display:flex;flex-direction:column;background:var(--sup,var(--fondo));border:1px solid var(--borde,var(--linea));border-radius:14px;padding:20px}
 .plan.destacado{border:2px solid var(--azul)}
 .plan h3{font-size:18px;line-height:24px;font-weight:700;margin:0}
@@ -2082,6 +2095,19 @@ select.lista-motivos option{padding:4px 8px;border-radius:6px}
 .guia-globo .botones{margin:10px 0 6px;display:flex;gap:8px;flex-wrap:wrap}
 .guia-globo .gg-pie{margin:0;font-size:13px;color:var(--gris)}
 .guia-resalte{outline:3px solid var(--azul)!important;outline-offset:3px;border-radius:6px}
+/* Recuadro de acción de los pasos 1 a 4: fijo, azul, sin «Siguiente» (no se confunde con el globo del recorrido) */
+.guia-accion{position:fixed;z-index:34;bottom:16px;left:104px;width:min(600px,calc(100vw - 520px));min-width:360px;background:var(--azul);color:var(--sobre-azul,#fff);border-radius:12px;box-shadow:0 8px 28px rgb(10 14 20/.3);padding:10px 48px 12px 16px;font-size:14px;line-height:20px}
+.guia-accion p{margin:0}
+.guia-accion .ga-n{font-size:12px;font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.03em}
+.guia-accion .ga-t{font-size:16px;line-height:22px;font-weight:700;margin-top:2px}
+.guia-accion .ga-d{margin-top:4px;opacity:.96}
+.guia-accion .ga-ok{display:inline-block;margin-right:4px}
+.guia-accion .botones{margin:8px 0 0;display:flex;gap:8px}
+.guia-accion .ga-rev{background:var(--sobre-azul,#fff);color:var(--azul);border:2px solid var(--sobre-azul,#fff);font-weight:700}
+.guia-accion .ga-x{position:absolute;top:2px;right:2px;color:var(--sobre-azul,#fff)}
+.guia-accion .ga-x:hover{background:rgb(255 255 255/.18);color:var(--sobre-azul,#fff)}
+@media (max-width:760px){.guia-accion{top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));left:8px;min-width:0;width:calc(100vw - 16px);padding-right:44px}body.guia-con-accion .guia{display:none}}
+@media print{.guia-accion{display:none!important}}
 @media (max-width:760px){
   .guia{left:8px;right:8px;width:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   .guia.sin-nav{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
@@ -9405,6 +9431,27 @@ function pintarCuadrante(cuerpo) {
   if (vv) app.verVersion = null;
   pintarCuadranteReal(cuerpo);
 }
+/**
+ * Sin nadie en el equipo no hay cuadrante que enseñar, pero la pantalla no debe quedar en blanco:
+ * se ve el mes (días, semanas, días de cierre y festivos) y los puestos y servicios del local, con un aviso que lleva a Equipo.
+ */
+function htmlMesSinEquipo(estado, mes) {
+  const dias = diasDelMes(mes);
+  const lead = Math.max(0, diaSemana(dias[0]) - 1);
+  const festivos = new Set((estado.local && estado.local.festivos) || []);
+  const celdas = [...Array.from({ length: lead }, () => H`<span class="d vacio" aria-hidden="true"></span>`), ...dias.map((f) => {
+    const ds = diaSemana(f);
+    return H`<span class="d ${cerradoDia(estado, f) ? 'cerr' : ''} ${ds >= 6 ? 'fs' : ''} ${festivos.has(f) ? 'fest' : ''}" aria-label="${fechaLarga(f)}${cerradoDia(estado, f) ? ', cerrado' : ''}${festivos.has(f) ? ', festivo' : ''}"><b>${diaNumero(f)}</b></span>`;
+  })];
+  const puestos = (estado.puestos || []).map((q) => H`<span class="chip-q"><i class="punto ${clasePuesto(estado, q.id)}"></i>${q.nombre}</span>`);
+  const servicios = (estado.servicios || []).map((s) => H`<span class="chip-q">${s.nombre}</span>`);
+  return H`<div class="mes-sin-equipo">
+    <div class="mensaje mse-aviso"><span><b>Aquí aparecerá tu cuadrante cuando añadas a tu equipo.</b> Con nombre, puesto y contrato de cada persona basta para empezar.</span><button type="button" class="accion" data-accion="ir" data-vista="equipo">Ir a Equipo</button></div>
+    <h2 class="mse-mes">${cap(nombreMes(mes))}</h2>
+    <div class="mse-rejilla" role="group" aria-label="El mes, todavía sin turnos">${DIA_LETRA.slice(1, 8).map((l) => H`<span class="dl" aria-hidden="true">${l}</span>`)}${celdas}</div>
+    ${puestos.length || servicios.length ? H`<p class="mse-pie"><b>Puestos:</b> ${puestos} <b>Servicios:</b> ${servicios}</p>` : ''}
+  </div>`;
+}
 function pintarCuadranteReal(cuerpo) {
   const { estado, mes } = app;
   cacheCierre.clear();
@@ -9415,7 +9462,7 @@ function pintarCuadranteReal(cuerpo) {
   const movil = esMovil();
   if (!estado.personas.length) {
     cuerpo.className = 'cuerpo ancho';
-    cuerpo.innerHTML = String(H`<div class="vacio"><h2>Aún no hay nadie en el equipo</h2><p>Para hacer el cuadrante, primero da de alta a las personas (nombre, puesto y contrato bastan).</p><div class="botones"><button type="button" class="accion" data-accion="ir" data-vista="equipo">Ir a Equipo</button></div></div>`);
+    cuerpo.innerHTML = String(htmlMesSinEquipo(estado, mes));
     return;
   }
   let principal;
@@ -18833,42 +18880,32 @@ Object.defineProperty(__exp, "ejemplosReales", { enumerable: true, get: () => ej
 });
 
 __def("app/planes.js", function (__exp) {
-// «Elige tu cuenta» (SOLO edición comercial): tres planes en tarjetas comparables, en una pantalla propia encima de la aplicación.
+// «Elige tu cuenta» (SOLO edición comercial): dos planes en tarjetas comparables, en una pantalla propia encima de la aplicación.
 // Todavía no hay cuentas ni pagos: los botones no piden datos de pago ni crean nada.
-//   Prueba gratuita (40 días) → «Empezar» (cierra y deja la portada o la aplicación)
-//   Suscripción (al acabar la prueba) → «Avísame cuando esté disponible» (abre Enviar comentarios con un mensaje ya escrito)
+//   Suscripción (40 días gratis y luego 4,99 € + IVA al mes) → «Empezar mis 40 días gratis» (cierra y deja la portada o la aplicación)
 //   Premium a medida → «Solicitar auditoría gratuita» (abre la solicitud con «A medida» marcado)
 // Los textos de cada plan están aquí, en PLANES, para cambiarlos en un solo sitio.
 const { H, crudo } = __req("app/util.js");
-const { abrirFeedback, abrirAuditoria } = __req("app/feedback.js");
+const { abrirAuditoria } = __req("app/feedback.js");
 const { COMERCIAL } = __req("app/edicion.js");
 
 const PLANES = [
   {
-    id: 'prueba', nombre: 'Prueba gratuita', precio: '40 días', periodo: 'gratis, desde el alta',
-    lema: 'Pruebas Vardia entera, sin tarjeta y sin compromiso.',
+    id: 'suscripcion', nombre: 'Suscripción', precio: '4,99 €', periodo: 'al mes + IVA, tras 40 días gratis',
+    lema: 'Pruebas Vardia entera 40 días gratis, sin tarjeta. Si te gusta, sigues por 4,99 € al mes.',
     incluye: [
-      ['Todo lo de la suscripción, durante 40 días'],
+      ['40 días gratis, con todo incluido y sin tarjeta'],
       ['El cuadrante del mes hecho solo, respetando descansos y convenio'],
       ['Ausencias e imprevistos, con el cuadrante rehecho'],
       ['Reparto de horas, imprimir y compartir'],
-      ['Al acabar, tus datos son tuyos: los puedes exportar siempre'],
-    ],
-    boton: 'Empezar mis 40 días gratis', accion: 'planes-empezar',
-  },
-  {
-    id: 'suscripcion', nombre: 'Suscripción', precio: '4,99 €', periodo: 'al mes, al acabar la prueba',
-    lema: 'Para seguir usando Vardia cuando acabe la prueba.',
-    incluye: [
-      ['Todo Vardia: cuadrante, reglas y convenio, ausencias, reparto'],
-      ['Copia de tus datos en la nube', true],
-      ['Compartir el cuadrante con tu equipo desde un enlace', true],
+      ['Copia de tus datos en la nube'],
+      ['Compartir el cuadrante con tu equipo desde un enlace'],
       ['Sin permanencia: te das de baja cuando quieras'],
     ],
-    boton: 'Avísame cuando esté disponible', accion: 'planes-avisame',
+    boton: 'Empezar mis 40 días gratis', accion: 'planes-empezar', destacado: true,
   },
   {
-    id: 'premium', nombre: 'Premium a medida', precio: '50 €', periodo: 'al mes',
+    id: 'premium', nombre: 'Premium a medida', precio: '50 €', periodo: 'al mes + IVA',
     lema: 'Nosotros lo dejamos listo y lo mantenemos por ti.',
     incluye: [
       ['Auditoría gratuita de cómo haces hoy los turnos'],
@@ -18876,19 +18913,16 @@ const PLANES = [
       ['Todos los cambios después (turnos nuevos, temporada, reglas) los hacemos nosotros'],
     ],
     boton: 'Solicitar auditoría gratuita', accion: 'planes-premium',
-    destacado: true,
   },
 ];
-
-const MENSAJE_AVISO = 'Avisadme cuando esté disponible la suscripción de 4,99 € al mes. Me interesa: copia en la nube y compartir el cuadrante con mi equipo.';
 
 function tarjeta(p) {
   return H`<section class="plan ${p.destacado ? 'destacado' : ''}" aria-labelledby="plan-${p.id}">
     <h3 id="plan-${p.id}">${p.nombre}</h3>
     <p class="plan-precio"><b>${p.precio}</b> <span>${p.periodo}</span></p>
     <p class="plan-lema">${p.lema}</p>
-    <ul class="plan-lista">${p.incluye.map(([t, pronto]) => H`<li>${t}${pronto ? H` <span class="plan-pronto">Próximamente</span>` : ''}</li>`)}</ul>
-    <button type="button" class="accion ${p.id === 'gratuita' ? 'sec' : ''}" data-accion="${p.accion}">${p.boton}</button>
+    <ul class="plan-lista">${p.incluye.map(([t]) => H`<li>${t}</li>`)}</ul>
+    <button type="button" class="accion" data-accion="${p.accion}">${p.boton}</button>
   </section>`;
 }
 
@@ -18910,7 +18944,7 @@ function abrirPlanes() {
   el.innerHTML = String(H`<div class="planes-caja">
     <div class="planes-cab"><button type="button" class="accion sec" data-accion="planes-cerrar">Volver</button></div>
     <h2 id="planes-titulo">Elige tu cuenta</h2>
-    <p class="planes-intro">Empiezas con 40 días gratis, con todo incluido. Al acabar, sigues con la suscripción, o con la cuenta a medida si prefieres que lo hagamos nosotros.</p>
+    <p class="planes-intro">Empiezas con 40 días gratis, con todo incluido. Si prefieres que lo configuremos y lo mantengamos nosotros, elige la cuenta a medida.</p>
     <div class="planes-rejilla">${PLANES.map(tarjeta)}</div>
     <p class="peq gris planes-nota">Precios sin IVA y sin permanencia. En esta versión de prueba todavía no se cobra nada.</p>
   </div>`);
@@ -18932,7 +18966,6 @@ const acciones = {
   'planes-abrir': () => abrirPlanes(),
   'planes-cerrar': () => cerrarPlanes(),
   'planes-empezar': () => cerrarPlanes(),
-  'planes-avisame': () => abrirFeedback({ mensaje: MENSAJE_AVISO }),
   'planes-premium': () => abrirAuditoria('medida'),
 };
 
@@ -18959,7 +18992,8 @@ __def("app/guia.js", function (__exp) {
 // «Guía de inicio» (SOLO edición comercial): una lista de primeros pasos con casillas, en un panel flotante abajo a la derecha,
 // un globo que explica un solo paso cada vez y un recorrido corto por los menús.
 //   · Las casillas se marcan solas a partir de los datos reales del restaurante (ver guiapasos.js).
-//   · «Ir» lleva a la pantalla del paso y abre el globo de esa pantalla; «Siguiente» pasa al paso que sigue; «Saltar guía» la oculta.
+//   · «Ir» lleva a la pantalla del paso. Pasos 1 a 4: un recuadro fijo dice qué hay que hacer (sin «Siguiente»; Necesidades y Reglas llevan «Ya lo he revisado»).
+//     Paso 5 (cuadrante): un globo. El recorrido de 1 minuto es lo único con «Siguiente». «Saltar guía» la oculta.
 //   · «Guía de inicio» (menú) la vuelve a abrir. Lo que se guarda en el navegador: oculta o no, plegada o no, y qué pasos se dieron por revisados.
 // El texto de cada paso está aquí, en un solo sitio.
 const { app, pintar, mensaje } = __req("app/nucleo.js");
@@ -18971,25 +19005,31 @@ const K = PFX + 'guia';
 
 /** Qué se explica en cada paso, y a qué parte de la pantalla señala el globo (el primer selector que exista). */
 const GLOBOS = {
+  // Los pasos 1 a 4 NO usan globo: al pulsar «Ir» sale un recuadro de acción fijo (ver `accion` y contenidoAccion), con lo que hay que hacer.
+  // Así no se parecen al recorrido (que sí tiene «Siguiente»).
   local: {
     titulo: 'Tu local',
-    texto: 'Escribe el nombre de tu restaurante y elige el convenio y los días que cierras. Más abajo están los puestos (sala, cocina…), los servicios (comida, cena) y los turnos: vienen los habituales, cámbialos si tu local es distinto. Con el nombre puesto, este paso queda hecho.',
-    selectores: ['.pagina-local > h2', '.pagina > h2'],
+    accion: 'Añade los datos de tu local',
+    detalle: 'Escribe el nombre de tu restaurante, elige el convenio y pulsa «Guardar nombre y convenio». Más abajo están los días de cierre, los puestos, los servicios y los turnos: vienen los habituales, cámbialos si tu local es distinto.',
+    selectores: ['.pagina-local input[name="nombre"]', '.pagina-local > h2', '.pagina > h2'],
   },
   equipo: {
     titulo: 'Tu equipo',
-    texto: 'Añade a quienes trabajan contigo con «Añadir persona»: nombre, puesto, contrato y horas a la semana. Si son muchos, usa el alta rápida de más abajo y escribe una persona por fila.',
+    accion: 'Añade a las personas de tu equipo',
+    detalle: 'Pulsa «Añadir persona»: nombre, puesto, contrato y horas a la semana. Si son muchos, usa el alta rápida de más abajo y escribe una persona por fila.',
     selectores: ['[data-accion="nueva-persona"]', '.pagina > h2'],
   },
   necesidades: {
     titulo: 'Lo que hace falta cada día',
-    texto: 'Indica cuántas personas hacen falta en cada puesto, en cada servicio y cada día de la semana. Esto es lo que se intentará cubrir. Cuando lo hayas mirado, pulsa «Hecho».',
-    selectores: ['.pagina > h2'],
+    accion: 'Rellena cuántas personas hacen falta cada día',
+    detalle: 'Escribe cuántas personas hacen falta en cada puesto, en cada servicio y cada día de la semana. Es lo que se intentará cubrir. Ya vienen unos valores de partida: cámbialos si hace falta.',
+    selectores: ['.nec-servicios', '.pagina > h2'],
     revisa: true,
   },
   reglas: {
     titulo: 'Las reglas y el convenio',
-    texto: 'Estas son las reglas que se respetan al repartir: las del convenio y tus preferencias. Mira que te sirven; si algo no es como en tu restaurante, se cambia aquí. Cuando lo hayas mirado, pulsa «Hecho».',
+    accion: 'Revisa las reglas y el convenio',
+    detalle: 'Estas son las reglas que se respetan al repartir: las del convenio y tus preferencias. Si algo no es como en tu restaurante, se cambia aquí.',
     selectores: ['.pagina > h2'],
     revisa: true,
   },
@@ -19035,6 +19075,8 @@ let globo = null;        // { tipo: 'paso', id } | { tipo: 'tour', i }
 let globoMostrado = '';  // para enfocar el globo solo cuando se abre uno nuevo
 let ultimoPanel = '';
 let ultimoGlobo = '';
+let ultimoAccion = '';
+let accionMostrada = '';
 
 const errores = (e) => { try { window.__partidaErrores && window.__partidaErrores.push(String((e && e.stack) || e)); } catch { /* nada */ } };
 
@@ -19078,7 +19120,7 @@ function htmlPanel(info, plegada) {
         <div class="botones"><button type="button" class="accion" data-accion="guia-compartir">Ir a Compartir</button><button type="button" class="accion sec" data-accion="guia-ocultar">Cerrar la guía</button></div>`;
     } else {
       const vacio = info.modo === 'normal' && !hayDatos(app.estado);
-      cuerpo = H`${info.modo === 'portada' ? H`<p>Cinco pasos y tendrás tu primer cuadrante. Se marcan solos según lo que vayas haciendo.</p>` : info.modo === 'asistente' ? H`<p>Sigue el asistente: te lleva por los primeros pasos. La lista se marca sola.</p>` : H`<p>Cinco pasos y tendrás tu primer cuadrante. Se marcan solos; «Ir» te lleva a cada pantalla y te explica lo importante.</p>`}
+      cuerpo = H`${info.modo === 'portada' ? H`<p>Cinco pasos y tendrás tu primer cuadrante. Se marcan solos según lo que vayas haciendo.</p>` : info.modo === 'asistente' ? H`<p>Sigue el asistente: te lleva por los primeros pasos. La lista se marca sola.</p>` : H`<p>Cinco pasos y tendrás tu primer cuadrante. Se marcan solos; «Ir» te lleva a cada pantalla y te dice qué hacer.</p>`}
         ${htmlRecorrido(info)}
         <ol class="guia-lista">${info.pasos.map((p, i) => htmlPaso(p, info, i))}</ol>
         <p class="guia-pie">${vacio ? H`<button type="button" class="enlace guia-ej" data-accion="ejemplo">Cargar un ejemplo para verlo lleno</button> · ` : ''}<button type="button" class="enlace" data-accion="guia-ocultar">Saltar la guía</button></p>`;
@@ -19103,15 +19145,33 @@ function contenidoGlobo() {
   if (!globo || !app.estado || app.estado.asistente) return null;
   if (globo.tipo === 'paso') {
     const p = PASOS.find((x) => x.id === globo.id), d = GLOBOS[globo.id];
-    if (!p || !d || app.vista !== p.vista) return null;
+    if (!p || !d || d.accion || app.vista !== p.vista) return null; // los pasos con acción van en su propio recuadro
     const i = PASOS.indexOf(p);
-    return { clave: 'paso:' + p.id, titulo: d.titulo, texto: d.texto, etiqueta: `Paso ${i + 1} de ${PASOS.length}`, selectores: d.selectores, sig: pasoSiguiente(p.id) ? (d.revisa ? 'Hecho, siguiente' : 'Siguiente') : (d.revisa ? 'Hecho' : 'Entendido') };
+    return { clave: 'paso:' + p.id, titulo: d.titulo, texto: d.texto, etiqueta: `Paso ${i + 1} de ${PASOS.length}`, selectores: d.selectores, sig: 'Entendido' };
   }
   const lista = recorridoAhora();
   const r = lista[globo.i];
   if (!r) return null;
   if (r.vista && app.vista !== r.vista) return null; // si la persona se va a otra pantalla, el globo no se queda señalando lo que no es
   return { clave: 'tour:' + r.id, titulo: r.titulo, texto: r.texto, etiqueta: `Recorrido ${globo.i + 1} de ${lista.length}`, selectores: [esMovil() ? r.movil : r.pc, '.pagina > h2'].filter(Boolean), sig: globo.i < lista.length - 1 ? 'Siguiente' : 'Terminar', ant: globo.i > 0, tour: true };
+}
+/**
+ * Recuadro de acción de los pasos 1 a 4 (no es el globo del recorrido): dice qué hay que hacer en esta pantalla, sin «Siguiente».
+ * Se queda fijo mientras se trabaja. Los pasos que no se pueden deducir de los datos llevan un único botón «Ya lo he revisado».
+ */
+function contenidoAccion(info) {
+  if (!globo || globo.tipo !== 'paso' || !app.estado || app.estado.asistente) return null;
+  const p = PASOS.find((x) => x.id === globo.id), d = GLOBOS[globo.id];
+  if (!p || !d || !d.accion || app.vista !== p.vista) return null;
+  const paso = info.pasos.find((x) => x.id === p.id);
+  const sig = info.pasos.find((x) => !x.hecho && x.id !== p.id);
+  return { clave: 'accion:' + p.id, etiqueta: `Paso ${PASOS.indexOf(p) + 1} de ${PASOS.length} · ${p.titulo}`, accion: d.accion, detalle: d.detalle, selectores: d.selectores, revisa: !!d.revisa, hecho: !!(paso && paso.hecho), sig: sig ? sig.titulo : '' };
+}
+function htmlAccion(a) {
+  const cuerpo = a.hecho
+    ? H`<p class="ga-t"><span class="ga-ok" aria-hidden="true">&#10003;</span> Hecho: ${a.accion.charAt(0).toLowerCase() + a.accion.slice(1)}</p><p class="ga-d">${a.sig ? H`Sigue con «${a.sig}» en la lista de la derecha.` : 'Ya tienes todos los pasos.'}</p>`
+    : H`<p class="ga-t">${a.accion}</p><p class="ga-d">${a.detalle}</p>${a.revisa ? H`<div class="botones"><button type="button" class="accion ga-rev" data-accion="guia-revisado">Ya lo he revisado</button></div>` : ''}`;
+  return H`<p class="ga-n">${a.etiqueta}</p>${cuerpo}<button type="button" class="guia-x ga-x" data-accion="guia-cerrar-accion" aria-label="Cerrar este recuadro" title="Cerrar este recuadro">&times;</button>`;
 }
 function htmlGlobo(c) {
   return H`<p class="gg-n">${c.etiqueta}</p><h2 id="gg-t">${c.titulo}</h2><p id="gg-d">${c.texto}</p>
@@ -19184,8 +19244,23 @@ function pintarGuia() {
       }
     }
 
+    // el recuadro de acción de los pasos 1 a 4
+    const ca = gg.oculta ? null : contenidoAccion(info);
+    document.body.classList.toggle('guia-con-accion', !!ca);
+    if (ca) {
+      const ea = elemento('guia-accion', 'guia-accion');
+      ea.setAttribute('role', 'region'); ea.setAttribute('aria-label', ca.etiqueta);
+      const ha = String(htmlAccion(ca));
+      if (ha !== ultimoAccion || !ea.firstChild) { ea.innerHTML = ha; ultimoAccion = ha; }
+      const nuevoA = accionMostrada !== ca.clave;
+      accionMostrada = ca.clave;
+      quitarResalte();
+      const t = objetivo(ca);
+      if (t) { t.classList.add('guia-resalte'); if (nuevoA) { try { t.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch { /* nada */ } } }
+    } else { quitar('guia-accion'); ultimoAccion = ''; accionMostrada = ''; }
+
     // el globo
-    if (!c || gg.oculta) { quitar('guia-globo'); quitarResalte(); ultimoGlobo = ''; if (!c) globoMostrado = ''; return; }
+    if (!c || gg.oculta) { quitar('guia-globo'); if (!ca) quitarResalte(); ultimoGlobo = ''; if (!c) globoMostrado = ''; return; }
     const el = elemento('guia-globo', 'guia-globo');
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'gg-t'); el.setAttribute('aria-describedby', 'gg-d'); el.tabIndex = -1;
     const html = String(htmlGlobo(c));
@@ -19222,11 +19297,18 @@ const acciones = {
   'guia-ir': (el) => abrirPaso(el.dataset.paso),
   'guia-sig': () => {
     if (!globo || globo.tipo !== 'paso') return;
-    const gg = leer(), d = GLOBOS[globo.id];
-    if (d && d.revisa) { gg.revisado[globo.id] = true; guardar(); }
     const sig = pasoSiguiente(globo.id);
     if (sig) abrirPaso(sig.id); else { cerrarGlobo(); pintar(); }
   },
+  // «Ya lo he revisado» (Necesidades y Reglas): lo da por hecho y lleva al paso que falte
+  'guia-revisado': () => {
+    if (!globo || globo.tipo !== 'paso') return;
+    const gg = leer(); gg.revisado[globo.id] = true; guardar();
+    const info = estadoPasos(app.estado, gg);
+    const sig = info.pasos.find((x) => !x.hecho);
+    if (sig) abrirPaso(sig.id); else { cerrarGlobo(); pintar(); }
+  },
+  'guia-cerrar-accion': () => { cerrarGlobo(); pintar(); },
   'guia-cerrar-globo': () => { cerrarGlobo(); pintar(); },
   'guia-compartir': () => { const gg = leer(); gg.oculta = true; guardar(); cerrarGlobo(); ultimoPanel = ''; irA('salidas'); },
   'guia-tour': () => {
@@ -19334,7 +19416,7 @@ Object.defineProperty(__exp, "estadoPasos", { enumerable: true, get: () => estad
 Object.defineProperty(__exp, "pasoSiguiente", { enumerable: true, get: () => pasoSiguiente });
 });
 
-window.PARTIDA_VERSION = "2026-12-31 06:55";
+window.PARTIDA_VERSION = "2026-12-31 07:22";
 window.PARTIDA_EDICION = "comercial";
 __req("app/principal.js");
 </script>
